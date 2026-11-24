@@ -2,7 +2,6 @@ module
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-! Geometric domain of the conditional Cartan-detection theorem. All manifolds are real,
 finite dimensional, and modelled without boundary. A presentation carries a metric on the
@@ -14,69 +13,80 @@ open scoped Manifold ContDiff Bundle Topology
 open Manifold Filter Bundle
 namespace CartanDetection
 
-abbrev Euc (n : ℕ) := EuclideanSpace ℝ (Fin n)
-abbrev model (n : ℕ) := 𝓘(ℝ, Euc n)
+abbrev model (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] := 𝓘(ℝ, E)
 
 structure SymmetricSpace where
-  dim : ℕ
+  E : Type
+  [modelNorm : NormedAddCommGroup E]
+  [modelSpace : NormedSpace ℝ E]
+  [modelFinite : FiniteDimensional ℝ E]
   M : Type
   [metric : MetricSpace M]
-  [charts : ChartedSpace (Euc dim) M]
-  [smooth : IsManifold (model dim) ∞ M]
-  [riemann : RiemannianBundle (fun x : M => TangentSpace (model dim) x)]
-  [smoothMetric : IsContMDiffRiemannianBundle (model dim) ∞ (Euc dim)
-    (fun x : M => TangentSpace (model dim) x)]
-  [lengthMetric : IsRiemannianManifold (model dim) M]
+  [charts : ChartedSpace E M]
+  [smooth : IsManifold (model E) ∞ M]
+  [riemann : RiemannianBundle (fun x : M => TangentSpace (model E) x)]
+  [smoothMetric : IsContMDiffRiemannianBundle (model E) ∞ E
+    (fun x : M => TangentSpace (model E) x)]
+  [lengthMetric : IsRiemannianManifold (model E) M]
   [compact : CompactSpace M]
   [simplyConnected : SimplyConnectedSpace M]
   inhabited : Nonempty M
   /-- Global point symmetries (the differential at the fixed point is minus identity). -/
-  symmetry (x : M) : ∃ s : M ≃ᵢ M, ContMDiff (model dim) (model dim) ∞ s ∧
-    s x = x ∧ Function.Involutive s ∧ ∀ v, mfderiv (model dim) (model dim) s x v = -v
+  symmetry (x : M) : ∃ s : M ≃ᵢ M, ContMDiff (model E) (model E) ∞ s ∧
+    s x = x ∧ Function.Involutive s ∧ ∀ v, mfderiv (model E) (model E) s x v = -v
 
+attribute [instance] SymmetricSpace.modelNorm SymmetricSpace.modelSpace SymmetricSpace.modelFinite
 attribute [instance] SymmetricSpace.metric SymmetricSpace.charts SymmetricSpace.smooth
   SymmetricSpace.riemann SymmetricSpace.smoothMetric SymmetricSpace.lengthMetric
   SymmetricSpace.compact SymmetricSpace.simplyConnected
 
 structure CompactLie where
-  dim : ℕ
+  E : Type
+  [modelNorm : NormedAddCommGroup E]
+  [modelSpace : NormedSpace ℝ E]
+  [modelFinite : FiniteDimensional ℝ E]
   G : Type
   [group : Group G]
   [top : TopologicalSpace G]
   [hausdorff : T2Space G]
   [compact : CompactSpace G]
-  [charts : ChartedSpace (Euc dim) G]
-  [smooth : IsManifold (model dim) ∞ G]
-  [lie : LieGroup (model dim) ∞ G]
+  [charts : ChartedSpace E G]
+  [smooth : IsManifold (model E) ∞ G]
+  [lie : LieGroup (model E) ∞ G]
 
+attribute [instance] CompactLie.modelNorm CompactLie.modelSpace CompactLie.modelFinite
 attribute [instance] CompactLie.group CompactLie.top CompactLie.hausdorff CompactLie.compact
   CompactLie.charts CompactLie.smooth CompactLie.lie
+
+/-- Dimensions used for cohomological degrees, not extra structure. -/
+abbrev SymmetricSpace.dim (X : SymmetricSpace) := Module.finrank ℝ X.E
+abbrev CompactLie.dim (H : CompactLie) := Module.finrank ℝ H.E
 
 structure Presentation (X : SymmetricSpace) where
   group : CompactLie
   [simplyConnected : SimplyConnectedSpace group.G]
   sigma : group.G ≃* group.G
   invol : Function.Involutive sigma
-  sigmaSmooth : ContMDiff (model group.dim) (model group.dim) ∞ sigma
+  sigmaSmooth : ContMDiff (model group.E) (model group.E) ∞ sigma
   proj : group.G → X.M
-  projSmooth : ContMDiff (model group.dim) (model X.dim) ∞ proj
+  projSmooth : ContMDiff (model group.E) (model X.E) ∞ proj
   onto : Function.Surjective proj
   /-- Fibres are precisely left cosets of the fixed subgroup. -/
   fiber (g h : group.G) : proj g = proj h ↔ sigma (g⁻¹ * h) = g⁻¹ * h
-  /-- Inner product at the identity, in model-space coordinates. -/
-  B : Euc group.dim →ₗ[ℝ] Euc group.dim →ₗ[ℝ] ℝ
+  /-- Inner product on the tangent space at the identity. -/
+  B : LinearMap.BilinForm ℝ (TangentSpace (model group.E) (1 : group.G))
   symmB (v w) : B v w = B w v
   posB (v) : v ≠ 0 → 0 < B v v
   adInvariant (g : group.G) (v w) :
-    let A := mfderiv (model group.dim) (model group.dim) (fun h => g * h * g⁻¹) 1
+    let A := mfderiv (model group.E) (model group.E) (fun h => g * h * g⁻¹) 1
     B (A v) (A w) = B v w
   sigmaInvariant (v w) :
-    let S := mfderiv (model group.dim) (model group.dim) sigma 1
+    let S := mfderiv (model group.E) (model group.E) sigma 1
     B (S v) (S w) = B v w
   /-- The quotient map identifies the horizontal metric with the given metric everywhere,
   using left translation to express tangent vectors in identity coordinates. -/
   horizontalIsometry (g : group.G) :
-    let D := mfderiv (model group.dim) (model X.dim) (fun h => proj (g * h)) 1
+    let D := mfderiv (model group.E) (model X.E) (fun h => proj (g * h)) 1
     Function.Surjective D ∧ ∀ v w, (∀ u, D u = 0 → B v u = 0) →
       (∀ u, D u = 0 → B w u = 0) → B v w = inner ℝ (D v) (D w)
 

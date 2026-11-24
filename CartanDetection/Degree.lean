@@ -12,7 +12,7 @@ namespace CartanDetection
 variable {X : SymmetricSpace} (P : Presentation X)
 
 abbrev Flag := P.group.G ⧸ (construction P).TK
-abbrev flagDim := P.group.dim - (construction P).rankK
+abbrev flagDim := P.group.dim - Module.finrank ℝ (torusLie P)
 
 def topPart : Submodule ℚ (Total (Flag P)) :=
   LinearMap.range (DirectSum.lof ℚ ℕ (Cohomology (Flag P)) (flagDim P))

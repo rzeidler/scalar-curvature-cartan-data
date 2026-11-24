@@ -1,22 +1,22 @@
 module
 public import CartanDetection.Geometry
-public import Mathlib.LinearAlgebra.Matrix.PosDef
-public import Mathlib.Data.Matrix.Block
-public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.Analysis.InnerProductSpace.TensorProduct
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar
 
-/-! Based finite dimensional unitary representations and the full coefficient Casimir. -/
+/-! Abstract unitary representations and the full coefficient Casimir. -/
 @[expose] public section
 noncomputable section
 open Manifold
-open scoped Manifold ContDiff ComplexOrder Bundle
+open scoped Manifold ContDiff ComplexOrder Bundle TensorProduct
 namespace CartanDetection
 
 /-- A spin isotropy cover, with the map to the ambient group and the nontrivial kernel element. -/
 structure CoverData {X : SymmetricSpace} (P : Presentation X) where
   H : CompactLie
   q : H.G →* P.group.G
-  smooth : ContMDiff (model H.dim) (model P.group.dim) ∞ q
+  smooth : ContMDiff (model H.E) (model P.group.E) ∞ q
   image (g : P.group.G) : (∃ h, q h = g) ↔ P.sigma g = g
   z : H.G
   nontrivial : z ≠ 1
@@ -25,11 +25,21 @@ structure CoverData {X : SymmetricSpace} (P : Presentation X) where
 /-- TODO: construct specifically the isotropy pullback of Spin → SO (not an arbitrary cover). -/
 def spinCover {X : SymmetricSpace} (P : Presentation X) : CoverData P := by sorry
 
-structure UnitaryRep (H : CompactLie) where
-  dim : ℕ
-  act : H.G →* Matrix (Fin dim) (Fin dim) ℂ
-  unitary (h) : (act h).conjTranspose * act h = 1
-  smooth (i j : Fin dim) : ContMDiff (model H.dim) 𝓘(ℝ, ℂ) ∞ (fun h => act h i j)
+/-- Bundle the space so that its type can vary with the representation; no basis is data. -/
+structure HermitianSpace where
+  V : Type
+  [norm : NormedAddCommGroup V]
+  [ips : InnerProductSpace ℂ V]
+  [fd : FiniteDimensional ℂ V]
+
+attribute [instance] HermitianSpace.norm HermitianSpace.ips HermitianSpace.fd
+
+abbrev HermitianSpace.Op (A : HermitianSpace) := A.V →L[ℂ] A.V
+
+structure UnitaryRep (H : CompactLie) extends HermitianSpace where
+  act : H.G →* (V →L[ℂ] V)
+  unitary (h) (v w : V) : inner ℂ (act h v) (act h w) = inner ℂ v w
+  smooth : ContMDiff (model H.E) 𝓘(ℝ, V →L[ℂ] V) ∞ act
 
 structure CartanDatum {X : SymmetricSpace} (P : Presentation X) where
   even : UnitaryRep (spinCover P).H
@@ -38,44 +48,82 @@ structure CartanDatum {X : SymmetricSpace} (P : Presentation X) where
   oddSign : odd.act (spinCover P).z = -1
   count : ℕ
   V : Fin count → UnitaryRep P.group
-  nonzero (j) : 0 < (V j).dim
+  nonzero (j) : Nontrivial (V j).V
+
+namespace HermitianSpace
+
+abbrev orthSum (A B : HermitianSpace) : HermitianSpace := { V := WithLp 2 (A.V × B.V) }
+abbrev tensor (A B : HermitianSpace) : HermitianSpace := { V := A.V ⊗[ℂ] B.V }
+
+/-- Block-diagonal action on the orthogonal sum. -/
+def sumOp {A B : HermitianSpace} (a : A.Op) (b : B.Op) : (A.orthSum B).Op :=
+  let e := WithLp.prodContinuousLinearEquiv 2 ℂ A.V B.V
+  e.symm.toContinuousLinearMap ∘L (a.prodMap b) ∘L e.toContinuousLinearMap
+
+end HermitianSpace
+
+/-- Right-associated tensor of the ordered factors. The empty tensor is the scalar line. -/
+def tensorSpace {H : CompactLie} : List (UnitaryRep H) → HermitianSpace
+  | [] => { V := ℂ }
+  | r :: rs => r.toHermitianSpace.tensor (tensorSpace rs)
+
+def tensorAction {H : CompactLie} (g : H.G) : (rs : List (UnitaryRep H)) → (tensorSpace rs).Op
+  | [] => 1
+  | r :: rs => TensorProduct.mapL (r.act g) (tensorAction g rs)
 
 variable {X : SymmetricSpace} {P : Presentation X}
 
-/-- Index set of the tensor product basis of (W⁰ ⊕ W¹) ⊗ ⨂ⱼ Vⱼ. -/
-abbrev FullIndex (D : CartanDatum P) :=
-  (Fin D.even.dim ⊕ Fin D.odd.dim) × ((j : Fin D.count) → Fin (D.V j).dim)
+/-- (W⁰ ⊕ W¹) ⊗ ⨂ⱼ Vⱼ with its tensor product Hermitian metric. -/
+abbrev fullSpace (D : CartanDatum P) : HermitianSpace :=
+  (D.even.toHermitianSpace.orthSum D.odd.toHermitianSpace).tensor (tensorSpace (List.ofFn D.V))
 
-/-- Coefficient of the full action, including restriction of each group factor via `q`. -/
-def fullAction (D : CartanDatum P) (h : (spinCover P).H.G) :
-    Matrix (FullIndex D) (FullIndex D) ℂ := fun i k =>
-  Matrix.fromBlocks (D.even.act h) 0 0 (D.odd.act h) i.1 k.1 *
-    ∏ j, (D.V j).act ((spinCover P).q h) (i.2 j) (k.2 j)
+def fullAction (D : CartanDatum P) (h : (spinCover P).H.G) : (fullSpace D).Op :=
+  TensorProduct.mapL (HermitianSpace.sumOp (A := D.even.toHermitianSpace)
+    (B := D.odd.toHermitianSpace) (D.even.act h) (D.odd.act h))
+    (tensorAction ((spinCover P).q h) (List.ofFn D.V))
 
-/-- Choose a Lie algebra basis orthonormal for the metric pulled back through dq. -/
+/-- Auxiliary orthonormal basis for contraction in the cover Lie algebra, using dq and P.B. -/
 def metricBasis (P : Presentation X) :
-    {b : Module.Basis (Fin (spinCover P).H.dim) ℝ (Euc (spinCover P).H.dim) // ∀ i j,
-      let dq := mfderiv (model (spinCover P).H.dim) (model P.group.dim) (spinCover P).q 1
+    {b : Module.Basis (Fin (spinCover P).H.dim) ℝ (spinCover P).H.E // ∀ i j,
+      let dq := mfderiv (model (spinCover P).H.E) (model P.group.E) (spinCover P).q 1
       P.B (dq (b i)) (dq (b j)) = if i = j then 1 else 0} := by sorry
 
-/-- Differentiate the full action entrywise along the chosen metric basis. -/
-def infinitesimal (D : CartanDatum P) (a : Fin (spinCover P).H.dim) :
-    Matrix (FullIndex D) (FullIndex D) ℂ := fun i k =>
-  mfderiv (model (spinCover P).H.dim) 𝓘(ℝ, ℂ) (fun h => fullAction D h i k) 1
-    ((metricBasis P).val a)
+/-- Real differential of the action with values in complex endomorphisms. -/
+def infinitesimal (D : CartanDatum P) : (spinCover P).H.E →L[ℝ] (fullSpace D).Op :=
+  mfderiv (model (spinCover P).H.E) (model (fullSpace D).Op) (fullAction D) 1
 
-def metricCasimir (D : CartanDatum P) : Matrix (FullIndex D) (FullIndex D) ℂ :=
-  -∑ a, infinitesimal D a * infinitesimal D a
+def metricCasimir (D : CartanDatum P) : (fullSpace D).Op :=
+  -∑ i, (infinitesimal D ((metricBasis P).val i)) ^ 2
+
+/-- The matrix of the intrinsic Casimir is the negative sum of the squared generator matrices.
+No orthonormality of the *coefficient* basis is needed for this algebraic identity. -/
+theorem metricCasimir_toMatrix {ι : Type*} [Fintype ι] [DecidableEq ι] (D : CartanDatum P)
+    (b : Module.Basis ι ℂ (fullSpace D).V) :
+    (metricCasimir D).toLinearMap.toMatrix b b =
+      -∑ i, ((infinitesimal D ((metricBasis P).val i)).toLinearMap.toMatrix b b) ^ 2 := by
+  let coord : (fullSpace D).Op →+* Matrix ι ι ℂ :=
+    (LinearMap.toMatrixAlgEquiv b).toRingEquiv.toRingHom.comp ContinuousLinearMap.toLinearMapRingHom
+  change coord (-∑ i, (infinitesimal D ((metricBasis P).val i)) ^ 2) =
+    -∑ i, (coord (infinitesimal D ((metricBasis P).val i))) ^ 2
+  simp only [map_neg, map_sum, map_pow]
 
 /-- TauCeti's scalar curvature of the given metric's Levi-Civita connection. -/
 def scalarCurvature (X : SymmetricSpace) (x : X.M) : ℝ := by
-  letI : IsContMDiffRiemannianBundle (model X.dim) 1 (Euc X.dim)
-      (fun x : X.M => TangentSpace (model X.dim) x) := X.smoothMetric.of_le (by simp)
-  exact (CovariantDerivative.leviCivitaConnection (model X.dim) X.M).scalarCurvature x
+  letI : IsContMDiffRiemannianBundle (model X.E) 1 X.E
+      (fun x : X.M => TangentSpace (model X.E) x) := X.smoothMetric.of_le (by simp)
+  exact (CovariantDerivative.leviCivitaConnection (model X.E) X.M).scalarCurvature x
 
-/-- Hermitian operator order, expressed by positive semidefiniteness of the difference. -/
-def ScalarDetecting (D : CartanDatum P) : Prop :=
-  (((scalarCurvature X (P.proj 1) / 8 : ℝ) : ℂ) • (1 : Matrix (FullIndex D) _ ℂ) -
-    metricCasimir D).PosSemidef
+def casimirDifference (D : CartanDatum P) : (fullSpace D).Op :=
+  ((scalarCurvature X (P.proj 1) / 8 : ℝ) : ℂ) • 1 - metricCasimir D
+
+/-- Hermitian operator order; no choice of coefficient coordinates. -/
+def ScalarDetecting (D : CartanDatum P) : Prop := (casimirDifference D).IsPositive
+
+/-- For computations one may choose *any* orthonormal coefficient basis. -/
+theorem scalarDetecting_iff_matrix {ι : Type*} [Fintype ι] [DecidableEq ι] (D : CartanDatum P)
+    (b : OrthonormalBasis ι ℂ (fullSpace D).V) : ScalarDetecting D ↔
+    ((casimirDifference D).toLinearMap.toMatrix b.toBasis b.toBasis).PosSemidef := by
+  rw [LinearMap.posSemidef_toMatrix_iff, ContinuousLinearMap.isPositive_toLinearMap_iff]
+  rfl
 
 end CartanDetection
