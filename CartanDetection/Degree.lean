@@ -1,10 +1,11 @@
 module
 public import CartanDetection.Construction
+public import CartanDetection.RightSlant
 public import Mathlib.GroupTheory.Coset.Defs
 public import Mathlib.Topology.Algebra.Group.Quotient
 
-/-! Conditional Proposition 3.12. The four geometric identities below are proof targets;
-the combination is checked, including the purity premise needed by flag Euler transfer. -/
+/-! Conditional Proposition 3.12. The torus integral and its degree shift are implemented;
+the degree, odd-character, and flag Euler identities are remaining geometric proof targets. -/
 @[expose] public section
 noncomputable section
 open DirectSum
@@ -23,8 +24,13 @@ abbrev TK := ↥(construction P).TK
 def twistedWeylMap : {f : C(Flag P × TK P, P.group.G) // ∀ g : P.group.G, ∀ t : TK P,
     f (g, t) = g * (t : P.group.G) * (P.sigma g)⁻¹} := by sorry
 
-/-- Right slant product with the oriented fundamental class of T_K. -/
-def torusSlant : Total (Flag P × TK P) →ₗ[ℚ] Total (Flag P) := by sorry
+/-- The rational image of the integral class for the chosen orientation of T_K. -/
+def torusFundamentalClass : RationalHomology (TK P) (Module.finrank ℝ (torusLie P)) := by
+  letI := (construction P).torusCompact
+  letI := (construction P).torusCharts
+  exact rationalizeHomology _ _ ((construction P).torusOrientation.fundamentalClass rfl)
+
+def torusSlant := rightSlant (Flag P) (TK P) _ (torusFundamentalClass P)
 
 def torusIntegral := (torusSlant P).comp (pullback (twistedWeylMap P).val)
 /-- Integration along π : G/T_K → X. -/
@@ -38,7 +44,9 @@ def flagClass := cup (jacobianCharacter P)
   (pullback (flagProjection P).val (oddProduct (construction P).datum))
 
 /-- Dimension shift after integration over T_K. -/
-theorem torus_orientation_pure : torusIntegral P (groupOrientation P.group) ∈ topPart P := by sorry
+theorem torus_orientation_pure : torusIntegral P (groupOrientation P.group) ∈ topPart P := by
+  simp only [torusIntegral, LinearMap.comp_apply, groupOrientation, pullback, DirectSum.lmap_of]
+  exact rightSlant_pure _ _ _ _ _ _
 
 /-- Lemma 3.13 and successive fibre integrations on the orientation class. -/
 theorem twistedWeyl_degree : ∃ d : ℤ, d ≠ 0 ∧
