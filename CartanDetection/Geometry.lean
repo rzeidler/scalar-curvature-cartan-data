@@ -1,6 +1,6 @@
 module
 public import CartanDetection.LiftedPresentation
-public import CartanDetection.CorootPeriods
+public import CartanDetection.RegularBox
 
 /-! Existence of the simply connected compact symmetric presentation. -/
 @[expose] public section

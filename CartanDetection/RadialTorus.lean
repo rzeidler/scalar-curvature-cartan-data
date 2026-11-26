@@ -84,10 +84,10 @@ theorem lie_radialTorus : (lieSubalgebraOfSubgroup (I := model U.E) (radialTorus
   · intro x hx; apply (mem_lieSubalgebraOfSubgroup hA.isClosed).mpr
     intro r; exact Subgroup.le_topologicalClosure _ ⟨Multiplicative.ofAdd ⟨_,(radialSpace U s).smul_mem r hx⟩,rfl⟩
 
-/-- A single regular radial element, not merely maximality of a family:
-its centralizer in the minus eigenspace is precisely the radial space. -/
-theorem exists_regular_radial : ∃ H ∈ radialSpace U s, ∀ x : LieU U, lieMap s x = -x →
-    (⁅x,H⁆ = 0 ↔ x ∈ radialSpace U s) := by
+/-- The logarithm of a dense generator tests centralization of the entire flat,
+including centralization by vectors in the plus eigenspace. -/
+theorem exists_regular_flat : ∃ H ∈ radialSpace U s, ∀ x : LieU U,
+    (⁅x,H⁆ = 0 ↔ ∀ y ∈ radialSpace U s, ⁅x,y⁆ = 0) := by
   let A := radialTorus U s
   have hA := radialTorus_isTorus U s
   obtain ⟨g,hg,hgen⟩ := hA.exists_closedZpowers_eq (I := model U.E)
@@ -95,7 +95,7 @@ theorem exists_regular_radial : ∃ H ∈ radialSpace U s, ∀ x : LieU U, lieMa
   rw [← hA.image_lieExp_lieSubalgebraOfSubgroup (I := model U.E)] at hg
   obtain ⟨H,hH,rfl⟩ := hg
   have hr : H ∈ radialSpace U s := lie_radialTorus U s ▸ hH
-  refine ⟨H,hr,fun x hx => ⟨fun hc => mem_radial_of_commute U s hx ?_,fun h => (radialSpace_maximal U s).prop.2 _ h _ hr⟩⟩
+  refine ⟨H,hr,fun x => ⟨fun hc => ?_,fun h => h H hr⟩⟩
   have hC : x ∈ lieSubalgebraOfSubgroup (I := model U.E) (Subgroup.centralizer (A : Set U.G)) := by
     apply (mem_lieSubalgebraOfSubgroup (Set.isClosed_centralizer _)).mpr
     intro r
@@ -107,5 +107,12 @@ theorem exists_regular_radial : ∃ H ∈ radialSpace U s, ∀ x : LieU U, lieMa
     exact fun a ha => (Subgroup.mem_centralizer_singleton_iff.mp (hle ha)).eq
   intro y hy
   exact lie_eq_zero_of_mem_lieSubalgebraOfSubgroup_centralizer hC (show y ∈ (lieSubalgebraOfSubgroup (I := model U.E) A).toSubmodule from lie_radialTorus U s ▸ hy)
+
+/-- Its centralizer in the minus eigenspace is precisely the radial space. -/
+theorem exists_regular_radial : ∃ H ∈ radialSpace U s, ∀ x : LieU U, lieMap s x = -x →
+    (⁅x,H⁆ = 0 ↔ x ∈ radialSpace U s) := by
+  obtain ⟨H,hr,h⟩ := exists_regular_flat U s
+  exact ⟨H,hr,fun x hx => ⟨fun hc => mem_radial_of_commute U s hx ((h x).mp hc),
+    fun hm => (radialSpace_maximal U s).prop.2 _ hm _ hr⟩⟩
 
 end CartanDetection.Helgason
