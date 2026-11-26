@@ -1,5 +1,6 @@
 module
 public import CartanDetection.LiftedPresentation
+public import CartanDetection.NormalizedRoots
 
 /-! Existence of the simply connected compact symmetric presentation. -/
 @[expose] public section
