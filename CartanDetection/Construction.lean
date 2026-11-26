@@ -1,6 +1,7 @@
 module
 public import CartanDetection.Cohomology
 public import CartanDetection.IsotropyTorus
+public import CartanDetection.FundamentalModules
 
 @[expose] public section
 noncomputable section
