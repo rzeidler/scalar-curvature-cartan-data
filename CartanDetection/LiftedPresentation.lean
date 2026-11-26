@@ -1,5 +1,5 @@
 module
-public import CartanDetection.OrbitMetric
+public import CartanDetection.LiftedCompact
 
 /-! Assemble the lifted geometry into a presentation. Metric calibration need only be
 checked at p on the negative eigenspace: the kernel computation identifies horizontal
@@ -62,14 +62,13 @@ theorem ker_factor {A B : Type} [Zero B] {D : A → B} {q : A → B} {a : B → 
 set_option maxHeartbeats 650000 in
 /-- A reference metric alone does not suffice: its restriction to the negative
 eigenspace must equal the pullback of the specified metric of X. -/
-def presentationOfLift (hc : CompactSpace X.liftedGroup) (hf : X.liftedFixed p ≤ X.liftedStabilizer p)
+def presentationOfLift (hf : X.liftedFixed p ≤ X.liftedStabilizer p)
     (B : AdMetric JG X.liftedGroup) (hB : ∀ v w, B.form (X.sigmaD p v) (X.sigmaD p w) = B.form v w)
     (hcal : ∀ v w : V, X.sigmaD p v = -v → X.sigmaD p w = -w →
       B.form v w = inner ℝ (show TangentSpace IX p from X.orbitD p v) (X.orbitD p w)) : Presentation X := by
   letI : ChartedSpace (X.E × X.stabilizerLieModel p) X.isomComponent := IsometryAtlas.charts X p
   letI : ChartedSpace (X.E × X.stabilizerLieModel p) X.liftedGroup := TauCeti.UniversalCover.instChartedSpace _
   letI : LieGroup JG ∞ X.liftedGroup := X.liftedLieGroup p
-  letI : CompactSpace X.liftedGroup := hc
   letI : FiniteDimensional ℝ (X.E × X.stabilizerLieModel p) := (X.actingGroup p).modelFinite
   refine packLift X (G := X.liftedGroup) (J := JG) modelWithCornersSelf_prod.symm
     (X.liftedInvolution p).toMulEquiv (X.liftedInvolution_square p) (X.liftedInvolution_smooth p)
