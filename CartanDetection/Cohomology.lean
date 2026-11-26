@@ -1,8 +1,8 @@
 module
-public import CartanDetection.Datum
+public import CartanDetection.Roots
 public import CartanDetection.Orientation
 public import CartanDetection.RightSlant
-public import TauCeti.AlgebraicTopology.Singular.AddCircle
+public import CartanDetection.CoverCharacter
 
 /-! The cohomological input and the degree detection class of a Cartan datum. -/
 @[expose] public section
@@ -18,19 +18,10 @@ def groupOrientation (H : CompactLie) [SimplyConnectedSpace H.G] : Total H.G :=
 def spaceOrientation (X : SymmetricSpace) : Total X.M :=
   DirectSum.of _ X.dim (normalizedTopClass (chosenOrientation X.M X.E))
 
-/-- TODO: ordered lists of the fundamental representations for choices of a maximal torus,
-positive system and enumeration of its simple roots (one entry per root, no repetitions). -/
-def IsOrderedFundamental (H : CompactLie) (rs : List (UnitaryRep H)) : Prop := by sorry
-
-/-- TODO: ordinary even Chern character of the bundle on G × S¹ clutched by ρ. -/
+/-- The ordinary even Chern character of the mapping-torus bundle on G × S¹. -/
 def clutchedEvenCharacter {H : CompactLie} (ρ : UnitaryRep H) :
-    {c : Total (H.G × AddCircle (1 : ℝ)) // ∀ n, Odd n → c n = 0} := by sorry
-
-/-- The positive circuit t ↦ [t] on the period-one circle, with rational coefficients. -/
-def circleCircuit : RationalHomology (AddCircle (1 : ℝ)) 1 :=
-  rationalizeHomology _ 1 (((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).map
-    (ModuleCat.ofHom (ULift.moduleEquiv.symm.toLinearMap : ℤ →ₗ[ℤ] ULift.{0} ℤ))).app
-      (TopCat.of (AddCircle (1 : ℝ))) (AddCircle.fundamentalClass 1))
+    {c : Total (H.G × AddCircle (1 : ℝ)) // ∀ n, Odd n → c n = 0} :=
+  Chern.character (Clutching.bundleCore ρ) (H.dim + 1)
 
 def oddCharacter {H : CompactLie} (ρ : UnitaryRep H) : Total H.G :=
   rightSlant H.G (AddCircle (1 : ℝ)) 1 circleCircuit (clutchedEvenCharacter ρ).val
@@ -46,12 +37,21 @@ def OrientationInput : Prop := ∀ (H : CompactLie) [SimplyConnectedSpace H.G]
 
 /-- Descent of the Cartan map gK ↦ g σ(g)⁻¹ through the quotient projection. -/
 def cartanMap {X : SymmetricSpace} (P : Presentation X) :
-    {c : C(X.M, P.group.G) // ∀ g, c (P.proj g) = g * (P.sigma g)⁻¹} := by sorry
+    {c : C(X.M, P.group.G) // ∀ g, c (P.proj g) = g * (P.sigma g)⁻¹} := by
+  let π : C(P.group.G, X.M) := ⟨P.proj, P.projSmooth.continuous⟩
+  have hπ : Topology.IsQuotientMap π :=
+    .of_surjective_continuous P.onto π.continuous
+  let F : C(P.group.G, P.group.G) :=
+    ⟨fun g => g * (P.sigma g)⁻¹, continuous_id.mul P.sigmaSmooth.continuous.inv⟩
+  have hf : Function.FactorsThrough F π := by
+    intro g h e
+    have he := (P.fiber g h).mp e
+    rw [map_mul, map_inv, inv_mul_eq_iff_eq_mul] at he
+    change g * (P.sigma g)⁻¹ = h * (P.sigma h)⁻¹
+    simp [he, mul_assoc]
+  exact ⟨hπ.lift F hf, fun g => DFunLike.congr_fun (hπ.lift_comp F hf) g⟩
 
 def cartanPullback {X : SymmetricSpace} (P : Presentation X) := pullback (cartanMap P).val
-/-- TODO: rational Chern–Weil character for the cover module and principal bundle G → X. -/
-def coverCharacter {X : SymmetricSpace} (P : Presentation X) (W : UnitaryRep (spinCover P).H) :
-    Total X.M := by sorry
 
 def oddProduct {X : SymmetricSpace} {P : Presentation X} (D : CartanDatum P) : Total X.M :=
   orderedProduct (List.ofFn (fun j => cartanPullback P (oddCharacter (D.V j))))

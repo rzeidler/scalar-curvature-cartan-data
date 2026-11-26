@@ -1,5 +1,9 @@
 module
-public import CartanDetection.Construction
+public import CartanDetection.FlagManifold
+public import CartanDetection.TorusCircuit
+public import CartanDetection.WeylValue
+public import CartanDetection.CharacterJacobian
+public import CartanDetection.Gysin
 public import CartanDetection.RightSlant
 public import Mathlib.GroupTheory.Coset.Defs
 public import Mathlib.Topology.Algebra.Group.Quotient
@@ -8,37 +12,31 @@ public import Mathlib.Topology.Algebra.Group.Quotient
 the degree, odd-character, and flag Euler identities are remaining geometric proof targets. -/
 @[expose] public section
 noncomputable section
-open DirectSum
+open DirectSum Manifold
+open scoped ContDiff Manifold
 namespace CartanDetection
 variable {X : SymmetricSpace} (P : Presentation X)
 
-abbrev Flag := P.group.G ⧸ (construction P).TK
 abbrev flagDim := P.group.dim - Module.finrank ℝ (torusLie P)
 
 def topPart : Submodule ℚ (Total (Flag P)) :=
   LinearMap.range (DirectSum.lof ℚ ℕ (Cohomology (Flag P)) (flagDim P))
 
-abbrev TK := ↥(construction P).TK
-
-/-- The twisted Weyl map on cosets (continuity and descent are pending). -/
-def twistedWeylMap : {f : C(Flag P × TK P, P.group.G) // ∀ g : P.group.G, ∀ t : TK P,
-    f (g, t) = g * (t : P.group.G) * (P.sigma g)⁻¹} := by sorry
-
-/-- The rational image of the integral class for the chosen orientation of T_K. -/
-def torusFundamentalClass : RationalHomology (TK P) (Module.finrank ℝ (torusLie P)) := by
-  letI := (construction P).torusCompact
-  letI := (construction P).torusCharts
-  exact rationalizeHomology _ _ ((construction P).torusOrientation.fundamentalClass rfl)
-
 def torusSlant := rightSlant (Flag P) (TK P) _ (torusFundamentalClass P)
 
 def torusIntegral := (torusSlant P).comp (pullback (twistedWeylMap P).val)
-/-- Integration along π : G/T_K → X. -/
-def flagIntegral : Total (Flag P) →ₗ[ℚ] Total X.M := by sorry
-def flagProjection : {f : C(Flag P, X.M) // ∀ g : P.group.G, f g = P.proj g} := by sorry
+def flagProjection : {f : C(Flag P, X.M) // ∀ g : P.group.G, f g = P.proj g} := by
+  let q : C(P.group.G, Flag P) := ⟨QuotientGroup.mk, QuotientGroup.continuous_mk⟩
+  have hq : Topology.IsQuotientMap q := QuotientGroup.isQuotientMap_mk _
+  let π : C(P.group.G, X.M) := ⟨P.proj, P.projSmooth.continuous⟩
+  have hf : Function.FactorsThrough π q := by
+    intro g h e
+    exact (P.fiber g h).mpr (isotropyTorus_fixed P ⟨_, QuotientGroup.eq.mp e⟩)
+  exact ⟨hq.lift π hf, fun g => DFunLike.congr_fun (hq.lift_comp π hf) g⟩
 
-/-- Torus character of the restricted fundamental-character Jacobian. -/
-def jacobianCharacter : Total (Flag P) := by sorry
+/-- Integration along π : G/T_K → X by the graph Thom class and slant against [G/T_K]. -/
+def flagIntegral : Total (Flag P) →ₗ[ℚ] Total X.M :=
+  Gysin.integral (flagProjection P).val (FlagManifold.fundamentalClass P)
 
 def flagClass := cup (jacobianCharacter P)
   (pullback (flagProjection P).val (oddProduct (construction P).datum))
@@ -47,6 +45,27 @@ def flagClass := cup (jacobianCharacter P)
 theorem torus_orientation_pure : torusIntegral P (groupOrientation P.group) ∈ topPart P := by
   simp only [torusIntegral, LinearMap.comp_apply, groupOrientation, pullback, DirectSum.lmap_of]
   exact rightSlant_pure _ _ _ _ _ _
+
+/-- The Gysin map takes homogeneous top classes on the flag to multiples of [X]*.
+This degree argument does not establish integrality or nonvanishing of the coefficient. -/
+theorem flagIntegral_top {a : Total (Flag P)} (ha : a ∈ topPart P) :
+    ∃ c : ℚ, flagIntegral P a = c • spaceOrientation X := by
+  obtain ⟨v, rfl⟩ := ha
+  have hd := quotient_finrank_add P.group (isotropyTorus P) (FlagManifold.closedTorus P)
+  change Module.finrank ℝ (FlagManifold.E P) + Module.finrank ℝ (torusLie P) = P.group.dim at hd
+  have h := Gysin.integral_pure (flagProjection P).val (FlagManifold.fundamentalClass P) (flagDim P) v
+  have he : flagDim P + X.dim - Module.finrank ℝ (FlagManifold.E P) = X.dim := by
+    unfold flagDim
+    omega
+  rw [he] at h
+  obtain ⟨u, hu⟩ := h
+  let o := chosenOrientation X.M X.E
+  refine ⟨topEvaluation o u, hu.symm.trans ?_⟩
+  change _ = _ • DirectSum.lof ℚ ℕ _ X.dim (normalizedTopClass o)
+  rw [← map_smul]
+  apply congrArg
+  apply (topEvaluation o).injective
+  rw [map_rat_smul, eval_normalizedTopClass, smul_eq_mul, mul_one]
 
 /-- Lemma 3.13 and successive fibre integrations on the orientation class. -/
 theorem twistedWeyl_degree : ∃ d : ℤ, d ≠ 0 ∧

@@ -1,5 +1,8 @@
 module
-public import CartanDetection.Geometry
+public import CartanDetection.CoverDifferential
+public import CartanDetection.SpinCover
+public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+public import Mathlib.LinearAlgebra.Basis.SMul
 public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Analysis.InnerProductSpace.TensorProduct
@@ -11,19 +14,6 @@ noncomputable section
 open Manifold
 open scoped Manifold ContDiff ComplexOrder Bundle TensorProduct
 namespace CartanDetection
-
-/-- A spin isotropy cover, with the map to the ambient group and the nontrivial kernel element. -/
-structure CoverData {X : SymmetricSpace} (P : Presentation X) where
-  H : CompactLie
-  q : H.G →* P.group.G
-  smooth : ContMDiff (model H.E) (model P.group.E) ∞ q
-  image (g : P.group.G) : (∃ h, q h = g) ↔ P.sigma g = g
-  z : H.G
-  nontrivial : z ≠ 1
-  kernel (h : H.G) : q h = 1 ↔ h = 1 ∨ h = z
-
-/-- TODO: construct specifically the isotropy pullback of Spin → SO (not an arbitrary cover). -/
-def spinCover {X : SymmetricSpace} (P : Presentation X) : CoverData P := by sorry
 
 /-- Bundle the space so that its type can vary with the representation; no basis is data. -/
 structure HermitianSpace where
@@ -86,7 +76,31 @@ def fullAction (D : CartanDatum P) (h : (spinCover P).H.G) : (fullSpace D).Op :=
 def metricBasis (P : Presentation X) :
     {b : Module.Basis (Fin (spinCover P).H.dim) ℝ (spinCover P).H.E // ∀ i j,
       let dq := mfderiv (model (spinCover P).H.E) (model P.group.E) (spinCover P).q 1
-      P.B (dq (b i)) (dq (b j)) = if i = j then 1 else 0} := by sorry
+      P.B (dq (b i)) (dq (b j)) = if i = j then 1 else 0} := by
+  let C := spinCover P
+  let dq := mfderiv (model C.H.E) (model P.group.E) C.q 1
+  have hinj : Function.Injective dq :=
+    injective_mfderiv_one C.q C.smooth (U := {C.z}ᶜ) isClosed_singleton.isOpen_compl
+      C.nontrivial.symm fun x hx h => ((C.kernel x).1 h).resolve_right hx
+  let B : LinearMap.BilinForm ℝ C.H.E := P.B.comp dq.toLinearMap dq.toLinearMap
+  have hsym : LinearMap.IsSymm B := ⟨fun x y => P.symmB _ _⟩
+  -- Choose an orthogonal basis for the pullback form, then normalize each vector.
+  let b := (LinearMap.BilinForm.exists_orthogonal_basis hsym).choose
+  have hb : B.IsOrthoᵢ b := (LinearMap.BilinForm.exists_orthogonal_basis hsym).choose_spec
+  have hpos i : 0 < B (b i) (b i) :=
+    P.posB _ (fun h => b.ne_zero i (hinj (h.trans dq.map_zero.symm)))
+  let c i : ℝˣ := Units.mk0 (Real.sqrt (B (b i) (b i)))⁻¹
+    (inv_ne_zero (Real.sqrt_pos.2 (hpos i)).ne')
+  refine ⟨b.unitsSMul c, fun i j => ?_⟩
+  change B ((b.unitsSMul c) i) ((b.unitsSMul c) j) = _
+  simp only [Module.Basis.unitsSMul_apply, Units.smul_def, map_smul,
+    LinearMap.smul_apply, smul_eq_mul]
+  by_cases h : i = j
+  · subst j
+    simp only [↓reduceIte, c, Units.val_mk0]
+    rw [← mul_assoc, ← mul_inv, ← sq, Real.sq_sqrt (hpos i).le,
+      inv_mul_cancel₀ (hpos i).ne']
+  · simp [h, hb h]
 
 /-- Real differential of the action with values in complex endomorphisms. -/
 def infinitesimal (D : CartanDatum P) : (spinCover P).H.E →L[ℝ] (fullSpace D).Op :=

@@ -58,6 +58,9 @@ attribute [instance] CompactLie.modelNorm CompactLie.modelSpace CompactLie.model
 attribute [instance] CompactLie.group CompactLie.top CompactLie.hausdorff CompactLie.compact
   CompactLie.charts CompactLie.smooth CompactLie.lie
 
+instance (H : CompactLie) : IsTopologicalGroup H.G :=
+  topologicalGroup_of_lieGroup (model H.E) ∞
+
 /-- Dimensions used for cohomological degrees, not extra structure. -/
 abbrev SymmetricSpace.dim (X : SymmetricSpace) := Module.finrank ℝ X.E
 abbrev CompactLie.dim (H : CompactLie) := Module.finrank ℝ H.E
