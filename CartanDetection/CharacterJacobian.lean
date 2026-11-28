@@ -1,5 +1,5 @@
 module
-public import CartanDetection.Construction
+public import CartanDetection.ConstructionDef
 public import Mathlib.Topology.Algebra.Group.Quotient
 public import Mathlib.GroupTheory.Perm.Sign
 
@@ -47,7 +47,7 @@ Slanting first over clutching time and then over bᵢ therefore gives
 μ(bᵢ) ch(Eμ), with multiplicity already included in Eμ. -/
 def entry (a i : Idx P) : Total (Flag P) :=
   rightSlant (Flag P) Clutching.T 1 circleCircuit
-    (pullback (gauge P (i.cast (construction P).orbitRank)) (oddCharacter ((construction P).reps.get ((rows P).get a))))
+    (Rational.pullback (gauge P (i.cast (construction P).orbitRank)) (Rational.oddCharacter ((construction P).reps.get ((rows P).get a))))
 
 end Jacobian
 

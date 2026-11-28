@@ -29,9 +29,12 @@ def cupUnit (Y : Type) [TopologicalSpace Y] : Total Y :=
 def orderedProduct {Y : Type} [TopologicalSpace Y] (xs : List (Total Y)) : Total Y :=
   xs.foldr cup (cupUnit Y)
 
+namespace Rational
+
 def pullback {A B : Type} [TopologicalSpace A] [TopologicalSpace B] (f : C(A, B)) :
     Total B →ₗ[ℚ] Total A :=
   DirectSum.lmap (fun n => (TopCat.singularCohomologyMap (R := QCoeff) (M := QCoeff)
     (k := ℚ) (TopCat.ofHom f) n).hom)
 
+end Rational
 end CartanDetection

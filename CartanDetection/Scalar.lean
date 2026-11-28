@@ -1,5 +1,7 @@
 module
 public import CartanDetection.Construction
+public import CartanDetection.CasimirTransport
+public import CartanDetection.SymmetricCurvature
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 
@@ -46,9 +48,18 @@ def weylVector : Weight P :=
 
 def casimirValue (μ : Weight P) : ℝ := (μ + (2 : ℝ) • weylVector P) (weightSharp P μ)
 
-/-- Lemma 3.17. -/
-theorem coefficient_weight_hull :
-    fullWeights P (construction P).datum ⊆ convexHull ℝ (spinWeights P) := by sorry
+theorem positiveRoots_finite : {α ∈ adjointRoots P.group (isotropyTorus P) (sigmaEigenspace P 1) |
+    0 < α (chamberPoint P)}.Finite := (adjointRoots_finite ..).subset fun _ h => h.1
+
+theorem weightSharp_spec (μ : Weight P) (u : torusLie P) :
+    P.B (weightSharp P μ : P.group.E) (u : P.group.E) = μ u :=
+  congrArg (fun l : Weight P => l u) ((weightSharp P).symm_apply_apply μ)
+
+theorem casimirValue_eq (μ : Weight P) : casimirValue P μ =
+    μ (weightSharp P μ) + ∑ α ∈ (positiveRoots_finite P).toFinset, α (weightSharp P μ) := by
+  simp only [casimirValue, weylVector, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul,
+    LinearMap.coe_sum, Finset.sum_apply]
+  ring
 
 /-- The sublevel sets of the Casimir polynomial are convex: the Jensen gap
 is a nonnegative multiple of the squared distance in the dual metric. -/
@@ -78,7 +89,22 @@ theorem convex_casimir_sublevel (c : ℝ) : Convex ℝ {μ | casimirValue P μ �
 
 /-- The representation-theoretic part of Lemma 3.18, before taking convex combinations. -/
 theorem spin_weight_bound_on_weights {μ : Weight P} (h : μ ∈ spinWeights P) :
-    casimirValue P μ ≤ scalarCurvature X (P.proj 1) / 8 := by sorry
+    casimirValue P μ ≤ scalarCurvature X (P.proj 1) / 8 := by
+  classical
+  obtain ⟨r, k, θ, b, hb, hrot, hfix, ε, rfl⟩ := h
+  have hfin := positiveRoots_finite P
+  have h1 := spinWeight_le_bracket θ b hb hrot hfix ε hfin.toFinset (fun α => hfin.mem_toFinset)
+    (weightSharp P) (weightSharp_spec P) _ rfl
+  have hspan : sigmaEigenspace P (-1) ≤ Submodule.span ℝ (Set.range fun i => (b i : P.group.E)) := by
+    intro x hx
+    have hx' : (⟨x, hx⟩ : sigmaEigenspace P (-1)) ∈ Submodule.span ℝ (Set.range b) := by
+      rw [b.span_eq]; trivial
+    have hm : x ∈ (Submodule.span ℝ (Set.range b)).map (sigmaEigenspace P (-1)).subtype := ⟨_, hx', rfl⟩
+    rw [Submodule.map_span, ← Set.range_comp] at hm
+    exact hm
+  have h2 := scalarCurvature_eq_bracket P (fun i => (b i : P.group.E)) (fun i => (b i).prop) hb hspan
+  rw [casimirValue_eq P, h2]
+  linarith
 
 /-- Lemma 3.18. -/
 theorem spin_weight_bound {μ : Weight P} (h : μ ∈ convexHull ℝ (spinWeights P)) :
@@ -89,9 +115,14 @@ theorem spin_weight_bound {μ : Weight P} (h : μ ∈ convexHull ℝ (spinWeight
 A bound for all weights in particular bounds the highest weights. -/
 theorem scalarDetecting_of_weight_bound (D : CartanDatum P)
     (h : ∀ μ ∈ fullWeights P D, casimirValue P μ ≤ scalarCurvature X (P.proj 1) / 8) :
-    ScalarDetecting D := by sorry
-
-theorem constructed_scalarDetecting : ScalarDetecting (construction P).datum :=
-  scalarDetecting_of_weight_bound P _ fun _ h => spin_weight_bound P (coefficient_weight_hull P h)
+    ScalarDetecting D := by
+  classical
+  have hfin := positiveRoots_finite P
+  refine metricCasimir_le D hfin.toFinset (fun α => hfin.mem_toFinset) (weightSharp P)
+    (weightSharp_spec P) _ ?_
+  rintro μ ⟨v, hv0, hv⟩
+  have hμ := h μ ⟨v, hv0, fun u w hw => hv u w ((coverD_apply P w).trans hw)⟩
+  rw [← casimirValue_eq P]
+  exact hμ
 
 end CartanDetection

@@ -109,10 +109,13 @@ def signCharacter (hs : s*s = 1) : Total X.M :=
 
 end CoverData
 
+namespace Rational
+
 /-- The sum of the two central-sign characters, each computed in rational cohomology.
 This does not assert that the representation itself descends. -/
 def coverCharacter {X : SymmetricSpace} (P : Presentation X) (W : UnitaryRep (spinCover P).H) :
     Total X.M :=
   (spinCover P).signCharacter W 1 (by norm_num) + (spinCover P).signCharacter W (-1) (by norm_num)
 
+end Rational
 end CartanDetection
