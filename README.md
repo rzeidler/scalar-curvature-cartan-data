@@ -178,14 +178,11 @@ input.
 
 ## Dependencies
 
-| Dependency | Source | Pinned revision | Used for |
-|---|---|---|---|
-| Lean | `leanprover/lean4` | `v4.36.0` (`lean-toolchain`) | Compiler and kernel |
-| [TauCeti](https://github.com/TauCetiProject/TauCeti) | direct requirement in `lakefile.toml`, tag `v4.36.0` | `d91980bd` | de Rham cohomology (`deRhamAlgebra`, pullback, integration of top forms, degree theory), differential forms, Lie groups and Lie algebras, Levi-Civita connection and scalar curvature |
-| [Mathlib](https://github.com/leanprover-community/mathlib4) | transitive, through TauCeti | `fc4f59e5` | manifolds, Lie groups, inner product spaces, linear algebra, root systems, topology |
+Lean `v4.36.0`, with revisions locked in `lake-manifest.json`:
 
-All revisions are locked in `lake-manifest.json`. Mathlib's own dependencies (batteries,
-aesop, Qq, ProofWidgets, plausible, LeanSearchClient, import-graph, Cli) are locked there as well.
+- [TauCeti](https://github.com/TauCetiProject/TauCeti) (tag `v4.36.0`): de Rham cohomology,
+  differential forms, degree theory, Lie groups, scalar curvature.
+- [Mathlib](https://github.com/leanprover-community/mathlib4) (through TauCeti).
 
 ## Build
 
