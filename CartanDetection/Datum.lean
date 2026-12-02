@@ -1,6 +1,6 @@
 module
-public import CartanDetection.CoverDifferential
-public import CartanDetection.SpinCover
+public import CartanDetection.Lib.CoverDifferential
+public import CartanDetection.Lib.SpinCover
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import Mathlib.LinearAlgebra.Basis.SMul
 public import Mathlib.Analysis.InnerProductSpace.Positive
