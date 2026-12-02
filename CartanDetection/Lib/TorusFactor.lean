@@ -1,9 +1,11 @@
 module
 public import CartanDetection.Lib.JacobianDescent
-public import CartanDetection.Lib.TwistedWeylDegree
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Positivity
 public import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 public import TauCeti.MeasureTheory.Measure.Haar.OfBasis
+public import CartanDetection.Lib.TwistedWeylVolume
+public import CartanDetection.Lib.SubgroupTangent
+public import TauCeti.Geometry.Manifold.Orientation.TopForm
 
 /-! The torus factor `ϑ^1 ⋯ ϑ^s` on `T_K` is the complexification of a real, nowhere vanishing
 top form; in particular its integral over `T_K` (for the orientation it defines) is nonzero. -/

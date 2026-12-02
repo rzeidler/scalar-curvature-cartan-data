@@ -1,6 +1,12 @@
 module
 public import CartanDetection.Lib.AmbientTorus
-public import CartanDetection.Lib.CorootPeriods
+public import CartanDetection.Lib.CharacterExp
+public import CartanDetection.Lib.FundamentalModules
+public import CartanDetection.Lib.RealToralRoots
+public import CartanDetection.Lib.CompactRootSpeed
+public import CartanDetection.Lib.CompactSemisimple
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.LinearAlgebra.RootSystem.BaseExists
 
 /-! An ordered fundamental list for a compact simply connected group, adapted to a given maximal
 torus and a regular point of its Lie algebra.

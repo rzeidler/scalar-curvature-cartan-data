@@ -1,7 +1,8 @@
 module
-public import CartanDetection.Lib.WeightCurvDescent
 public import CartanDetection.Lib.ScalarTrace
 public import CartanDetection.Lib.TorusProjection
+public import CartanDetection.Lib.MaurerCartan
+public import CartanDetection.Lib.FlagDescent
 
 /-! Equivariant-basic forms for `G → G/T_K`: `End(W)`-valued forms on `G` which are horizontal
 and transform under right translation by `s ∈ T_K` by conjugation with `W(ŝ)`, for a module `W`

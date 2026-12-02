@@ -1,8 +1,8 @@
 module
 public import CartanDetection.Lib.TopIntegral
-public import CartanDetection.Lib.PullbackMul
 public import CartanDetection.Lib.WeightTransgression
-public import CartanDetection.Lib.OddCharacterInvariant
+public import CartanDetection.Lib.RealClasses
+public import CartanDetection.Lib.ChernWeil
 
 /-! General tools for assembling the degree argument: classes of real parts commute with
 pullback, and products with a homogeneous class only see one component. -/

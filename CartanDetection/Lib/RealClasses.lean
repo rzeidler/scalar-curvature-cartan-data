@@ -1,5 +1,4 @@
 module
-public import CartanDetection.Lib.PullbackMul
 public import CartanDetection.Lib.FormAlgebraExtras
 
 /-! A bridge between real closed forms, their de Rham classes, and the ring `FormAlg I M ℂ` of

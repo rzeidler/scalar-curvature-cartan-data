@@ -1,8 +1,9 @@
 module
-public import CartanDetection.Lib.TangentExp
 public import TauCeti.Geometry.Lie.Subgroup.Torus
 public import TauCeti.Geometry.Lie.Adjoint.Exponential.Formula
 import TauCeti.Geometry.Lie.Exponential.Classification
+public import CartanDetection.GeometryBase
+public import TauCeti.Geometry.Lie.Functor
 
 /-! The maximal flat used in VII.8.2. Maximize an abelian linear subspace of
 the negative eigenspace. Its exponential generates an inverted torus: taking

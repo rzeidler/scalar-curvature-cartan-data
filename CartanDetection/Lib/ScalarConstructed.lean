@@ -1,6 +1,5 @@
 module
 public import CartanDetection.Lib.ConstructionDef
-public import CartanDetection.Lib.Scalar
 public import CartanDetection.Lib.WeightHull
 
 /-! Proposition 3.16 for the constructed datum. -/

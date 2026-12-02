@@ -1,7 +1,5 @@
 module
 public import CartanDetection.Lib.Roots
-public import CartanDetection.Lib.Orientation
-public import CartanDetection.Lib.RightSlant
 public import CartanDetection.Lib.CoverCharacter
 
 /-! The cohomological input and the degree detection class of a Cartan datum. -/

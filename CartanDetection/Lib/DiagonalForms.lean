@@ -1,6 +1,7 @@
 module
 public import CartanDetection.Lib.FormAlgebraExtras
 public import CartanDetection.Lib.TransgressionOdd
+public import CartanDetection.Lib.ChernWeil
 
 /-! Forms with values in a simultaneously diagonalized family of endomorphisms. For a family of
 orthogonal idempotents `E i` of trace one summing to the identity, `(s i) ↦ ∑ i, s i · E i` is a

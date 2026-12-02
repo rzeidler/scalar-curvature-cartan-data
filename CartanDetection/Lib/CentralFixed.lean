@@ -1,6 +1,8 @@
 module
-public import CartanDetection.Lib.DeckGenerators
 public import TauCeti.Geometry.Lie.Subgroup.Center
+public import CartanDetection.Lib.OrbitMetric
+public import CartanDetection.Lib.ReflectionPoles
+public import CartanDetection.Lib.SmoothReflection
 
 /-! Effectivity separates central isometries by their value at one point. In particular
 central isometries commuting with its reflection are finite. On the universal cover their

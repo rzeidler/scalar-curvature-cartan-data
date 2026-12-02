@@ -21,7 +21,7 @@ in the target or its proof route.
 
 ```sh
 cd lean
-lake exe cache get  # mathlib binary cache, optional but recommended on a fresh checkout
+lake exe cache get  # download compiled Mathlib; run before the first build or opening files in VS Code
 lake build
 ```
 

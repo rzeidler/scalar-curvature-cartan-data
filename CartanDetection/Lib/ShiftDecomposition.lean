@@ -1,6 +1,6 @@
 module
 public import CartanDetection.Lib.ScalarTrace
-public import CartanDetection.Lib.ConjClassForms
+public import CartanDetection.Lib.WeightDecomposition
 
 /-! The basis expansion of the shift form on `G/T_K × T_K`:
 `ρ(κ)⁻¹∇ρ(κ) - ∇ = ∑_l p₂^*ϑ^l · p₁^*B_l`, where `ϑ^l` are the coordinates of the Maurer–Cartan

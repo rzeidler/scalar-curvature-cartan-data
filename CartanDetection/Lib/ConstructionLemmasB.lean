@@ -4,6 +4,9 @@ public import CartanDetection.Lib.SpinTransport
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import CartanDetection.Lib.SpinCasimir
+public import CartanDetection.Lib.ToralCasimir
+public import Mathlib.Algebra.Order.Star.Real
 
 /-! Leaf lemmas for Lemma 3.17: finite-dimensional separation in a dual space, existence
 of an adapted rotation frame of 𝔭 for the isotropy torus, and the support function of the

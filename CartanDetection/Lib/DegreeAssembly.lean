@@ -3,6 +3,10 @@ public import CartanDetection.Lib.ProductIntegral
 public import CartanDetection.Lib.InvariantClasses
 public import CartanDetection.Lib.CoverCharacterFlag
 public import CartanDetection.Lib.FlagIdentity
+public import CartanDetection.Lib.TorusFactor
+public import CartanDetection.Lib.TwistedWeylDegree
+public import CartanDetection.Lib.AssemblyTools
+public import CartanDetection.Lib.PullbackMul
 
 /-! Assembly of degree detection from the orientation identity: the pullback of the product of
 odd characters under the twisted Weyl map is computed on `G/T_K × T_K`, the character identity

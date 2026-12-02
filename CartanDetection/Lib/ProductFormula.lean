@@ -3,6 +3,8 @@ public import CartanDetection.Lib.ShiftDecomposition
 public import CartanDetection.Lib.RealClasses
 public import CartanDetection.Lib.DetProduct
 public import CartanDetection.Lib.OrbitProduct
+public import CartanDetection.Lib.ConjClassForms
+public import CartanDetection.Lib.JointWeights
 
 /-! The product formula of Lemma 3.14: the product of the classes `A_j = κ^* ch^odd(ρ_j)` over
 the orbit representatives is represented by `det(p₁^* C_{j,l}) · p₂^*(ϑ^1 ⋯ ϑ^s)`, where

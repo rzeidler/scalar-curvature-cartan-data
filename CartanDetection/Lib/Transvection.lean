@@ -1,6 +1,7 @@
 module
 public import CartanDetection.Lib.SmoothReflection
 public import Mathlib.Topology.Algebra.Group.Subgroup
+public import CartanDetection.Lib.PointSymmetry
 
 /-! Transitivity of the identity isometry component by midpoint reflections. -/
 @[expose] public section

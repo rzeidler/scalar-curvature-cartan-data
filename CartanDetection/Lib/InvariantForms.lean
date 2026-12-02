@@ -1,6 +1,7 @@
 module
 public import CartanDetection.CharacterClasses
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Submersion
+public import CartanDetection.Lib.SpinTransport
 
 /-! Left-invariant forms on a compact Lie group are smooth; forms descended from horizontal,
 isotropy-invariant alternating maps are smooth on the symmetric space. -/

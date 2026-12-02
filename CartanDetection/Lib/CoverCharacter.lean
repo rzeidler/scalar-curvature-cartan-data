@@ -2,6 +2,7 @@ module
 public import CartanDetection.Lib.Associated
 public import CartanDetection.Lib.ChernCharacter
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import TauCeti.Topology.Algebra.Module.Submodule
 
 /-! The rational character for a representation of a double cover. On a central-sign
 summand W the tensor square descends to K. Its ordinary character is the square of

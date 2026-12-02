@@ -1,6 +1,8 @@
 module
 public import CartanDetection.Lib.FundamentalPeriods
 public import Mathlib.LinearAlgebra.RootSystem.BaseExists
+public import CartanDetection.Lib.NormalizedRoots
+public import CartanDetection.Lib.CompactSemisimple
 
 /-! The exponential periods of the simply connected compact group belong to
 the integral span of its normalized ordinary coroots. Complex simple-coroot

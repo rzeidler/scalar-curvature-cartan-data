@@ -1,9 +1,14 @@
 module
 public import CartanDetection.Lib.WeylBlock
-public import CartanDetection.Lib.RadialNeighborhood
 public import TauCeti.Geometry.Lie.Subgroup.Commutative
 public import TauCeti.Geometry.Lie.Adjoint.InvariantForm
 public import CartanDetection.Lib.FlagManifold
+public import CartanDetection.Lib.TwistedStabilizer
+public import CartanDetection.Lib.IsotropyTorus
+public import CartanDetection.Lib.FixedTangent
+public import CartanDetection.Lib.SubgroupTangent
+public import TauCeti.Geometry.Lie.Subgroup.Differential
+public import TauCeti.Geometry.Lie.Adjoint.Exponential.Formula
 
 /-! The fixed Lie algebra 𝔨 and the Lie algebra of the maximal isotropy torus, in the
 tangent coordinates at the identity: bracket closure, invariance of the presentation

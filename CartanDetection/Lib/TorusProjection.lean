@@ -1,7 +1,7 @@
 module
 public import CartanDetection.Lib.FlagDescent
-public import CartanDetection.Lib.LeftInvariantLog
 public import CartanDetection.Lib.CharacterInvariance
+public import CartanDetection.Lib.WeylBlock
 
 /-! The projection of `𝔤` onto `Lie(T_K)` along its metric complement, its compatibility with
 the adjoint action of `T_K`, and the equivariance of the differential of a representation. -/

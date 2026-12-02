@@ -1,6 +1,8 @@
 module
 public import CartanDetection.Lib.WeightCurvDescent
 public import CartanDetection.Lib.ChernHomGen
+public import CartanDetection.Lib.ProductFormula
+public import CartanDetection.Lib.RealClasses
 
 /-! The Chern character of the weights on the flag manifold `G/T_K`: the forms
 `exp(i/2π · F_μ)` descend from `G`, and `e^{iμ} ↦ exp(i/2π · F_μ)` is an algebra homomorphism

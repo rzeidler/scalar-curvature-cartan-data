@@ -1,5 +1,6 @@
 module
-public import CartanDetection.Lib.ProjectionTransgression
+public import CartanDetection.Lib.FormAlgebra
+public import CartanDetection.Lib.OddChernCalculus
 
 /-! Two further tools in the ring of endomorphism-valued forms: forms with pointwise commuting
 values supercommute, and a multiplicative coefficient map induces a ring homomorphism commuting

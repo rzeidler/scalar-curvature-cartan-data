@@ -1,6 +1,7 @@
 module
-public import CartanDetection.Lib.Geometry
 import TauCeti.Geometry.Manifold.ConstantRank
+public import CartanDetection.GeometryBase
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-! Injectivity of the identity differential for a Lie homomorphism with isolated kernel. -/
 

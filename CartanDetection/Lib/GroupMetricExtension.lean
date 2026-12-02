@@ -1,6 +1,10 @@
 module
 public import CartanDetection.Lib.MetricExtension
-public import CartanDetection.Lib.LiftedFixed
+public import CartanDetection.Lib.OrbitMetric
+public import CartanDetection.Lib.WallStabilizer
+public import CartanDetection.Lib.TangentExp
+public import TauCeti.Geometry.Lie.Functor
+public import TauCeti.Geometry.Lie.Adjoint.InvariantForm
 
 /-! Transfer the algebraic metric extension to the connected Lie group.
 Differentiate the prescribed form only along the fixed group's exponentials;

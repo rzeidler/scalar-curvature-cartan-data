@@ -3,6 +3,9 @@ public import CartanDetection.Lib.CoverIntegration
 public import TauCeti.Geometry.Lie.Exponential.BCH.Basic
 public import TauCeti.Geometry.Lie.Subgroup.OneParameter
 public import TauCeti.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 /-! Characters of compact Lie groups with prescribed differential, and the countability
 hypothesis of the integration theorem for irreducible representations of the spin cover.

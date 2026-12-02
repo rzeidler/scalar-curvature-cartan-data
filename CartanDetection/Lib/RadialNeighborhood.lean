@@ -2,6 +2,7 @@ module
 public import CartanDetection.Lib.RadialOrbit
 public import CartanDetection.Lib.PolarCoordinates
 public import TauCeti.Geometry.Lie.Exponential.LocalInverse
+public import CartanDetection.Lib.RadialTorus
 
 /-! Near the origin of the full fixed-group quotient, the polar map on an
 arbitrarily small radial neighbourhood covers a neighbourhood. The logarithm

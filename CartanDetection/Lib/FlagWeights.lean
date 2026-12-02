@@ -1,5 +1,7 @@
 module
 public import CartanDetection.Lib.ProductFormula
+public import CartanDetection.Lib.ShiftDecomposition
+public import CartanDetection.Lib.JointWeights
 
 /-! The entries `C_l` of the Jacobian matrix through the weights: pulled back to `G`,
 `C_l = ∑_μ μ(b_l)/2π · exp(i/2π · F_μ)`, the sum over the weights `μ` of `ρ|_{T_K}`, where

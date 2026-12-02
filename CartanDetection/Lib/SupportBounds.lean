@@ -1,7 +1,9 @@
 module
 public import CartanDetection.Lib.RhoIntegrality
 public import CartanDetection.Lib.JointWeights
-public import CartanDetection.Lib.WeightDecomposition
+public import CartanDetection.Lib.CoverPeriods
+public import CartanDetection.Lib.InvolutionData
+public import CartanDetection.Lib.TwistedWeylLinear
 
 /-! Support bounds for Lemma 3.17, independent of the construction. -/
 @[expose] public section

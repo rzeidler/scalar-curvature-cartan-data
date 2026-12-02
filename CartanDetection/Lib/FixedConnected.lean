@@ -2,6 +2,8 @@ module
 public import CartanDetection.Lib.PolarInjective
 public import TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
 import TauCeti.Geometry.Manifold.IsManifold.Prod
+public import CartanDetection.Lib.RegularBox
+public import CartanDetection.Lib.PolarDimension
 
 /-! Helgason VII.8.2 for the full fixed subgroup. Invariance of domain
 turns off-wall local injectivity into local invertibility; on the off-wall

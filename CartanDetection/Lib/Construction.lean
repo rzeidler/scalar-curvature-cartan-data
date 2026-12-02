@@ -1,7 +1,5 @@
 module
-public import CartanDetection.Lib.Cohomology
 public import CartanDetection.Lib.IsotropyTorus
-public import CartanDetection.Lib.FundamentalModules
 public import CartanDetection.Lib.CoverLie
 
 @[expose] public section

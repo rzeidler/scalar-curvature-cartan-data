@@ -1,5 +1,7 @@
 module
 public import CartanDetection.Lib.OrdinaryWallImages
+public import CartanDetection.Lib.ThinImages
+public import CartanDetection.Lib.CorootPeriods
 
 /-! Reduction of fixed-group connectedness to the off-wall local polar theorem.
 All affine wall images, including ones at the outer boundary, are now known

@@ -1,6 +1,10 @@
 module
 public import CartanDetection.Lib.CoverUnitarize
 public import CartanDetection.Lib.RhoIntegrality
+public import CartanDetection.Lib.CoverIntegration
+public import CartanDetection.Lib.CoverPeriods
+public import CartanDetection.Lib.ConstructionLemmasB
+public import CartanDetection.Lib.WeylNumerators
 
 /-! Period conditions for abstract highest weight modules of the spin isotropy cover. -/
 @[expose] public section

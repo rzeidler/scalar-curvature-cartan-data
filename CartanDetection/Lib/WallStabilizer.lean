@@ -1,5 +1,8 @@
 module
 public import CartanDetection.Lib.RegularCentralizer
+public import CartanDetection.Lib.AdjointWalls
+public import CartanDetection.Lib.NormalizedRoots
+public import CartanDetection.Lib.RadialOrbit
 
 /-! Along a single restricted-root wall there is an extra *fixed-group*
 infinitesimal stabilizer, common to the entire wall. A root plane is fixed

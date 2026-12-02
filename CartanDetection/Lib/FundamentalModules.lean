@@ -1,6 +1,10 @@
 module
 public import CartanDetection.Lib.UnitaryIntegration
 public import Mathlib.LinearAlgebra.Projection
+public import TauCeti.Algebra.Lie.HighestWeight.FiniteDimensional
+public import TauCeti.Algebra.Lie.HighestWeight.Verma
+public import TauCeti.LinearAlgebra.Complex.Conjugation
+public import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-! Realize dominant highest-weight modules in smooth unitary coordinates on
 the group itself. Irreducibility is asserted for invariant complex vector

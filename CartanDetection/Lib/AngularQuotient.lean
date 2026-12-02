@@ -1,7 +1,9 @@
 module
-public import CartanDetection.Lib.WallStabilizer
 public import TauCeti.Geometry.Lie.Subgroup.Differential
 import TauCeti.Geometry.Lie.Exponential.Classification
+public import CartanDetection.Lib.PolarCoordinates
+public import TauCeti.Geometry.Lie.Subgroup.Quotient
+public import TauCeti.Geometry.Lie.Adjoint.Exponential.Formula
 
 /-! Relative centralizers inside the (possibly disconnected) fixed subgroup.
 Enlarging the angular kernel on a wall strictly reduces the dimension of the

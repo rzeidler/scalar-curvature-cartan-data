@@ -3,6 +3,7 @@ public import CartanDetection.Lib.WeightTransgression
 public import CartanDetection.Lib.DiagonalForms
 public import CartanDetection.Lib.JointWeights
 public import CartanDetection.Lib.FullAction
+public import CartanDetection.Lib.LeftInvariantLog
 
 /-! The weight decomposition of the trace form `tr(ρ(t)⁻¹dρ(t) · F^k)` on `G × T_K`: in a basis
 of weight vectors of `ρ|_{T_K}` it is the sum over the weights `μ` of the scalar forms

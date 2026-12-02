@@ -1,9 +1,9 @@
 module
-public import CartanDetection.Lib.Construction
-public import CartanDetection.Lib.CasimirTransport
 public import CartanDetection.Lib.SymmetricCurvature
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
+public import CartanDetection.Lib.SpinTransport
+public import CartanDetection.Lib.IsotropyTorus
 
 /-! Proposition 3.16 via the weight hull of the isotropy spin module Σ_p. -/
 @[expose] public section

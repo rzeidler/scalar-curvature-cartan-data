@@ -1,8 +1,12 @@
 module
-public import CartanDetection.Lib.FundamentalPeriods
-public import CartanDetection.Lib.Roots
 public import TauCeti.RepresentationTheory.Compact.UnitaryModel
 public import TauCeti.Geometry.Lie.AutomaticSmoothness
+public import CartanDetection.Datum
+public import CartanDetection.Lib.RadialNeighborhood
+public import CartanDetection.Lib.IrreduciblePeriods
+public import TauCeti.Analysis.Matrix.EuclideanLin
+public import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-! Integrate finite-dimensional irreducible complexified Lie algebra modules
 as smooth unitary representations, retaining an explicit linear equivalence

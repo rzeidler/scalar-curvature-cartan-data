@@ -1,8 +1,9 @@
 module
-public import CartanDetection.Lib.RealClasses
 public import TauCeti.Geometry.Manifold.DeRham.PoincarePairing
 public import TauCeti.Geometry.Manifold.DeRham.CompactSupport
 public import TauCeti.Geometry.Manifold.DeRham.Integration.Bijective
+public import CartanDetection.Lib.OddChernClosed
+public import CartanDetection.CharacterClasses
 
 /-! Integration on the top de Rham cohomology of a compact connected oriented boundaryless
 manifold: the linear functional `classIntegral`, its injectivity, the resulting

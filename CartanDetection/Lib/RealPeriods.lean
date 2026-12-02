@@ -3,6 +3,7 @@ public import CartanDetection.Lib.InvariantCovector
 public import TauCeti.Geometry.Lie.Faithfulness
 public import TauCeti.Geometry.Lie.AutomaticSmoothness
 public import TauCeti.Geometry.Manifold.Algebra.TypeTags
+public import CartanDetection.Lib.LiftedPair
 
 /-! There are no nontrivial continuous real characters of the lifted isometry group.
 The antisymmetric part factors through the compact Cartan image, hence vanishes. The

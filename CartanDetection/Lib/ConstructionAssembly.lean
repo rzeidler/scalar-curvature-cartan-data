@@ -3,7 +3,10 @@ public import CartanDetection.Lib.InvolutionData
 public import CartanDetection.Lib.CoverModules
 public import CartanDetection.Lib.CoverModulePeriods
 public import CartanDetection.Lib.RepSums
-public import CartanDetection.Lib.ConstructionLemmasA
+public import CartanDetection.Lib.WeylNumerators
+public import CartanDetection.Lib.FundamentalList
+public import CartanDetection.Lib.CharacterExp
+public import CartanDetection.Lib.RepDifferential
 
 @[expose] public section
 noncomputable section

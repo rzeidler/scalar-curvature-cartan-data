@@ -1,5 +1,6 @@
 module
 public import CartanDetection.Lib.LiftedCompact
+public import CartanDetection.Lib.OrbitMetric
 
 /-! Assemble the lifted geometry into a presentation. Metric calibration need only be
 checked at p on the negative eigenspace: the kernel computation identifies horizontal

@@ -1,9 +1,11 @@
 module
 public import CartanDetection.Lib.SpinTransport
-public import CartanDetection.Lib.WeylRegular
 public import CartanDetection.Lib.Cohomology
 public import TauCeti.Geometry.Manifold.Riemannian.LieGroup.AdjointInvariant
 public import TauCeti.Geometry.Manifold.Riemannian.Submersion.Curvature
+public import CartanDetection.Lib.CasimirTransport
+public import CartanDetection.Lib.IsotropyToral
+public import CartanDetection.Lib.TangentExp
 
 /-! The scalar curvature of the symmetric space at the base point in terms of the
 presentation: the projection is a Riemannian submersion for the left-invariant metric,

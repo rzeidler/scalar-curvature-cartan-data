@@ -2,6 +2,7 @@ module
 public import CartanDetection.Lib.Transvection
 public import TauCeti.Topology.Algebra.Group.Quotient.LocalSection
 public import TauCeti.Topology.Homotopy.SerreFibration.FiberBundle
+public import CartanDetection.Lib.SmoothReflection
 
 /-! The projection from the identity component of the isometry group is a principal
 bundle. A local section near y moves y to q by reflecting at the geodesic midpoint. -/

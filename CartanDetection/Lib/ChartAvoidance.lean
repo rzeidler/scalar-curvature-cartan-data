@@ -3,6 +3,7 @@ public import CartanDetection.Lib.RegularPaths
 public import CartanDetection.Lib.WallAvoidance
 public import TauCeti.Geometry.Manifold.Instances.UniversalCover
 public import TauCeti.Geometry.Manifold.Topology
+public import CartanDetection.Lib.PolarLifting
 
 /-! Chart form of path avoidance: codimension at least two is checked on smooth
 parameterizations of the singular strata. No assumption about the homotopy

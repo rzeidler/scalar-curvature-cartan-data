@@ -1,6 +1,7 @@
 module
 public import CartanDetection.Lib.CharacterForms
 public import CartanDetection.Lib.MaurerCartan
+public import CartanDetection.Lib.RepDifferential
 
 /-! Two connections on the trivial bundle `G × W` for a module `W` of the covering group `K̂`:
 the canonical connection `W_*(pr_𝔨 θ)` of `G → X` and the torus connection `W_*(pr_𝔱 θ)`.

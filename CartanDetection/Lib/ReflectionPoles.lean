@@ -1,7 +1,8 @@
 module
-public import CartanDetection.Lib.LiftedCartan
 public import Mathlib.Topology.DiscreteSubset
 public import Mathlib.GroupTheory.Index
+public import CartanDetection.Lib.LiftedPair
+public import CartanDetection.Lib.SmoothReflection
 
 /-! The orbit of p under the *full* lifted fixed subgroup is finite. It lies among the
 poles of p (points with the same point symmetry). At each such pole the differential of

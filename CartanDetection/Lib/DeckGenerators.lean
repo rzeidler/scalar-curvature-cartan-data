@@ -1,8 +1,8 @@
 module
-public import CartanDetection.Lib.OrbitMetric
 public import TauCeti.Topology.Compactness.LocallyCompact
 public import Mathlib.GroupTheory.FiniteAbelian.Basic
 public import TauCeti.AlgebraicTopology.FundamentalGroup.TopologicalMonoid
+public import CartanDetection.Lib.LiftedPair
 
 /-! Finite generation of the obstruction to compactness upstairs. Choose a relatively
 compact open set U whose translates by the kernel cover the total group. The overlap

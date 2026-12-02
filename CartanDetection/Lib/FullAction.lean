@@ -1,6 +1,8 @@
 module
-public import CartanDetection.Lib.CoverLie
 public import CartanDetection.Lib.RepDifferential
+public import CartanDetection.Lib.Roots
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-! The full coefficient action is a smooth unitary homomorphism of the spin cover. -/
 @[expose] public section

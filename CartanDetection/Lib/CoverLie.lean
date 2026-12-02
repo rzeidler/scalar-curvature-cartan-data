@@ -1,6 +1,8 @@
 module
-public import CartanDetection.Datum
 public import CartanDetection.Lib.IsotropyToral
+public import CartanDetection.Lib.SubgroupTangent
+public import CartanDetection.Lib.Roots
+public import CartanDetection.Lib.CoverDifferential
 
 /-! The differential of the spin isotropy cover identifies its Lie algebra with 𝔨. -/
 @[expose] public section

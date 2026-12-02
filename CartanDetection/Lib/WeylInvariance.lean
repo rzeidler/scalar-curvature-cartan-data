@@ -1,8 +1,8 @@
 module
-public import CartanDetection.Lib.CharacterForms
 public import CartanDetection.Lib.EulerLie
 public import CartanDetection.Lib.TwistedWeylLinear
 public import TauCeti.Geometry.Lie.Adjoint.Exponential.Formula
+public import CartanDetection.Lib.TangentExp
 
 /-! Weyl invariance of the restricted characters of `G` on `Lie(T_K)` at the level of formal
 exponential sums, realisation of the root reflections of `K` by elements of the fixed group,

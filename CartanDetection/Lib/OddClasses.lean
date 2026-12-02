@@ -1,5 +1,6 @@
 module
 public import CartanDetection.Lib.OddChernCalculus
+public import CartanDetection.CharacterClasses
 
 /-! Odd classes in the de Rham algebra anticommute and square to zero; odd characters and their
 pullbacks are odd. -/

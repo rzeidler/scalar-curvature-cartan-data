@@ -1,5 +1,10 @@
 module
 public import CartanDetection.Lib.FlagConnection
+public import CartanDetection.Lib.LeftInvariantLog
+public import CartanDetection.Lib.FormAlgebraExtras
+public import CartanDetection.Lib.ProjectionTransgression
+public import CartanDetection.Lib.TransgressionOdd
+public import CartanDetection.Lib.RepDifferential
 
 /-! The transgression of the conjugation family `κ(gT,t) = g t g⁻¹` with respect to the canonical
 connection. Everything is verified after pulling back along `G × T_K → G/T_K × T_K`, in the

@@ -1,5 +1,6 @@
 module
 public import CartanDetection.Lib.LiftedCalibration
+public import CartanDetection.GeometryBase
 
 /-! Existence of the simply connected compact symmetric presentation. -/
 @[expose] public section

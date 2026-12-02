@@ -4,6 +4,8 @@ public import CartanDetection.Lib.OddClasses
 public import CartanDetection.Lib.AnticommProducts
 public import CartanDetection.Lib.InvolutionOrbits
 public import CartanDetection.Lib.PullbackMul
+public import CartanDetection.Lib.Construction
+public import CartanDetection.Lib.WeightTransgression
 
 /-! The product of the twisted Weyl pullbacks of all fundamental odd characters, up to sign:
 `∏_i Ψ^* ch^odd(ρ_i) = ± 2^q ∏_{j ∈ I} κ^* ch^odd(ρ_j) · ∏_{j ∈ O} p₁^* π^* η_j`. -/

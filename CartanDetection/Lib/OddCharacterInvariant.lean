@@ -1,6 +1,8 @@
 module
-public import CartanDetection.Lib.FlagConnection
 public import CartanDetection.Lib.OddChernCalculus
+public import CartanDetection.Lib.TorusProjection
+public import CartanDetection.Lib.LeftInvariantLog
+public import CartanDetection.Lib.OddChernClosed
 
 /-! The odd Chern forms of a unitary representation `ρ` of `G` are bi-invariant: they are the
 left-invariant extensions of the `Ad`-invariant alternating maps

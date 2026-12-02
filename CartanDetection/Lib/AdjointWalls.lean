@@ -1,6 +1,8 @@
 module
-public import CartanDetection.Lib.CorootPeriods
 public import TauCeti.Algebra.Lie.Weights.Projection
+public import CartanDetection.Lib.CompactRootSpeed
+public import CartanDetection.Lib.IntegrateOperators
+public import Mathlib.Analysis.CStarAlgebra.Classes
 
 /-! The adjoint action of an exponentiated real toral element on each ordinary
 complex root space. Diagonalization identifies the walls by actual adjoint

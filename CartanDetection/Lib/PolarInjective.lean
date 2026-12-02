@@ -1,5 +1,7 @@
 module
 public import CartanDetection.Lib.RegularFlat
+public import CartanDetection.Lib.RegularBox
+public import CartanDetection.Lib.WallImages
 
 /-! Local injectivity in both variables of the unrestricted polar map. We
 choose representatives only for two points at a time using openness of the

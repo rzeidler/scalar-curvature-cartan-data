@@ -1,6 +1,7 @@
 module
 public import CartanDetection.Lib.ChernWeil
 public import TauCeti.Geometry.Manifold.DifferentialForm.HomotopyOperator
+public import TauCeti.Geometry.Manifold.DifferentialForm.Closed
 
 /-! Transgression of Chern–Weil forms along a connection on the cylinder `M × [0,1]`, by the
 homotopy operator. -/

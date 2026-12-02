@@ -1,5 +1,6 @@
 module
 public import CartanDetection.Lib.WeightDecomposition
+public import CartanDetection.Lib.DiagonalForms
 
 /-! The trace with values in the ring of scalar forms, homogeneous elements of the form rings,
 and compatibilities of pullback with coefficient maps. -/

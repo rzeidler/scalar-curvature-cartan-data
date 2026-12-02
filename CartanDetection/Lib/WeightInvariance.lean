@@ -1,6 +1,7 @@
 module
 public import CartanDetection.Lib.WeightTransgression
 public import CartanDetection.Lib.Construction
+public import CartanDetection.Lib.FormAlgebraExtras
 
 /-! The pullback of the odd character along the conjugation family `κ(gT,t) = g t g⁻¹` only
 depends on the restriction of the representation to `T_K`, up to conjugation. In particular the

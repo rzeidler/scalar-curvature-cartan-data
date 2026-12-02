@@ -1,6 +1,8 @@
 module
-public import CartanDetection.Lib.OddChernCalculus
 public import CartanDetection.Lib.GradedDifferential
+public import CartanDetection.Lib.OddChernClosed
+public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.MapCoeff
+public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 
 /-! The graded ring of endomorphism-valued smooth forms, with the exterior derivative as a
 graded derivation and the trace as a graded trace. Chern–Weil identities are then ring
@@ -347,6 +349,8 @@ theorem formAlg_two_torsion_free (a : FormAlg I M V) (h : a + a = 0) : a = 0 := 
 
 theorem scalarForms_two_torsion_free (s : ScalarForms I M) (h : s + s = 0) : s = 0 := by
   have h2 : (2 : ℝ) • s = 0 := by rw [two_smul]; exact h
-  exact (smul_eq_zero.mp h2).resolve_left two_ne_zero
+  calc s = ((2 : ℝ)⁻¹ * 2) • s := by rw [inv_mul_cancel₀ two_ne_zero, one_smul]
+    _ = (2 : ℝ)⁻¹ • ((2 : ℝ) • s) := mul_smul _ _ _
+    _ = 0 := by rw [h2, smul_zero]
 
 end CartanDetection

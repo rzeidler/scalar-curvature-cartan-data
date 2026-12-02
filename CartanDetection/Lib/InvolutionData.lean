@@ -1,7 +1,6 @@
 module
 public import CartanDetection.Lib.FundamentalList
 public import CartanDetection.Lib.Construction
-public import CartanDetection.Lib.SymmetricCurvature
 public import CartanDetection.Lib.RepDifferential
 public import TauCeti.Algebra.Lie.HighestWeight.Irreducible
 public import Mathlib.Algebra.Lie.OfAssociative

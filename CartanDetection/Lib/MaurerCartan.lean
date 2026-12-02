@@ -1,8 +1,8 @@
 module
 public import CartanDetection.Lib.InvariantForms
-public import CartanDetection.Lib.Roots
 public import TauCeti.Geometry.Manifold.DifferentialForm.VectorField
 public import TauCeti.Geometry.Lie.InvariantVectorField.Basic
+public import CartanDetection.CharacterClasses
 
 /-! The Maurer–Cartan equation: for a left-invariant one-form `α = L ∘ θ` on a compact Lie
 group, `dα(v, w) = -L([θ v, θ w])`. With the convention

@@ -1,6 +1,7 @@
 module
 public import CartanDetection.Lib.RealToralRoots
 public import CartanDetection.Lib.PolarBox
+public import CartanDetection.Lib.CompactSemisimple
 
 /-! The ordinary crystallographic root system for the actual maximal torus
 containing the flat. Its roots evaluate as angular frequencies divided by 2π,

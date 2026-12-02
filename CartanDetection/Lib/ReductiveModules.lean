@@ -6,6 +6,8 @@ public import TauCeti.Algebra.Lie.InvariantForm.Positive
 public import TauCeti.Algebra.Lie.HighestWeight.Weyl.Character
 public import TauCeti.Algebra.Lie.HighestWeight.FiniteDimensional
 public import TauCeti.Algebra.Lie.Weights.Diagonalizable
+public import CartanDetection.Lib.RealToralRoots
+public import CartanDetection.Lib.CompactRootSpeed
 
 /-! Highest weight modules of a compact reductive Lie algebra.
 

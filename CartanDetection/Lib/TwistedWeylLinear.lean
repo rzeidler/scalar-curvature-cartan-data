@@ -1,6 +1,7 @@
 module
-public import CartanDetection.Lib.WeightTransgression
 public import TauCeti.Geometry.Lie.Adjoint.Smooth
+public import CartanDetection.Lib.TorusProjection
+public import Mathlib.Algebra.Order.Star.Real
 
 /-! Linear algebra for the Jacobian of the twisted Weyl map (Lemma 3.13): the adjoint action of
 a compact connected group has determinant one, and the left-trivialized differential

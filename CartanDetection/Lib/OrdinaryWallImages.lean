@@ -1,6 +1,9 @@
 module
 public import CartanDetection.Lib.WallImages
 public import CartanDetection.Lib.PolarDimension
+public import CartanDetection.Lib.AngularQuotient
+public import CartanDetection.Lib.WallStabilizer
+public import CartanDetection.Lib.NormalizedRoots
 
 /-! Each actual nonconstant affine root wall has polar image of codimension
 at least two: one dimension is lost along the radial hyperplane and another

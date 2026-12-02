@@ -1,8 +1,11 @@
 module
 public import CartanDetection.Lib.CoverPeriods
 public import CartanDetection.Lib.InvolutionData
-public import CartanDetection.Lib.EulerLie
 public import CartanDetection.Lib.WeylNumerators
+public import CartanDetection.Lib.ConstructionLemmasB
+public import CartanDetection.Lib.FundamentalList
+public import CartanDetection.Lib.CharacterExp
+public import CartanDetection.Lib.TwistedWeylLinear
 
 /-! Integrality of `ρ_K - ½ ∑ θ_i` on the periods of the isotropy torus.
 

@@ -4,9 +4,6 @@ public import CartanDetection.Lib.EquivariantBasic
 public import CartanDetection.Lib.AlgebraicTransgression
 public import CartanDetection.Lib.FlagChern
 public import CartanDetection.Lib.TopIntegral
-public import CartanDetection.Lib.TwistedPullback
-public import CartanDetection.Lib.ProductFormula
-public import CartanDetection.Lib.WeightInvariance
 
 /-! The Chern–Weil character of the canonical connection of `G → X`, pulled back to the flag
 manifold `G/T_K`, is the Chern character of the torus weights:

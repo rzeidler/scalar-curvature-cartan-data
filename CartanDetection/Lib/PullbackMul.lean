@@ -1,5 +1,5 @@
 module
-public import CartanDetection.Lib.OddChernCalculus
+public import CartanDetection.CharacterClasses
 
 /-! Pullback is a ring homomorphism of de Rham algebras. -/
 @[expose] public section

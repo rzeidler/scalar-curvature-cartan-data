@@ -1,9 +1,10 @@
 module
-public import CartanDetection.Lib.CoverLie
 public import CartanDetection.Lib.WeylInvariance
 public import CartanDetection.Lib.ConstructionLemmasB
 public import CartanDetection.Lib.CharacterExp
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Rotation
+public import CartanDetection.Lib.TwistedWeylLinear
+public import CartanDetection.Lib.TorusProjection
 
 /-! The exponential of the spin isotropy cover on the periods of the isotropy torus: for a
 period `u` of `exp_G` in `Lie(T_K)`, the lift `exp_{K̂}(w)` (with `coverD w = u`) is `1` or the

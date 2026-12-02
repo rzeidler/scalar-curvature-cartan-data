@@ -7,6 +7,8 @@ public import CartanDetection.Lib.AssemblyTools
 public import CartanDetection.Lib.ProductIntegral
 public import CartanDetection.Lib.PermProduct
 public import CartanDetection.Lib.TorusFactor
+public import CartanDetection.Lib.FlagChern
+public import CartanDetection.Lib.TwistedWeylDegree
 
 /-! The Euler constant of `G/T_K → X`: the lowest-degree part of `ch(Δ_K)` on the flag manifold
 is the Euler form `∏_{α>0} x_α` of the vertical tangent bundle, and integrating it against the

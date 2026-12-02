@@ -1,6 +1,7 @@
 module
 public import CartanDetection.Lib.PolarCriterion
 public import CartanDetection.Lib.RadialNeighborhood
+public import CartanDetection.Lib.PolarLattice
 
 /-! Use all radial cells adjacent to zero together. Their union with their
 internal walls is the open box cut out by `|root'| < 1/2`. On regular values

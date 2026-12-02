@@ -1,6 +1,7 @@
 module
 public import CartanDetection.Lib.IsometryAtlas
 public import TauCeti.Topology.Homotopy.SerreFibration.Connected
+public import CartanDetection.Lib.SmoothReflection
 
 /-! The identity-component symmetric pair of a compact simply connected symmetric space.
 The orbit projection has connected stabilizer, which is precisely the identity component

@@ -1,6 +1,6 @@
 module
 public import CartanDetection.Lib.MaurerCartan
-public import CartanDetection.Lib.ChernHom
+public import CartanDetection.Lib.FlagWeights
 
 /-! The curvature `F_μ = d(iμ(pr_𝔱 θ))` of the line bundle of a weight `μ` is pulled back from the
 flag manifold `G/T_K`: by the Maurer–Cartan equation `F_μ(v, w) = -iμ(pr_𝔱 [θ v, θ w])`, which is

@@ -1,6 +1,7 @@
 module
 public import CartanDetection.Lib.CasimirTransport
 public import CartanDetection.Lib.SpinCasimir
+public import CartanDetection.Lib.IsotropyToral
 
 /-! The spin-weight Casimir estimate on the presentation: every signed half-sum of the
 rotation speeds of the isotropy torus on 𝔭 satisfies ⟨μ, μ + 2ρ⟩ ≤ ⅛ ∑ ‖[bᵢ,bⱼ]‖². -/

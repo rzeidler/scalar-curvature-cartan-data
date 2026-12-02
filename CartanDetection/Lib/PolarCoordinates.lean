@@ -1,8 +1,8 @@
 module
 public import CartanDetection.Lib.TangentExp
-public import CartanDetection.Lib.PolarLifting
 public import Mathlib.Topology.Algebra.ProperAction.Basic
 public import TauCeti.Geometry.Lie.Exponential.Smoothness
+public import CartanDetection.GeometryBase
 
 /-! The polar map into the quotient by the full fixed subgroup. Its angular
 space is itself a quotient, so the joint map must descend before one can use a

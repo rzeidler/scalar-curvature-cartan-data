@@ -2,6 +2,9 @@ module
 public import CartanDetection.Lib.AngularQuotient
 public import TauCeti.LinearAlgebra.Eigenspace.Separation
 import TauCeti.Geometry.Lie.Exponential.Classification
+public import CartanDetection.Lib.WallStabilizer
+public import CartanDetection.Lib.RadialTorus
+public import CartanDetection.Lib.PolarCriterion
 
 /-! Dimension of the polar parameter space. For a single regular radial
 vector `h`, `ad h` interchanges the two eigenspaces. Its two off-diagonal

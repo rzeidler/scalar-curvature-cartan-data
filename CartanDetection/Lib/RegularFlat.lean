@@ -1,6 +1,8 @@
 module
 public import CartanDetection.Lib.RegularBox
 public import TauCeti.Geometry.Lie.Subgroup.Weyl.Finite
+public import CartanDetection.Lib.RegularCentralizer
+public import CartanDetection.Lib.RadialOrbit
 
 /-! Off the affine walls, the minus part of the Lie centralizer of a doubled
 exponential recovers the maximal flat. Thus conjugacy by a fixed group element

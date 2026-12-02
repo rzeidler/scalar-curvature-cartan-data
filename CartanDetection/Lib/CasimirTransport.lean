@@ -1,6 +1,9 @@
 module
 public import CartanDetection.Lib.FullAction
 public import CartanDetection.Lib.ToralCasimir
+public import CartanDetection.Lib.CoverLie
+public import CartanDetection.Lib.IsotropyToral
+public import CartanDetection.Lib.IsotropyTorus
 
 /-! Transport the abstract Casimir bound to the full coefficient action of the spin cover:
 the Lie algebra of G with the presentation metric, 𝔨 and the Lie algebra of the maximal

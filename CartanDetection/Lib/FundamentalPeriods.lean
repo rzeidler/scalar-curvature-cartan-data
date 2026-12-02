@@ -1,10 +1,11 @@
 module
 public import CartanDetection.Lib.IrreduciblePeriods
-public import CartanDetection.Lib.NormalizedRoots
 public import TauCeti.Algebra.Lie.HighestWeight.FiniteDimensional
 public import TauCeti.Analysis.Normed.Operator.Exponential
 public import TauCeti.Analysis.Matrix.EuclideanLin
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import CartanDetection.GeometryBase
+public import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-! Pairing an exponential period with a fundamental highest weight gives an
 integer number of turns. Use the irreducible quotient of the Verma module and

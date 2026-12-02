@@ -1,6 +1,7 @@
 module
 public import CartanDetection.Lib.Construction
 public import CartanDetection.Lib.TorusProjection
+public import CartanDetection.Lib.FullAction
 
 /-! Zero representations, orthogonal direct sums and finite sums with multiplicities of
 unitary representations, with their Lie characters. -/

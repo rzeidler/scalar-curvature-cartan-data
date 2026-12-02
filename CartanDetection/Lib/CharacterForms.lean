@@ -3,6 +3,8 @@ public import CartanDetection.Lib.ChernHom
 public import CartanDetection.Lib.ExpAlgebra
 public import CartanDetection.Lib.CharacterExp
 public import CartanDetection.Lib.JacobianDescent
+public import CartanDetection.Lib.JointWeights
+public import CartanDetection.Lib.RepDifferential
 
 /-! The character identity at the level of forms. The identity
 `Δ_K · (W⁰ - W¹) = c · det(∂_{b_l} χ_j)` of functions on `Lie(T_K)` is an identity of formal

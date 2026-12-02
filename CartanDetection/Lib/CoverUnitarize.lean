@@ -1,6 +1,14 @@
 module
 public import CartanDetection.Lib.CoverCharacters
-public import CartanDetection.Lib.UnitaryIntegration
+public import CartanDetection.Lib.TorusProjection
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.Coalgebra.IsFrobenius
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import TauCeti.RepresentationTheory.Compact.UnitaryModel
+public import TauCeti.Geometry.Lie.AutomaticSmoothness
+public import TauCeti.Analysis.Matrix.EuclideanLin
 
 /-! Integration of irreducible Lie algebra representations of the spin cover **without** an
 invariant Hermitian form.

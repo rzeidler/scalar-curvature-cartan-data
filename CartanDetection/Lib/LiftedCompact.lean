@@ -1,6 +1,8 @@
 module
 public import CartanDetection.Lib.RealPeriods
 public import CartanDetection.Lib.DeckPeriod
+public import CartanDetection.Lib.DeckGenerators
+public import CartanDetection.Lib.LiftedPair
 
 /-! Compactness of the universal covering group of the transitive isometry component.
 Its kernel is finitely generated abelian. Any free summand would give a nonzero real

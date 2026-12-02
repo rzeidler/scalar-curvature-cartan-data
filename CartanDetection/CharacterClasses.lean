@@ -1,6 +1,4 @@
 module
-public import CartanDetection.Lib.Cohomology
-public import CartanDetection.Lib.CoverLie
 public import CartanDetection.Lib.SymmetricCurvature
 public import TauCeti.Geometry.Manifold.DeRham.Algebra
 public import TauCeti.Geometry.Manifold.DeRham.Map

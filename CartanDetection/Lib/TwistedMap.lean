@@ -1,6 +1,6 @@
 module
 public import CartanDetection.Lib.FlagManifold
-public import CartanDetection.Lib.WeylBlock
+public import CartanDetection.Lib.TwistedStabilizer
 
 @[expose] public section
 noncomputable section

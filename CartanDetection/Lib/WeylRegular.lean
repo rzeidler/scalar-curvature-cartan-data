@@ -1,6 +1,8 @@
 module
 public import CartanDetection.Lib.TwistedMap
 import TauCeti.Geometry.Manifold.RegularValue
+public import CartanDetection.Lib.WeylBlock
+public import CartanDetection.Lib.SubgroupTangent
 
 /-! A regular point of the twisted Weyl map, obtained without root multiplicity calculations.
 In right-translated target coordinates the flag directions give 1 − Ad(t)dσ and the

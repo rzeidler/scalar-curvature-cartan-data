@@ -1,5 +1,7 @@
 module
 public import CartanDetection.Lib.AdjointWalls
+public import CartanDetection.Lib.CorootPeriods
+public import CartanDetection.Lib.NormalizedRoots
 
 /-! Off the affine root walls the Lie centralizer of the doubled toral
 exponential is exactly the centralizer of the entire radial subspace. On a

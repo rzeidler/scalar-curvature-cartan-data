@@ -1,5 +1,6 @@
 module
 public import CartanDetection.Lib.WeightInvariance
+public import CartanDetection.Lib.WeightTransgression
 
 /-! Representatives of `κ^* ch^odd(ρ)` on `G/T_K × T_K` built from the trace forms of the
 canonical connection. -/

@@ -3,8 +3,6 @@ public import CartanDetection.Lib.WeightCurvDescent
 public import CartanDetection.Lib.Scalar
 public import CartanDetection.Lib.SpinTransport
 public import CartanDetection.Lib.CoverConnections
-public import CartanDetection.Lib.RealClasses
-public import CartanDetection.Lib.ProductFormula
 public import CartanDetection.Lib.GramPermanent
 
 /-! Lie-algebraic input for the Euler class of the flag manifold `G/T_K`.

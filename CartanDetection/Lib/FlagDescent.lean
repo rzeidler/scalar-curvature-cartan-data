@@ -1,6 +1,7 @@
 module
 public import CartanDetection.Lib.TwistedPullback
 public import CartanDetection.Lib.InvariantForms
+public import CartanDetection.Lib.SubgroupTangent
 
 /-! Descent of forms from `G` to the flag manifold `G/T_K`: the kernel of the differential of the
 projection in left-invariant coordinates, and a criterion for a form on `G` to be basic. -/

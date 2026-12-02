@@ -1,9 +1,10 @@
 module
 public import CartanDetection.Lib.ConstructionDef
 public import CartanDetection.Lib.SupportBounds
-public import CartanDetection.Lib.WeylInvariance
-public import CartanDetection.Lib.CharacterInvariance
-public import CartanDetection.Lib.RepSums
+public import CartanDetection.Lib.RhoIntegrality
+public import CartanDetection.Lib.InvolutionData
+public import CartanDetection.Lib.JointWeights
+public import CartanDetection.Lib.FullAction
 
 /-! Lemma 3.17 for the constructed datum: the weights of the full coefficient module lie in the
 convex hull of the spin weights of `𝔭`. -/

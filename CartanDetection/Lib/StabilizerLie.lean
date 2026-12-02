@@ -3,6 +3,7 @@ public import CartanDetection.Lib.IsometryOrbit
 public import TauCeti.Geometry.Lie.Subgroup.Embedded
 public import TauCeti.Geometry.Manifold.Algebra.LieGroup
 public import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
+public import CartanDetection.Lib.SmoothReflection
 
 /-! Construct the isotropy group of the isometric action as a matrix Lie group.
 An isometry fixing p is determined by its derivative, since exp_p is onto.

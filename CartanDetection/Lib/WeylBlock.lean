@@ -2,6 +2,7 @@ module
 public import CartanDetection.Lib.FixedTangent
 public import CartanDetection.Lib.TwistedStabilizer
 public import CartanDetection.Lib.OrthogonalDet
+public import CartanDetection.Lib.IsotropyTorus
 
 /-! The transverse linear block of the twisted Weyl map. Right trivialization
 gives 1 − Ad(t)dσ on the orthogonal complement of Lie(T). Its determinant never

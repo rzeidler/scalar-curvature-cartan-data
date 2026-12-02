@@ -3,6 +3,7 @@ public import CartanDetection.Lib.AngularQuotient
 public import CartanDetection.Lib.ThinImages
 public import TauCeti.Geometry.Manifold.Submersion.Descent
 import TauCeti.Geometry.Manifold.IsManifold.Prod
+public import CartanDetection.Lib.PolarCriterion
 
 /-! The image of a polar wall factors smoothly through its own angular
 quotient. The factorization uses centralization of the *doubled* exponential,

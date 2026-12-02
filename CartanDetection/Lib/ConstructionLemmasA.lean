@@ -1,10 +1,11 @@
 module
-public import CartanDetection.Lib.CharacterExp
-public import CartanDetection.Lib.SymmetricCurvature
-public import CartanDetection.Lib.IsotropyToral
 public import TauCeti.Geometry.Lie.Exponential.Surjectivity
 public import TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Basic
 public import Mathlib.Analysis.ODE.ExistUnique
+public import CartanDetection.Lib.TorusProjection
+public import CartanDetection.Lib.SpinTransport
+public import CartanDetection.Lib.FlagManifold
+public import TauCeti.Geometry.Lie.Subgroup.Differential
 
 /-! Leaf lemmas for the construction of the Cartan datum: the centraliser of `Lie(T_K)` is
 abelian, an infinitesimal intertwiner of unitary representations of a connected group is a

@@ -1,8 +1,8 @@
 module
 public import CartanDetection.Lib.CharacterInvariance
 public import CartanDetection.Lib.FlagDescent
-public import CartanDetection.Lib.IsotropyAction
 public import TauCeti.Analysis.InnerProductSpace.HodgeStar.AlternatingForm
+public import CartanDetection.Lib.SpinTransport
 
 /-! Invariant forms on the symmetric space: forms descended from horizontal, isotropy-invariant
 alternating maps are closed in every degree, are stable under sums, scalar multiples and wedge

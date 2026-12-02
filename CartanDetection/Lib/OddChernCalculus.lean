@@ -1,6 +1,7 @@
 module
 public import CartanDetection.Lib.OddChernClosed
 public import TauCeti.Geometry.Manifold.DeRham.HomotopyInvariance
+public import CartanDetection.CharacterClasses
 
 /-! Calculus of the odd Chern character of gauge transformations: naturality under pullback,
 additivity on block sums, vanishing on the identity, and additivity on products

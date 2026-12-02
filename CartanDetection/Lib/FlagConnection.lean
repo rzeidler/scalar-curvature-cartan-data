@@ -1,5 +1,9 @@
 module
 public import CartanDetection.Lib.TorusProjection
+public import CartanDetection.Lib.LeftInvariantLog
+public import CartanDetection.Lib.FlagDescent
+public import CartanDetection.Lib.TransgressionGauge
+public import CartanDetection.Lib.ChernWeil
 
 /-! The canonical connection of the homogeneous bundle `G ×_{T_K} V` over `G/T_K`, written in
 the trivialization `[g, v] ↦ ρ(g)v`: the form `-ρ(g) dρ(pr_𝔪 θ) ρ(g)⁻¹` on `G` is basic and

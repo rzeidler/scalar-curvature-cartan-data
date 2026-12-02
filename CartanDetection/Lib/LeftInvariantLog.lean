@@ -1,5 +1,6 @@
 module
-public import CartanDetection.Lib.FormAlgebraExtras
+public import CartanDetection.Lib.TransgressionOdd
+public import CartanDetection.CharacterClasses
 
 /-! The logarithmic derivative `r⁻¹dr` of a smooth homomorphism `r` from a Lie group to the
 endomorphisms of `V` is left-invariant: at `k` it is the differential of `r` at the identity

@@ -1,7 +1,4 @@
 module
-public import CartanDetection.Lib.CoverPeriods
-public import CartanDetection.Lib.UnitaryIntegration
-public import CartanDetection.Lib.ConstructionLemmasA
 public import CartanDetection.Lib.FixedConnected
 public import CartanDetection.Lib.TorusProjection
 public import TauCeti.Geometry.Lie.Subgroup.Torus.Conjugacy
@@ -10,6 +7,16 @@ public import TauCeti.Geometry.Lie.Exponential.Generation
 public import TauCeti.Geometry.Lie.Subgroup.Center
 public import TauCeti.Geometry.Lie.Adjoint.Representation.Basic
 public import TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Basic
+public import CartanDetection.Lib.IntegrateOperators
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.Topology.Separation.CompletelyRegular
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
+public import Mathlib.Analysis.CStarAlgebra.Module.Constructions
+public import TauCeti.Geometry.Lie.AutomaticSmoothness
 
 /-! Integration of Lie algebra representations of the spin cover.
 

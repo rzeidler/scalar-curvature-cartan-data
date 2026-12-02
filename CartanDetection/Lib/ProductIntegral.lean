@@ -1,9 +1,9 @@
 module
-public import CartanDetection.Lib.AssemblyTools
 public import CartanDetection.Lib.TwistedWeylDegree
-public import CartanDetection.Lib.TorusFactor
-public import CartanDetection.Lib.FlagIdentity
 public import CartanDetection.Lib.CoverCharacterFlag
+public import CartanDetection.Lib.WeightTransgression
+public import CartanDetection.Lib.TopIntegral
+public import CartanDetection.Lib.RealClasses
 
 /-! Integration on `G/T_K × T_K`: the top integral of `p₁^*b · p₂^*t` is a fixed multiple of the
 top integral of `b`, and the pullback of a unit top class of `G` under the twisted Weyl map has

@@ -1,6 +1,6 @@
 module
-public import CartanDetection.Lib.SubgroupTangent
 public import CartanDetection.Lib.TangentExp
+public import CartanDetection.Lib.Roots
 
 /-! The fixed tangent vectors of a smooth homomorphism are exactly the Lie algebra of
 its group of fixed points. This applies both to σ and to its twist by conjugation. -/

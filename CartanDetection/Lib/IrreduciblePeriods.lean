@@ -1,10 +1,14 @@
 module
 public import CartanDetection.Lib.IntegrateOperators
-public import CartanDetection.Lib.ToralCartan
 public import TauCeti.Algebra.Lie.Weights.Central
 public import TauCeti.Algebra.Lie.Killing.Perfect
 public import TauCeti.Analysis.Normed.Algebra.MatrixExponential
 public import TauCeti.Analysis.Matrix.Exponential.Log
+public import CartanDetection.Lib.CompactSemisimple
+public import CartanDetection.GeometryBase
+public import TauCeti.LinearAlgebra.Complex.Conjugation
+public import TauCeti.Algebra.Lie.Killing.BaseChange
+public import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-! Integrate a finite-dimensional irreducible module of the complexified Lie
 algebra of a simply connected compact group. In the determinant-one group the

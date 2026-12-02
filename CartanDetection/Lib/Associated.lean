@@ -1,6 +1,6 @@
 module
-public import CartanDetection.Datum
 public import Mathlib.Topology.VectorBundle.Basic
+public import CartanDetection.Lib.DoubleCover
 
 /-! Associated homogeneous vector bundles and descent from the isotropy double cover. -/
 @[expose] public section

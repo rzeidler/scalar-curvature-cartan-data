@@ -1,5 +1,7 @@
 module
 public import CartanDetection.Lib.Transgression
+public import CartanDetection.Lib.OddChernCalculus
+public import TauCeti.Geometry.Manifold.DifferentialForm.Closed
 
 /-! Gauge independence of the transgression: for a gauge transformation `γ` and a connection
 `η`, the transgression along the straight path from `η` to `γ·η` differs from the one along the

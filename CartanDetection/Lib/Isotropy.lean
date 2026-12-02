@@ -1,11 +1,11 @@
 module
-public import CartanDetection.Lib.Geometry
 public import TauCeti.Geometry.Manifold.Submersion.Split
 public import TauCeti.Geometry.Manifold.Submersion.Basic
 public import TauCeti.Topology.Algebra.Group.Quotient.LocalSection
 public import TauCeti.Topology.Homotopy.SerreFibration.FiberBundle
 public import TauCeti.Topology.Homotopy.SerreFibration.Exact
 public import TauCeti.Geometry.Lie.Subgroup.Embedded
+public import CartanDetection.GeometryBase
 
 /-! The fixed group K and the principal projection G → X. Its fibre is
 path-connected by the homotopy sequence, since G is connected and X simply connected. -/

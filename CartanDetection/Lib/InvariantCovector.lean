@@ -2,6 +2,7 @@ module
 public import CartanDetection.Lib.CentralFixed
 public import TauCeti.Geometry.Lie.Functor
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
+public import CartanDetection.Lib.LiftedCartan
 
 /-! An invariant real period cannot have a nonzero infinitesimal character in the fixed
 directions. The adjoint- and involution-invariant positive reference form identifies

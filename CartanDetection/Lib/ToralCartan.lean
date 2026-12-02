@@ -6,6 +6,7 @@ public import TauCeti.Algebra.Lie.Killing.BaseChange
 public import TauCeti.LinearAlgebra.Complex.Conjugation
 public import Mathlib.Algebra.Lie.Weights.RootSystem
 public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import CartanDetection.GeometryBase
 
 /-! The Lie algebra of a genuine maximal torus is a real Cartan subalgebra.
 Complexification preserves its self-normalizer and commutativity, so Mathlib's

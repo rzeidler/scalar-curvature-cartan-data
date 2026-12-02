@@ -6,6 +6,7 @@ public import TauCeti.Geometry.Manifold.Orientation.LinearEquiv
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.ChangeOfVariables
 public import TauCeti.Geometry.Manifold.Sard.EqualDimension
 public import TauCeti.Geometry.Manifold.RegularValue.Fibre
+public import CartanDetection.Lib.SubgroupTangent
 
 /-! Lemma 3.13: the twisted Weyl map `Ψ : G/T_K × T_K → G`, `(gT_K, t) ↦ g t σ(g)⁻¹`, has nonzero
 degree. The orientations are those of the bi-invariant volume form of `G` and of the top form

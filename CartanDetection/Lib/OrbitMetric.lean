@@ -1,7 +1,7 @@
 module
-public import CartanDetection.Lib.ReflectionPoles
 public import TauCeti.Geometry.Lie.Adjoint.InvariantForm
 public import TauCeti.Topology.SeparatedMap
+public import CartanDetection.Lib.LiftedCartan
 
 /-! Metric preliminaries for the simply connected acting group. Obtain a positive form
 by pulling an adjoint-invariant form back from the compact isometry group and symmetrizing

@@ -1,5 +1,6 @@
 module
 public import CartanDetection.Lib.FormAlgebra
+public import CartanDetection.Lib.OddChernCalculus
 
 /-! Chern–Weil forms of a connection `d + η` on a trivial bundle: `tr(F^k)` with
 `F = dη + η∧η` is closed, gauge invariant and natural under pullback. -/

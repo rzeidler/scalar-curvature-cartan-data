@@ -1,9 +1,12 @@
 module
-public import CartanDetection.Lib.DeckGenerators
 public import TauCeti.Topology.Algebra.GroupAction.Cutoff
 public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
 public import TauCeti.RepresentationTheory.Compact.Averaging
 public import Mathlib.Topology.UrysohnsLemma
+public import TauCeti.Topology.Compactness.LocallyCompact
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.MeasureTheory.Covering.Besicovitch
 
 /-! Real periods of a discrete central covering kernel extend to continuous real
 characters of the total group if the base is compact. A cutoff gives a continuous

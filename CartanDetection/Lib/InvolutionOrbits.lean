@@ -1,6 +1,6 @@
 module
 public import CartanDetection.Lib.TwistedPullback
-public import CartanDetection.Lib.Construction
+public import CartanDetection.Lib.OddChernCalculus
 
 /-! Consequences of the involution pairing `ρ_{τ(i)} ≅ ρ_i ∘ σ` for the odd classes on `X`:
 `η_{τ(i)} = -η_i`, and `η_i = 0` at fixed points of `τ`

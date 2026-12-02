@@ -1,9 +1,10 @@
 module
-public import CartanDetection.CharacterClasses
 public import CartanDetection.Lib.Geometry
 public import CartanDetection.Lib.DegreeAssembly
 public import CartanDetection.Lib.EulerConstant
 public import CartanDetection.Lib.ScalarConstructed
+public import CartanDetection.Lib.ConstructionDef
+public import CartanDetection.Lib.InvolutionData
 
 /-! Conditional Theorem 3.1. Degree detection and the orientation input are stated in real
 de Rham cohomology. -/

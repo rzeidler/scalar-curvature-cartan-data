@@ -1,5 +1,7 @@
 module
 public import CartanDetection.Lib.GroupMetricExtension
+public import CartanDetection.Lib.LiftedFixed
+public import CartanDetection.Lib.LiftedPresentation
 
 /-! The metric to extend is the pullback of the actual pointwise Riemannian
 metric. Its fixed-group invariance follows by differentiating conjugation on

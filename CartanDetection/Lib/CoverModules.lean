@@ -1,6 +1,7 @@
 module
 public import CartanDetection.Lib.ReductiveModules
 public import CartanDetection.Lib.WeylNumerators
+public import CartanDetection.Lib.RealToralRoots
 
 /-! Irreducible modules of the spin isotropy cover with prescribed highest weight, stated in the
 language of the roots of `K` (no complex Lie-theoretic data in the statement). -/

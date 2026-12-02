@@ -2,6 +2,7 @@ module
 public import CartanDetection.Lib.SubgroupTangent
 public import TauCeti.Geometry.Lie.Subgroup.Torus
 public import Mathlib.Algebra.Module.Submodule.Union
+public import CartanDetection.Lib.Roots
 
 /-! A maximal torus in the fixed group K, viewed in G. Its circle coordinates, tangent
 dimension, and a regular element do not require the choice of fundamental representations. -/
