@@ -17,21 +17,22 @@ Defined in [GeometryBase](CartanDetection/GeometryBase.lean) (`SymmetricSpace`, 
 (`CoverData`, `spinCover`) and [Datum](CartanDetection/Datum.lean) (`CartanDatum`).
 
 - `X : SymmetricSpace` is a closed (compact, boundaryless), connected and simply connected
-  Riemannian manifold `X` of dimension `n`. Every point `x` has an isometric smooth
-  involution `s_x` that fixes `x` and has differential `-id` at `x`.
-- `P : Presentation X` is a symmetric presentation `X = G/K`. Here `G` is a compact simply
-  connected Lie group, `σ` is a smooth involutive automorphism of `G`, and `π : G → X` is a
-  smooth surjection. The fibres of `π` are exactly the left cosets of the fixed group
-  `K = G^σ`. The data include an `Ad(G)`- and `σ`-invariant inner product `B` on `𝔤`, and
-  `π` restricts to an isometry from the `B`-horizontal space onto `T X` (at every point,
-  after left translation). Write `𝔤 = 𝔨 ⊕ 𝔭` for the `±1` eigenspaces of `dσ`.
-- `spinCover P` is the spin cover `K̂ → K` of the isotropy action `K → SO(𝔭)`. It is a
-  compact Lie group `K̂` with a homomorphism `q : K̂ → G` onto `K` whose kernel is `{1, z}`,
-  where `z ≠ 1`.
+  Riemannian manifold $X$ of dimension $n$. Every point $x$ has an isometric smooth involution
+  $s_x$ that fixes $x$ and has differential $-\mathrm{id}$ at $x$.
+- `P : Presentation X` is a symmetric presentation $X = G/K$. Here $G$ is a compact simply
+  connected Lie group, $\sigma$ is a smooth involutive automorphism of $G$, and
+  $\pi : G \to X$ is a smooth surjection. The fibres of $\pi$ are exactly the left cosets of
+  the fixed group $K = G^\sigma$. The data include an $\mathrm{Ad}(G)$- and $\sigma$-invariant
+  inner product $B$ on $\mathfrak g$, and $\pi$ restricts to an isometry from the
+  $B$-horizontal space onto $TX$ (at every point, after left translation). Write
+  $\mathfrak g = \mathfrak k \oplus \mathfrak p$ for the $\pm 1$ eigenspaces of $d\sigma$.
+- `spinCover P` is the spin cover $\widehat K \to K$ of the isotropy action
+  $K \to \mathrm{SO}(\mathfrak p)$. It is a compact Lie group $\widehat K$ with a homomorphism
+  $q : \widehat K \to G$ onto $K$ whose kernel is $\{1, z\}$, where $z \neq 1$.
 - `D : CartanDatum P` is a Cartan datum, made of:
-  - two finite-dimensional smooth unitary representations `W⁰, W¹` of `K̂` on which `z`
-    acts by `-1`;
-  - a finite ordered family `V_1, …, V_q` of nonzero smooth unitary representations of `G`.
+  - two finite-dimensional smooth unitary representations $W^0, W^1$ of $\widehat K$ on which
+    $z$ acts by $-1$;
+  - a finite ordered family $V_1, \dots, V_q$ of nonzero smooth unitary representations of $G$.
 
 ## Scalar detecting
 
@@ -48,21 +49,28 @@ def metricCasimir (D : CartanDatum P) : (fullSpace D).Op :=
   -∑ i, (infinitesimal D ((metricBasis P).val i)) ^ 2
 ```
 
-**Mathematical statement.** Let `F_full = (W⁰ ⊕ W¹) ⊗ V_1 ⊗ ⋯ ⊗ V_q`. `K̂` acts on `W⁰ ⊕ W¹`
-directly and on each `V_j` through `q : K̂ → K ⊂ G`. Let `e_1, …, e_m` be a basis of `𝔨̂ = Lie(K̂)`
-that is orthonormal for the pullback of `B` along `dq`. Let `ρ_*` be the differential of the
-action on `F_full`. The **metric Casimir** is
+**Mathematical statement.** Let $F_{\mathrm{full}} = (W^0 \oplus W^1) \otimes V_1 \otimes \cdots \otimes V_q$.
+$\widehat K$ acts on $W^0 \oplus W^1$ directly and on each $V_j$ through
+$q : \widehat K \to K \subset G$. Let $e_1, \dots, e_m$ be a basis of
+$\widehat{\mathfrak k} = \mathrm{Lie}(\widehat K)$ that is orthonormal for the pullback of $B$
+along $dq$. Let $\rho_*$ be the differential of the action on $F_{\mathrm{full}}$. The
+**metric Casimir** is
 
-  `C^{F_full} = -∑_i ρ_*(e_i)²`.
+$$
+C^{F_{\mathrm{full}}} = -\sum_i \rho_*(e_i)^2.
+$$
 
-`D` is *scalar curvature detecting* if, in the Hermitian operator order,
+$D$ is *scalar curvature detecting* if, in the Hermitian operator order,
 
-  `C^{F_full} ≤ (scal_X / 8) · id_{F_full}`,
+$$
+C^{F_{\mathrm{full}}} \leq \frac{\mathrm{scal}_X}{8} \, \mathrm{id}_{F_{\mathrm{full}}},
+$$
 
-where `scal_X` is the (constant) scalar curvature of `X`, normalised so that the unit round
-`n`-sphere has `scal = n(n-1)`. In Lean, `scal_X` is TauCeti's scalar curvature of the
-Levi-Civita connection at the base point `π(1)`. `scalarDetecting_iff_matrix` turns the
-condition into positive semidefiniteness of a matrix in any orthonormal basis.
+where $\mathrm{scal}_X$ is the (constant) scalar curvature of $X$, normalised so that the unit
+round $n$-sphere has $\mathrm{scal} = n(n-1)$. In Lean, $\mathrm{scal}_X$ is TauCeti's scalar
+curvature of the Levi-Civita connection at the base point $\pi(1)$.
+`scalarDetecting_iff_matrix` turns the condition into positive semidefiniteness of a matrix
+in any orthonormal basis.
 
 ## Degree detecting
 
@@ -82,25 +90,33 @@ def oddProduct (D : CartanDatum P) : deRhamAlgebra (model X.E) X.M :=
 ```
 
 **Mathematical statement.** All classes live in the total real de Rham cohomology
-`H^*(X; ℝ) = ⊕_k H^k_dR(X)` (`TauCeti.deRhamAlgebra`).
+$H^*(X; \mathbb R) = \bigoplus_k H^k_{\mathrm{dR}}(X)$ (`TauCeti.deRhamAlgebra`).
 
-- *Graded Chern character.* For a `K̂`-module `W`, `ch(W) ∈ H^even(X; ℝ)` is the class of
-  the Chern–Weil form `tr exp(λ F_W)`, where `λ = i/2π`. Here `F_W` is the curvature of the
-  canonical connection on `G ×_{K̂} W → X`, with `F(x, y) = -ρ_*([x, y])` on `𝔭`. The form is
-  descended from a left-invariant form on `G`.
-- *Odd classes.* For a representation `ρ : G → U(V)`, `ch^odd(ρ) ∈ H^odd(G; ℝ)` is the odd
-  Chern character of the gauge transformation `g ↦ ρ(g)` of `G × V`. It is represented by
-  `∑_k (-1)^(k+1) λ^(k+1) k!/(2k+1)! · tr((ρ⁻¹dρ)^(2k+1))`. The class on `X` is
-  `η_V = c^* ch^odd(ρ)`, pulled back along the Cartan embedding `c : X → G`,
-  `c(gK) = g σ(g)⁻¹`.
+- *Graded Chern character.* For a $\widehat K$-module $W$, $\mathrm{ch}(W) \in H^{\mathrm{even}}(X; \mathbb R)$
+  is the class of the Chern–Weil form $\operatorname{tr} \exp(\lambda F_W)$, where
+  $\lambda = \frac{i}{2\pi}$. Here $F_W$ is the curvature of the canonical connection on
+  $G \times_{\widehat K} W \to X$, with $F(x, y) = -\rho_*([x, y])$ on $\mathfrak p$. The form
+  is descended from a left-invariant form on $G$.
+- *Odd classes.* For a representation $\rho : G \to U(V)$,
+  $\mathrm{ch}^{\mathrm{odd}}(\rho) \in H^{\mathrm{odd}}(G; \mathbb R)$ is the odd Chern
+  character of the gauge transformation $g \mapsto \rho(g)$ of $G \times V$. It is represented by
 
-`D` is *degree detecting* if there is a real number `a ≠ 0` with
+  $$
+  \sum_k (-1)^{k+1} \lambda^{k+1} \frac{k!}{(2k+1)!} \operatorname{tr}\bigl((\rho^{-1} d\rho)^{2k+1}\bigr).
+  $$
 
-  `(ch(W⁰) - ch(W¹)) ∪ η_{V_1} ∪ ⋯ ∪ η_{V_q} = a · [X]^*`  in `H^*(X; ℝ)`,
+  The class on $X$ is $\eta_V = c^* \mathrm{ch}^{\mathrm{odd}}(\rho)$, pulled back along the
+  Cartan embedding $c : X \to G$, $c(gK) = g\,\sigma(g)^{-1}$.
 
-where `[X]^* ∈ H^n(X; ℝ)` is a top class with integral `1` for some orientation of `X`. The
-equality holds in the whole total algebra: every component other than the top degree must
-vanish.
+$D$ is *degree detecting* if there is a real number $a \neq 0$ with
+
+$$
+\bigl(\mathrm{ch}(W^0) - \mathrm{ch}(W^1)\bigr) \smile \eta_{V_1} \smile \cdots \smile \eta_{V_q} = a \cdot [X]^* \quad \text{in } H^*(X; \mathbb R),
+$$
+
+where $[X]^* \in H^n(X; \mathbb R)$ is a top class with integral $1$ for some orientation of
+$X$. The equality holds in the whole total algebra: every component other than the top degree
+must vanish.
 
 ## Orientation input
 
@@ -117,24 +133,27 @@ def FundamentalOrientationIdentity {H : CompactLie} (rs : List (UnitaryRep H)) :
     DirectSum.of _ H.dim u = c • (rs.map oddCharacter).prod
 ```
 
-`IsOrderedFundamental H rs` says that
-`rs = [ρ_1, …, ρ_r]` is an ordered list of fundamental representations of `H`. There must be a
-maximal torus `T`, a regular element `u₀` of `Lie(T)` that defines the positive roots, an
-enumeration `α_1, …, α_r` of the simple roots with coroots `α_j^∨`, and the following for
-each `i`: `ρ_i` is irreducible and its highest weight `μ_i` satisfies `μ_i(α_j^∨) = δ_ij`.
+`IsOrderedFundamental H rs` says that `rs` $= [\rho_1, \dots, \rho_r]$ is an ordered list of
+fundamental representations of `H`. There must be a maximal torus $T$, a regular element
+$u_0 \in \mathrm{Lie}(T)$ that defines the positive roots, an enumeration
+$\alpha_1, \dots, \alpha_r$ of the simple roots with coroots $\alpha_j^\vee$, and the following
+for each $i$: $\rho_i$ is irreducible and its highest weight $\mu_i$ satisfies
+$\mu_i(\alpha_j^\vee) = \delta_{ij}$.
 
-**Mathematical statement.** Let `G` be a compact simply connected Lie group of rank `r`.
-Choose a maximal torus, a system of positive roots and an ordering `ρ_1, …, ρ_r` of the
-fundamental representations. Write `x_i = ch^odd(ρ_i) ∈ H^odd(G; ℝ)`. The orientation
-identity asks for a real number `C ≠ 0` with
+**Mathematical statement.** Let $G$ be a compact simply connected Lie group of rank $r$.
+Choose a maximal torus, a system of positive roots and an ordering $\rho_1, \dots, \rho_r$ of
+the fundamental representations. Write $x_i = \mathrm{ch}^{\mathrm{odd}}(\rho_i) \in H^{\mathrm{odd}}(G; \mathbb R)$.
+The orientation identity asks for a real number $C \neq 0$ with
 
-  `[G]^* = C · x_1 ∪ ⋯ ∪ x_r`  in `H^*(G; ℝ) = ⊕_k H^k(G; ℝ)`,
+$$
+[G]^* = C \cdot x_1 \smile \cdots \smile x_r \quad \text{in } H^*(G; \mathbb R) = \bigoplus_k H^k(G; \mathbb R),
+$$
 
-where `[G]^*` is a top class with integral `1` for some orientation, and the empty product
-is `1`. As in degree detection, the equality holds in the total algebra, not only in top
+where $[G]^*$ is a top class with integral $1$ for some orientation, and the empty product
+is $1$. As in degree detection, the equality holds in the total algebra, not only in top
 degree. The **orientation input** is this identity for every compact simply connected Lie
-group and every ordered fundamental list. Over `ℝ` it follows from the same identity in
-rational cohomology, by the de Rham isomorphism.
+group and every ordered fundamental list. Over $\mathbb R$ it follows from the same identity
+in rational cohomology, by the de Rham isomorphism.
 
 ## Main theorem
 
@@ -146,16 +165,27 @@ theorem exists_detecting_cartan_datum (h : OrientationInput) (X : SymmetricSpace
 ```
 
 **Mathematical statement.** Assume the orientation input holds. Then every closed simply
-connected Riemannian symmetric space `X` has the following:
+connected Riemannian symmetric space $X$ has the following:
 
-- a symmetric presentation `X = G/K`, with `G` compact and simply connected, and an invariant
-  inner product on `𝔤` that induces the given metric of `X`;
-- a Cartan datum `(W⁰, W¹; V_1, …, V_q)` for this presentation that is both degree detecting
-  and scalar curvature detecting.
+- a symmetric presentation $X = G/K$, with $G$ compact and simply connected, and an invariant
+  inner product on $\mathfrak g$ that induces the given metric of $X$;
+- a Cartan datum $(W^0, W^1; V_1, \dots, V_q)$ for this presentation that is both degree
+  detecting and scalar curvature detecting.
 
-The proof applies the orientation input only to the presentation group `G` and the
+The proof applies the orientation input only to the presentation group $G$ and the
 fundamental list chosen in the construction. The scalar side does not use the orientation
 input.
+
+## Dependencies
+
+| Dependency | Source | Pinned revision | Used for |
+|---|---|---|---|
+| Lean | `leanprover/lean4` | `v4.36.0` (`lean-toolchain`) | Compiler and kernel |
+| [TauCeti](https://github.com/TauCetiProject/TauCeti) | direct requirement in `lakefile.toml`, tag `v4.36.0` | `d91980bd` | de Rham cohomology (`deRhamAlgebra`, pullback, integration of top forms, degree theory), differential forms, Lie groups and Lie algebras, Levi-Civita connection and scalar curvature |
+| [Mathlib](https://github.com/leanprover-community/mathlib4) | transitive, through TauCeti | `fc4f59e5` | manifolds, Lie groups, inner product spaces, linear algebra, root systems, topology |
+
+All revisions are locked in `lake-manifest.json`. Mathlib's own dependencies (batteries,
+aesop, Qq, ProofWidgets, plausible, LeanSearchClient, import-graph, Cli) are locked there as well.
 
 ## Build
 
