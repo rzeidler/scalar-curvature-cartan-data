@@ -9,8 +9,8 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.TopForm
 /-! Chern–Weil representatives in real de Rham cohomology.
 
 * The odd Chern character of a gauge transformation `γ` is the transgression form
-  `Σₖ (-1)^(k+1) λ^(k+1) k!/(2k+1)! · tr((γ⁻¹dγ)^(2k+1))`, `λ = i/2π` (vault: L956 with the
-  path `d + tγ⁻¹dγ`). On the circle with `γ = id` it is `dθ/2π`.
+  `Σₖ (-1)^(k+1) λ^(k+1) k!/(2k+1)! · tr((γ⁻¹dγ)^(2k+1))`, `λ = i/2π` (the Chern–Simons
+  transgression along the path `d + tγ⁻¹dγ`). On the circle with `γ = id` it is `dθ/2π`.
 * The even character of a module `W` of the spin isotropy cover is the Chern–Weil form
   `tr exp(λ ρ_*(Ω))` of the canonical connection of `G → X`, whose curvature on horizontal
   vectors is `Ω(x,y) = -[x,y]`. It is the `G`-invariant form on `X` descended from a
@@ -196,7 +196,8 @@ def oddProduct (D : CartanDatum P) : deRhamAlgebra (model X.E) X.M :=
 def detectionClass (D : CartanDatum P) : deRhamAlgebra (model X.E) X.M :=
   (coverCharacter P D.even - coverCharacter P D.odd) * oddProduct D
 
-/-- Definition 2.8(1) with real coefficients. -/
+/-- Degree detection with real coefficients: the detection class is a nonzero multiple of a
+unit top class. -/
 def DegreeDetecting (D : CartanDatum P) : Prop :=
   ∃ (a : ℝ) (u : deRhamCohomology (model X.E) X.M X.dim), a ≠ 0 ∧ IsUnitTopClass u ∧
     detectionClass D = a • DirectSum.of _ X.dim u

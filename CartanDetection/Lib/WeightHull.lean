@@ -6,7 +6,7 @@ public import CartanDetection.Lib.InvolutionData
 public import CartanDetection.Lib.JointWeights
 public import CartanDetection.Lib.FullAction
 
-/-! Lemma 3.17 for the constructed datum: the weights of the full coefficient module lie in the
+/-! Weight-hull inclusion for the constructed datum: the weights of the full coefficient module lie in the
 convex hull of the spin weights of `𝔭`. -/
 @[expose] public section
 noncomputable section
@@ -414,7 +414,8 @@ end Factors
 end WeightHull
 
 open WeightHull in
-/-- Lemma 3.17. -/
+/-- Weight-hull inclusion: the weights of the full coefficient module lie in the convex hull
+of the spin weights. -/
 theorem coefficient_weight_hull' {X : SymmetricSpace} (P : Presentation X) :
     fullWeights P (construction P).datum ⊆ convexHull ℝ (spinWeights P) := by
   classical

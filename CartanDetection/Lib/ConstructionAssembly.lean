@@ -485,8 +485,8 @@ open Manifold TauCeti TauCeti.Lie Module ExpAlgebra ConstructionAssembly
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
   ContMDiffMul.boundarylessManifold
 
-/-- A construction (Definition 3.6) together with the fundamental datum it is built from and the
-bound on the torus weights of `W⁰` and `W¹` needed for Lemma 3.17: every such weight is
+/-- A construction of the Cartan datum together with the fundamental datum it is built from and the
+bound on the torus weights of `W⁰` and `W¹` needed for the weight-hull inclusion: every such weight is
 `ν - ρ_K - ∑ n_α α` with `n_α ∈ ℕ` and `ν` a sum of restricted weights of the representations
 `ρ_{j_a}` at the orbit representatives. -/
 structure ConstructionData {X : SymmetricSpace} (P : Presentation X) extends Construction P where
@@ -502,7 +502,7 @@ structure ConstructionData {X : SymmetricSpace} (P : Presentation X) extends Con
           (u : P.group.E) x = (Complex.I * (μ a u : ℂ)) • x) ∧
       θ = (∑ a, μ a) - rhoK P - ∑ α, n α • (α : Weight P)
 
-/-- **Existence of the constructed Cartan datum** (Definition 3.6), with the weight bound. -/
+/-- **Existence of the constructed Cartan datum**, with the weight bound. -/
 theorem exists_construction {X : SymmetricSpace} (P : Presentation X) :
     Nonempty (ConstructionData P) := by
   classical

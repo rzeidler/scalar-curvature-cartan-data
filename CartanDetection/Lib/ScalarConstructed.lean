@@ -2,13 +2,14 @@ module
 public import CartanDetection.Lib.ConstructionDef
 public import CartanDetection.Lib.WeightHull
 
-/-! Proposition 3.16 for the constructed datum. -/
+/-! Scalar detection for the constructed datum. -/
 @[expose] public section
 noncomputable section
 namespace CartanDetection
 variable {X : SymmetricSpace} (P : Presentation X)
 
-/-- Lemma 3.17. -/
+/-- Weight-hull inclusion: the weights of the full coefficient module lie in the convex hull
+of the spin weights. -/
 theorem coefficient_weight_hull :
     fullWeights P (construction P).datum ⊆ convexHull ℝ (spinWeights P) :=
   coefficient_weight_hull' P

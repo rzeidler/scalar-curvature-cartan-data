@@ -68,7 +68,7 @@ theorem singularImage_closed {A Y : Type*} [TopologicalSpace A] [CompactSpace A]
   exact Filter.mem_of_superset (e.open_source.mem_nhds hz) fun p hp => ⟨e,hp,he⟩
 
 /-- With the canonical radial space and its inclusion in a full maximal torus,
-the two remaining Lie-theoretic inputs to VII.8.2 are now visible: a root
+the two remaining Lie-theoretic inputs to fixed-group connectedness are now visible: a root
 realization with its simply connected periods, and a codimension-two bound for
 the singular image. No surjectivity, degree or loop-contraction premise. -/
 theorem fixed_pathConnected_of_periods_and_walls [PathConnectedSpace U.G]

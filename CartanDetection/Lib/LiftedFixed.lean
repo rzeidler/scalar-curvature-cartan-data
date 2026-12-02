@@ -4,7 +4,7 @@ public import CartanDetection.Lib.LiftedCompact
 public import CartanDetection.Lib.OrbitMetric
 public import CartanDetection.Lib.LiftedCartan
 
-/-! Apply VII.8.2 upstairs. The stabilizer is the full fixed group, not just a
+/-! Apply fixed-group connectedness upstairs. The stabilizer is the full fixed group, not just a
 finite-index subgroup. Therefore the descended Cartan map is injective. -/
 @[expose] public section
 noncomputable section

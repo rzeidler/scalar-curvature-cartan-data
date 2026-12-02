@@ -5,7 +5,7 @@ import TauCeti.Geometry.Manifold.IsManifold.Prod
 public import CartanDetection.Lib.RegularBox
 public import CartanDetection.Lib.PolarDimension
 
-/-! Helgason VII.8.2 for the full fixed subgroup. Invariance of domain
+/-! Connectedness of the full fixed subgroup of an involution. Invariance of domain
 turns off-wall local injectivity into local invertibility; on the off-wall
 locus the restriction to the closed radial box does not change the germ. -/
 @[expose] public section

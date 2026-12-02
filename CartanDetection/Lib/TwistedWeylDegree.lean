@@ -8,7 +8,7 @@ public import TauCeti.Geometry.Manifold.Sard.EqualDimension
 public import TauCeti.Geometry.Manifold.RegularValue.Fibre
 public import CartanDetection.Lib.SubgroupTangent
 
-/-! Lemma 3.13: the twisted Weyl map `Ψ : G/T_K × T_K → G`, `(gT_K, t) ↦ g t σ(g)⁻¹`, has nonzero
+/-! Twisted Weyl degree: the twisted Weyl map `Ψ : G/T_K × T_K → G`, `(gT_K, t) ↦ g t σ(g)⁻¹`, has nonzero
 degree. The orientations are those of the bi-invariant volume form of `G` and of the top form
 `vol_N` on `G/T_K × T_K`; since `Ψ^* vol_G = D · vol_N` with `D ≥ 0`, every regular point has
 orientation sign `+1`, and there is a regular point. -/
@@ -180,13 +180,13 @@ theorem twistedWeyl_degree_eq {y : P.group.G} (hy : IsRegularValue JN IG Psi y) 
     degree (oN P) (oG P) Psi = degreeAtRegularValue (oN P) (oG P) Psi y :=
   (degree_eq' P).trans (degree'_eq P hy)
 
-/-- **Lemma 3.13**: the twisted Weyl map has positive degree for the orientations `oN`, `oG`. -/
+/-- **Twisted Weyl degree**: the twisted Weyl map has positive degree for the orientations `oN`, `oG`. -/
 theorem twistedWeyl_degree_pos : 0 < degree (oN P) (oG P) Psi := by
   obtain ⟨y, hy, hr⟩ := exists_regularValue_mem_range P
   rw [twistedWeyl_degree_eq P hy]
   exact degreeAtRegularValue_pos P hy hr
 
-/-- **Lemma 3.13**: the twisted Weyl map has nonzero degree. -/
+/-- **Twisted Weyl degree**: the twisted Weyl map has nonzero degree. -/
 theorem twistedWeyl_degree_ne_zero :
     ∃ (oN : Manifold.Orientation (flagTorusModel P) (Flag P × TK P) (Fin P.group.dim))
       (oG : Manifold.Orientation (model P.group.E) P.group.G (Fin P.group.dim)),

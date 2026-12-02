@@ -5,7 +5,7 @@ public import TauCeti.Topology.Covering.Clopen
 public import CartanDetection.Lib.PolarCoordinates
 public import CartanDetection.Lib.PolarLattice
 
-/-! Assembly of the topological part of VII.8.2 for the actual polar map.
+/-! Assembly of the topological part of fixed-group connectedness for the actual polar map.
 The input still needed from compact Lie theory is the root realization, the
 period lattice, invertibility on the regular locus and the codimension of the walls. The endpoint
 fibre test, compactness, extension and contraction are conclusions, not inputs. -/

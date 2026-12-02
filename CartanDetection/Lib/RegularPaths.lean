@@ -3,7 +3,7 @@ public import Mathlib.Topology.Connected.LocallyPathConnected
 public import CartanDetection.Lib.PolarLifting
 
 /-! Local-to-global path connectedness of the regular locus and paths with
-accessible singular endpoints, for the avoidance argument in VII.8.2. -/
+accessible singular endpoints, for the avoidance argument in fixed-group connectedness. -/
 @[expose] public section
 noncomputable section
 open Set

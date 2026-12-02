@@ -8,7 +8,7 @@ public import CartanDetection.Lib.SpinCasimir
 public import CartanDetection.Lib.ToralCasimir
 public import Mathlib.Algebra.Order.Star.Real
 
-/-! Leaf lemmas for Lemma 3.17: finite-dimensional separation in a dual space, existence
+/-! Leaf lemmas for the weight-hull inclusion: finite-dimensional separation in a dual space, existence
 of an adapted rotation frame of 𝔭 for the isotropy torus, and the support function of the
 spin weights. -/
 @[expose] public section

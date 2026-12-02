@@ -5,7 +5,7 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 
-/-! The continuation step of VII.8.1–2: compactify a single polar cell by its
+/-! The continuation step of fixed-group connectedness: compactify a single polar cell by its
 walls. If the polar map is locally invertible over the regular set, it is a
 covering there by compactness, so the regular open interval of a loop has a
 single continuous lift through the prescribed sheet. -/

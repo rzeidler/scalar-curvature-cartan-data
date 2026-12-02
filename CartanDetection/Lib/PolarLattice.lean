@@ -3,7 +3,7 @@ public import TauCeti.LinearAlgebra.RootSystem.CoweightLattice
 public import TauCeti.Geometry.Lie.Functor
 public import Mathlib.Topology.Order.IntermediateValue
 
-/-! The factor of two in Helgason VII.8.2. In real root coordinates normalized
+/-! The factor of two in fixed-group connectedness. In real root coordinates normalized
 by 2π, the first restricted walls have absolute value 1/2. Thus doubling a
 point of a closed cell adjacent to zero gives root values of absolute value at
 most one. Such a point in the coroot lattice is zero (the minuscule criterion).
@@ -42,7 +42,7 @@ theorem compact_closed_cell {ι A : Type*} [NormedAddCommGroup A] [NormedSpace �
   exact abs_le.mp (closed_cell_bound hQ h0 ⟨f i,(f i).continuous_of_finiteDimensional⟩
     ((f i).map_zero) hc (walls i) a ha)
 
-/-- Algebraic version of the closed-alcove endpoint test (VII.6.1): here the
+/-- Algebraic version of the closed-alcove endpoint test: here the
 lattice is explicitly the coroot span, not just any sublattice of coweights. -/
 theorem zero_of_doubled_period {ι M N : Type*} [Finite ι] [AddCommGroup M] [Module ℝ M]
     [NormedAddCommGroup N] [NormedSpace ℝ N] [FiniteDimensional ℝ N]

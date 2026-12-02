@@ -41,7 +41,7 @@ def characterDerivative {H : CompactLie} (ρ : UnitaryRep H) (b u : H.E) : ℂ :
 
 end Characters
 
-/-- Data chosen together in §3.2 and Definition 3.6. The odd factors of the datum are an
+/-- Data chosen together for the constructed Cartan datum. The odd factors of the datum are an
 ordered subfamily of the very representations appearing in the orientation hypothesis. -/
 structure Construction {X : SymmetricSpace} (P : Presentation X) where
   reps : List (UnitaryRep P.group)

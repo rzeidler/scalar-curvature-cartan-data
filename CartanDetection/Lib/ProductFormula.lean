@@ -6,7 +6,7 @@ public import CartanDetection.Lib.OrbitProduct
 public import CartanDetection.Lib.ConjClassForms
 public import CartanDetection.Lib.JointWeights
 
-/-! The product formula of Lemma 3.14: the product of the classes `A_j = κ^* ch^odd(ρ_j)` over
+/-! The twisted Weyl product formula: the product of the classes `A_j = κ^* ch^odd(ρ_j)` over
 the orbit representatives is represented by `det(p₁^* C_{j,l}) · p₂^*(ϑ^1 ⋯ ϑ^s)`, where
 `C_{j,l}` is the Chern–Weil form of `∂_{b_l} χ_j` on `G/T_K`. -/
 @[expose] public section
@@ -295,7 +295,8 @@ theorem prod_conjClass :
   exact (reCl_conjZ P (C.reps.get i)).symm
 
 set_option maxHeartbeats 4000000 in
-/-- Lemma 3.14 with the product formula inserted. -/
+/-- The twisted Weyl pullback of the product of odd characters, with the product formula
+inserted. -/
 theorem pullback_prod_twistedWeyl_signEq' :
     SignEq (pullback (twistedWeylMap P).val (twistedWeyl_smooth P)
         (C.reps.map oddCharacter).prod)

@@ -4,7 +4,7 @@ public import CartanDetection.Lib.OddChernCalculus
 
 /-! Consequences of the involution pairing `ρ_{τ(i)} ≅ ρ_i ∘ σ` for the odd classes on `X`:
 `η_{τ(i)} = -η_i`, and `η_i = 0` at fixed points of `τ`
-(vault: first step of the proof of Lemma 3.14). -/
+(the first step of the twisted Weyl product formula). -/
 @[expose] public section
 noncomputable section
 open Manifold TauCeti Module

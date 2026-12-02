@@ -53,7 +53,7 @@ theorem baseClass_swap (i : Fin C.reps.length) :
     ((congrArg (pullback Prod.fst (fst_smooth P)) (map_neg _ _)).trans (map_neg _ _))
 
 set_option maxHeartbeats 2000000 in
-/-- Lemma 3.14, first half: the product of all twisted Weyl pullbacks is, up to sign, `2^q` times
+/-- Twisted Weyl pullback of the product of odd characters, first half: the product of all twisted Weyl pullbacks is, up to sign, `2^q` times
 the product of the conjugation classes of the orbit representatives times the product of the
 base classes of the odd factors. -/
 theorem prod_twistedWeyl_signEq :

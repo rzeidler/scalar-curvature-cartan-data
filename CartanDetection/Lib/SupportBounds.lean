@@ -5,7 +5,7 @@ public import CartanDetection.Lib.CoverPeriods
 public import CartanDetection.Lib.InvolutionData
 public import CartanDetection.Lib.TwistedWeylLinear
 
-/-! Support bounds for Lemma 3.17, independent of the construction. -/
+/-! Support bounds for the weight-hull inclusion, independent of the construction. -/
 @[expose] public section
 noncomputable section
 open Manifold TauCeti TauCeti.Lie Module

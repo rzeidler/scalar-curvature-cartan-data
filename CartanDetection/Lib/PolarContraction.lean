@@ -2,7 +2,7 @@ module
 public import TauCeti.AlgebraicTopology.NotSimplyConnected
 public import Mathlib.Topology.Homotopy.Path
 
-/-! Endpoint argument in Helgason VII.8.2. A regular loop lifts on its open
+/-! Endpoint argument for fixed-group connectedness. A regular loop lifts on its open
 parameter interval to angular and radial data in a bounded cell. Its angular
 coordinate need not have a limit. Compactness of the closed parameter space and
 collapse of the entire fibre over the origin suffice for a based contraction. -/

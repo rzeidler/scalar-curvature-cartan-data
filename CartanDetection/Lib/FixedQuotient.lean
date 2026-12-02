@@ -6,7 +6,7 @@ public import TauCeti.Geometry.Manifold.Submersion.Descent
 public import TauCeti.Topology.Algebra.Group.Quotient.LocalSection
 public import TauCeti.Topology.Homotopy.SerreFibration.FiberBundle
 
-/-! Reduction in Helgason VII.8.2, for the quotient by the full closed subgroup,
+/-! Reduction in the fixed-group connectedness argument, for the quotient by the full closed subgroup,
 without assuming it connected. A based contraction in that quotient joins each
 element of the subgroup to 1 by the fibration boundary sequence. -/
 @[expose] public section

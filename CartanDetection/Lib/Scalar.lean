@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import CartanDetection.Lib.SpinTransport
 public import CartanDetection.Lib.IsotropyTorus
 
-/-! Proposition 3.16 via the weight hull of the isotropy spin module Σ_p. -/
+/-! Scalar detection via the weight hull of the isotropy spin module Σ_p. -/
 @[expose] public section
 noncomputable section
 namespace CartanDetection
@@ -87,7 +87,7 @@ theorem convex_casimir_sublevel (c : ℝ) : Convex ℝ {μ | casimirValue P μ �
       (mul_le_mul_of_nonneg_left hν hb)
     _ = c := by rw [← add_mul, hab, one_mul]
 
-/-- The representation-theoretic part of Lemma 3.18, before taking convex combinations. -/
+/-- The representation-theoretic part of the spin-weight bound, before taking convex combinations. -/
 theorem spin_weight_bound_on_weights {μ : Weight P} (h : μ ∈ spinWeights P) :
     casimirValue P μ ≤ scalarCurvature X (P.proj 1) / 8 := by
   classical
@@ -106,7 +106,7 @@ theorem spin_weight_bound_on_weights {μ : Weight P} (h : μ ∈ spinWeights P) 
   rw [casimirValue_eq P, h2]
   linarith
 
-/-- Lemma 3.18. -/
+/-- Spin-weight bound: on the convex hull of the spin weights, `⟨μ, μ+2ρ⟩ ≤ scal/8`. -/
 theorem spin_weight_bound {μ : Weight P} (h : μ ∈ convexHull ℝ (spinWeights P)) :
     casimirValue P μ ≤ scalarCurvature X (P.proj 1) / 8 :=
   convexHull_min (fun _ hμ => spin_weight_bound_on_weights P hμ) (convex_casimir_sublevel P _) h

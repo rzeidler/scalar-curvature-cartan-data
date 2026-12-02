@@ -3,8 +3,8 @@ public import CartanDetection.Lib.OddChernCalculus
 public import CartanDetection.Lib.WeylRegular
 public import CartanDetection.CharacterClasses
 
-/-! The twisted Weyl pullback of an odd character (first half of the vault's single-character
-claim): `Ψ(gT,t) = (g t g⁻¹)(g σ(g)⁻¹)`, so by primitivity
+/-! The twisted Weyl pullback of an odd character (first half of the single-character
+formula): `Ψ(gT,t) = (g t g⁻¹)(g σ(g)⁻¹)`, so by primitivity
 `Ψ^* ch^odd(ρ) = κ^* ch^odd(ρ) + p₁^* π^* c^* ch^odd(ρ)` with `κ(gT,t) = g t g⁻¹`. -/
 @[expose] public section
 noncomputable section

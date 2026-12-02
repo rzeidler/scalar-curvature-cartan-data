@@ -3,7 +3,7 @@ public import CartanDetection.Lib.TwistedWeylLinear
 public import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
 public import CartanDetection.Lib.WeightTransgression
 
-/-! Volume forms for the twisted Weyl map (Lemma 3.13): the bi-invariant volume form of `G`, a
+/-! Volume forms for the twisted Weyl map: the bi-invariant volume form of `G`, a
 nowhere vanishing top form on `G/T_K × T_K` descended from a left-invariant form on `G × T_K`,
 and the Jacobian identity `Ψ^* vol_G = det (1 - Ad(t) dσ pr_𝔪) · vol_N`. -/
 @[expose] public section
