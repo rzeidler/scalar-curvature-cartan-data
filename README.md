@@ -93,7 +93,7 @@ def oddProduct (D : CartanDatum P) : deRhamAlgebra (model X.E) X.M :=
 $H^*(X; \mathbb R) = \bigoplus_k H^k_{\mathrm{dR}}(X)$ (`TauCeti.deRhamAlgebra`).
 
 - *Graded Chern character.* For a $\widehat K$-module $W$, $\mathrm{ch}(W) \in H^{\mathrm{even}}(X; \mathbb R)$
-  is the class of the Chern–Weil form $\operatorname{tr} \exp(\lambda F_W)$, where
+  is the class of the Chern–Weil form $\mathrm{tr} \exp(\lambda F_W)$, where
   $\lambda = \frac{i}{2\pi}$. Here $F_W$ is the curvature of the canonical connection on
   $G \times_{\widehat K} W \to X$, with $F(x, y) = -\rho_*([x, y])$ on $\mathfrak p$. The form
   is descended from a left-invariant form on $G$.
@@ -102,7 +102,7 @@ $H^*(X; \mathbb R) = \bigoplus_k H^k_{\mathrm{dR}}(X)$ (`TauCeti.deRhamAlgebra`)
   character of the gauge transformation $g \mapsto \rho(g)$ of $G \times V$. It is represented by
 
   $$
-  \sum_k (-1)^{k+1} \lambda^{k+1} \frac{k!}{(2k+1)!} \operatorname{tr}\bigl((\rho^{-1} d\rho)^{2k+1}\bigr).
+  \sum_k (-1)^{k+1} \lambda^{k+1} \frac{k!}{(2k+1)!} \mathrm{tr}\bigl((\rho^{-1} d\rho)^{2k+1}\bigr).
   $$
 
   The class on $X$ is $\eta_V = c^* \mathrm{ch}^{\mathrm{odd}}(\rho)$, pulled back along the
