@@ -298,10 +298,6 @@ theorem coroot_span : Submodule.span ℝ (Set.range d.coroot) = ⊤ :=
     (le_antisymm (coroot_linearIndependent P d).fintype_card_le_finrank
       (by simpa using finrank_le_rank P d))
 
-theorem rank_eq : d.rank = Module.finrank ℝ TA :=
-  le_antisymm (by simpa using (coroot_linearIndependent P d).fintype_card_le_finrank)
-    (finrank_le_rank P d)
-
 theorem weight_swap (i : Fin d.rank) : d.weight (swap P d i) = twist P (d.weight i) := by
   classical
   apply LinearMap.ext_on_range (coroot_span P d)

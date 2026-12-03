@@ -1,12 +1,10 @@
 module
 public import CartanDetection.Lib.IsotropyTorus
-public import CartanDetection.Lib.Orientation
-public import CartanDetection.Lib.RightSlant
 public import TauCeti.Geometry.Lie.Subgroup.Quotient
 public import TauCeti.AlgebraicTopology.NotSimplyConnected
 
 /-! The closed homogeneous flag manifold. The principal torus fibration makes it simply
-connected: π₁(G) and π₀(T) are trivial. This provides the fundamental class used in the Gysin map. -/
+connected: π₁(G) and π₀(T) are trivial. -/
 @[expose] public section
 noncomputable section
 open Manifold CategoryTheory Set
@@ -68,9 +66,6 @@ instance simplyConnected : SimplyConnectedSpace (Flag P) := by
   have hs := TauCeti.TopCat.surjective_homotopyGroupMap_of_subsingleton (N := Fin 0)
     (fibration P) (e := e)
   exact (homotopyGroupEquivFundamentalGroupOfUnique (Option (Fin 0))).subsingleton_congr.mp hs.subsingleton
-
-def fundamentalClass : RationalHomology (Flag P) (Module.finrank ℝ (E P)) :=
-  rationalizeHomology _ _ ((chosenOrientation (Flag P) (E P)).fundamentalClass rfl)
 
 end FlagManifold
 end CartanDetection

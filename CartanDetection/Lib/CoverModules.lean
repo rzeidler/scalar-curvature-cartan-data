@@ -493,19 +493,6 @@ theorem h4K (i k : (complexSub (dTorus (torusK P))).root) : ∃ m,
       (rootPairingK P).coroot' (eK P i) (realRootK P k) • realRootK P i :=
   exists_realRootK_eq P _ (refl_mem_rootsK (realRootK_mem P i) (realRootK_mem P k))
 
-theorem tr_reflection (j : (complexSub (dTorus (torusK P))).root) (χ : VC) :
-    tr P ((PK).reflection j χ) =
-      tr P χ - tr P χ (corootK (realRootK P j)) • realRootK P j :=
-  T_reflection (PK) (tr P) (realRootK P) (fun i => (rootPairingK P).coroot' (eK P i))
-    (tr_smul_root P) (fun _ => eq_zero_of_tr P) (fun i => self_corootK (realRootK_mem P i).1)
-    (h4K P) j χ
-
-theorem coroot'_PK (j : (complexSub (dTorus (torusK P))).root) :
-    (PK).coroot' j = cxOf ((rootPairingK P).coroot' (eK P j) ∘ₗ tr P) :=
-  coroot'_eq_cxOf (PK) (tr P) (realRootK P) (fun i => (rootPairingK P).coroot' (eK P i))
-    (tr_smul_root P) (fun _ => eq_zero_of_tr P) (fun i => self_corootK (realRootK_mem P i).1)
-    (h4K P) j
-
 theorem coroot'_PK_apply (j : (complexSub (dTorus (torusK P))).root) (χ : VC)
     (hχ : tr P (Complex.I • χ) = 0) :
     (PK).coroot' j χ = ((tr P χ (corootK (realRootK P j)) : ℝ) : ℂ) :=

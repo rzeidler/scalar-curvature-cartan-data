@@ -313,13 +313,6 @@ theorem reCl_sum {ι : Type*} (t : Finset ι) (f : ι → FormAlg I M ℂ)
         (Subring.sum_mem _ fun j hj => h j (Finset.mem_insert_of_mem hj)),
       ih fun j hj => h j (Finset.mem_insert_of_mem hj)]
 
-theorem reCl_sum_cx (t : Finset ℕ) (α : (n : ℕ) → SmoothForm I M ℝ n)
-    (h : ∀ n ∈ t, α n ∈ closedForms I M n) :
-    reCl (∑ n ∈ t, cx n (α n)) =
-      ∑ n ∈ t, DirectSum.of (deRhamCohomology I M) n (closedClass (α n)) := by
-  rw [reCl_sum t _ fun n hn => cx_mem_realClosed (h n hn)]
-  exact Finset.sum_congr rfl fun n hn => reCl_cx (h n hn)
-
 /-- A real closed element is the sum of its real homogeneous components. -/
 theorem eq_sum_cx_of_mem_realClosed {z : FormAlg I M ℂ} (hz : z ∈ realClosed) :
     z = ∑ n ∈ Finset.range (finrank ℝ E + 1), cx n (SmoothForm.mapCoeff reC (z n)) := by

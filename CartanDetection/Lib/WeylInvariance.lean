@@ -386,31 +386,6 @@ theorem det_rootReflection (α : Φ) :
 set_option quotPrecheck false in
 local notation "nI" => (representativeIndices C.orbitComplement).length
 
-/-- The Jacobian determinant transforms by the determinant under every linear automorphism of
-`Lie(T_K)` induced by the adjoint action. -/
-theorem comapDual_det_derivMatrix (C : Construction P) (n : P.group.G)
-    (w : torusLie P ≃ₗ[ℝ] torusLie P)
-    (hw : ∀ u : torusLie P, ((w u : torusLie P) : P.group.E) = adMap P n u) :
-    comapDual w.toLinearMap (derivMatrix P C).det =
-      ((LinearMap.det w.symm.toLinearMap : ℝ) : ℂ) • (derivMatrix P C).det := by
-  have hM : derivMatrix P C = Matrix.of fun a l =>
-      dirDeriv (((torusBasis P).reindex (finCongr C.orbitRank).symm) l)
-        (fch P (C.reps.get ((representativeIndices C.orbitComplement).get a))) := by
-    refine Matrix.ext fun a l => ?_
-    rw [Matrix.of_apply, Basis.reindex_apply]
-    rfl
-  rw [hM]
-  exact comapDual_det_dirDeriv ((torusBasis P).reindex (finCongr C.orbitRank).symm) w
-    (fun a => fch P (C.reps.get ((representativeIndices C.orbitComplement).get a)))
-    (fun _ => comapDual_fch P n _ hw _)
-
-/-- The Jacobian determinant is anti-invariant under the root reflections of `K`. -/
-theorem comapDual_rootReflection_det_derivMatrix (C : Construction P) (α : Φ) :
-    comapDual (rootReflection α).toLinearMap (derivMatrix P C).det = -(derivMatrix P C).det := by
-  obtain ⟨n, -, h⟩ := exists_rootReflection α
-  rw [comapDual_det_derivMatrix C n _ h, rootReflection_symm, det_rootReflection]
-  simp
-
 end Consequences
 
 /-! ### The Weyl denominator -/

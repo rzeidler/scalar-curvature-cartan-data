@@ -58,9 +58,6 @@ theorem exists_reflection_eq_comp (i : RootIdx P) : ∃ α : Φ, ∀ ν : Weight
 /-- Anti-invariance under the reflections in the positive roots of `K`. -/
 def IsAntiK (J : AT) : Prop := ∀ α : Φ, comapDual (rootReflection α).toLinearMap J = -J
 
-/-- Invariance under the reflections in the positive roots of `K`. -/
-def IsInvK (J : AT) : Prop := ∀ α : Φ, comapDual (rootReflection α).toLinearMap J = J
-
 theorem IsAntiK.coeff_reflection {J : AT} (hJ : IsAntiK J) (i : RootIdx P) (ν : Weight P) :
     J.coeff ((rootPairingK P).reflection i ν) = -J.coeff ν := by
   obtain ⟨α, h⟩ := exists_reflection_eq_comp i
@@ -113,23 +110,6 @@ variable (P) in
 /-- The open dominant chamber of `K` (strict positivity on the simple coroots). -/
 def openChamberK : Set (Weight P) := RootPairing.openDominantChamber (rootPairingK P) (baseK P)
 
-/-- The open dominant chamber is cut out by all positive coroots. -/
-theorem mem_openChamberK_iff (ν : Weight P) :
-    ν ∈ openChamberK P ↔ ∀ α : Φ, 0 < ν (corootK (α : Weight P)) := by
-  constructor
-  · intro h α
-    have hα : (α : Weight P) ∈ adjointRoots P.group (isotropyTorus P) (sigmaEigenspace P 1) :=
-      ((mem_Phi_iff _).mp α.2).1
-    have hpos : (⟨α, hα⟩ : RootIdx P) ∈ TauCeti.posRoots (rootPairingK P) (baseK P) := by
-      rw [TauCeti.mem_posRoots, baseK_isPos_iff]
-      exact (positiveRootsK_finite P).mem_toFinset.mp α.2
-    exact RootPairing.coroot'_pos_of_mem_posRoots (rootPairingK P) (baseK P) h hpos
-  · intro h
-    rw [openChamberK, RootPairing.mem_openDominantChamber]
-    intro i hi
-    have hpos := (baseK_isPos_iff i).mp ((baseK P).isPos_of_mem_support hi)
-    exact h ⟨i, (positiveRootsK_finite P).mem_toFinset.mpr hpos⟩
-
 /-- The Weyl numerator `∑_{w ∈ W_K} sgn(w) e^{w ν}`. -/
 def weylNum (ν : Weight P) : AT := ∑ w : WK P, AddMonoidAlgebra.single (w • ν) (sgnK P w)
 
@@ -155,16 +135,6 @@ theorem IsAntiK.coeff_eq_zero_of_wall {J : AT} (hJ : IsAntiK J) {lam : Weight P}
   rw [hfix] at h
   have h2 : (2 : ℂ) * J.coeff lam = 0 := by linear_combination h
   exact (mul_eq_zero.mp h2).resolve_left two_ne_zero
-
-/-- An anti-invariant element vanishes at every weight that is not `W_K`-conjugate into the open
-chamber. -/
-theorem IsAntiK.coeff_eq_zero_of_forall {J : AT} (hJ : IsAntiK J) {μ : Weight P}
-    (h : ∀ w : WK P, w • μ ∉ openChamberK P) : J.coeff μ = 0 := by
-  obtain ⟨w0, hw0⟩ :=
-    RootPairing.exists_mem_dominantChamber_of_finite_weylGroup (rootPairingK P) (baseK P) μ
-  have h1 := hJ.coeff_eq_zero_of_wall hw0 (h w0)
-  rw [hJ.coeff_smul] at h1
-  exact (mul_eq_zero.mp h1).resolve_left (sgnK_ne_zero w0)
 
 /-- A weight of the open chamber has trivial stabiliser, and no other weight of its orbit is
 dominant. -/
@@ -218,56 +188,6 @@ theorem IsAntiK.eq_sum_weylNum {J : AT} (hJ : IsAntiK J) :
 
 /-- The Weyl denominator is anti-invariant under the root reflections. -/
 theorem isAntiK_weylElt : IsAntiK (weylElt P) := comapDual_rootReflection_weylElt'
-
-/-- **The Weyl denominator is alternating under the whole Weyl group of `K`.** -/
-theorem coeff_weylElt_smul (w : WK P) (ν : Weight P) :
-    (weylElt P).coeff (w • ν) = sgnK P w * (weylElt P).coeff ν :=
-  isAntiK_weylElt.coeff_smul w ν
-
-/-- The product of the Weyl denominator with an invariant element is anti-invariant. -/
-theorem IsInvK.isAntiK_weylElt_mul {Y : AT} (hY : IsInvK Y) : IsAntiK (weylElt P * Y) :=
-  fun α => by rw [map_mul, comapDual_rootReflection_weylElt', hY α, neg_mul]
-
-open scoped Classical in
-/-- **Expansion of `Δ · Y`** for `Y` invariant under the root reflections of `K`. -/
-theorem IsInvK.weylElt_mul_eq_sum_weylNum {Y : AT} (hY : IsInvK Y) :
-    weylElt P * Y = ∑ ν ∈ (weylElt P * Y).coeff.support.filter (· ∈ openChamberK P),
-      (weylElt P * Y).coeff ν • weylNum ν :=
-  hY.isAntiK_weylElt_mul.eq_sum_weylNum
-
-/-- The restricted characters are invariant. -/
-theorem isInvK_fch (ρ : UnitaryRep P.group) : IsInvK (fch P ρ) :=
-  fun α => comapDual_rootReflection_fch α ρ
-
-/-- The Jacobian determinant of a construction is anti-invariant. -/
-theorem isAntiK_det_derivMatrix (C : Construction P) : IsAntiK (derivMatrix P C).det :=
-  comapDual_rootReflection_det_derivMatrix C
-
-/-- The linear automorphism of `Lie(T_K)` underlying an element of the Weyl group of `K`. -/
-def weylLin (w : WK P) : torusLie P ≃ₗ[ℝ] torusLie P :=
-  (w : (rootPairingK P).Aut).coweightEquiv
-
-theorem smul_eq_comp_weylLin (w : WK P) (ν : Weight P) :
-    w • ν = ν ∘ₗ (weylLin w).toLinearMap := by
-  refine LinearMap.ext fun u => ?_
-  have h := LinearMap.congr_fun (RootPairing.Hom.weight_coweight_transpose_apply _ _ u
-    (w : (rootPairingK P).Aut).toHom) ν
-  exact h
-
-theorem IsAntiK.comapDual_weylLin {J : AT} (hJ : IsAntiK J) (w : WK P) :
-    comapDual (weylLin w).toLinearMap J = sgnK P w • J := by
-  refine AddMonoidAlgebra.coeff_injective (Finsupp.ext fun μ => ?_)
-  have h1 := coeff_comapDual_comp (weylLin w) J (w⁻¹ • μ)
-  rw [← smul_eq_comp_weylLin, smul_inv_smul] at h1
-  have h2 := hJ.coeff_smul w (w⁻¹ • μ)
-  rw [smul_inv_smul] at h2
-  rw [h1, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
-  linear_combination (-(J.coeff (w⁻¹ • μ))) * sgnK_mul_self w - sgnK P w * h2
-
-/-- **Anti-invariance of the Weyl denominator under the whole Weyl group of `K`.** -/
-theorem comapDual_weylLin_weylElt (w : WK P) :
-    comapDual (weylLin w).toLinearMap (weylElt P) = sgnK P w • weylElt P :=
-  isAntiK_weylElt.comapDual_weylLin w
 
 /-! ### The Weyl denominator formula -/
 

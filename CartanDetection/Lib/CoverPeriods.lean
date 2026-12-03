@@ -548,55 +548,5 @@ theorem cover_exp_period {r k : ℕ} {θ : Fin r → Weight P}
   intro hw h1
   exact spinCover_periodProp P hθ w hw h1
 
-/-- A weight of a module of the cover with central sign `-1`, evaluated on a torus period,
-exponentiates to the sign of the spin half-sum. -/
-theorem cover_weight_period {r k : ℕ} {θ : Fin r → Weight P}
-    {b : Module.Basis ((Fin r × Bool) ⊕ Fin k) ℝ (sigmaEigenspace P (-1))}
-    (hθ : IsSpinFrame P θ b) (W : UnitaryRep (spinCover P).H)
-    (hz : W.act (spinCover P).z = -1)
-    (w : (spinCover P).H.E) (hw : coverD P w ∈ torusLie P)
-    (h1 : mulInvariantExp (I := model P.group.E) (G := P.group.G) (coverD P w) = 1)
-    (v : W.V) (hv : v ≠ 0) (ν : ℝ) (h : repD W w v = ((ν : ℂ) * Complex.I) • v) :
-    Complex.exp ((ν : ℂ) * Complex.I) =
-      ((Real.cos ((1 / 2) * ∑ i, θ i ⟨coverD P w, hw⟩) : ℝ) : ℂ) := by
-  have he := act_exp_eigen W w v _ h
-  rcases cover_exp_period hθ w hw h1 with ⟨h2, h3⟩ | ⟨h2, h3⟩
-  · rw [h2, map_one] at he
-    have h4 : Complex.exp ((ν : ℂ) * Complex.I) • v = (1 : ℂ) • v := by
-      rw [one_smul]; exact he.symm
-    rw [h3, smul_left_injective ℂ hv h4]
-    simp
-  · rw [h2, hz] at he
-    have h4 : Complex.exp ((ν : ℂ) * Complex.I) • v = (-1 : ℂ) • v := by
-      rw [neg_one_smul]; exact he.symm
-    rw [h3, smul_left_injective ℂ hv h4]
-    simp
-
-/-- Integrality of weights of the cover on torus periods, shifted by the spin half-sum. -/
-theorem cover_weight_period_int {r k : ℕ} {θ : Fin r → Weight P}
-    {b : Module.Basis ((Fin r × Bool) ⊕ Fin k) ℝ (sigmaEigenspace P (-1))}
-    (hθ : IsSpinFrame P θ b) (W : UnitaryRep (spinCover P).H)
-    (hz : W.act (spinCover P).z = -1)
-    (w : (spinCover P).H.E) (hw : coverD P w ∈ torusLie P)
-    (h1 : mulInvariantExp (I := model P.group.E) (G := P.group.G) (coverD P w) = 1)
-    (v : W.V) (hv : v ≠ 0) (ν : ℝ) (h : repD W w v = ((ν : ℂ) * Complex.I) • v) :
-    ∃ n : ℤ, ν = (1 / 2) * ∑ i, θ i ⟨coverD P w, hw⟩ + n * (2 * Real.pi) := by
-  have h2 := cover_weight_period hθ W hz w hw h1 v hv ν h
-  set s : ℝ := (1 / 2) * ∑ i, θ i ⟨coverD P w, hw⟩ with hs
-  have hsin : Real.sin s = 0 := by
-    have h3 := Real.sin_sq_add_cos_sq s
-    have h4 : Real.cos s ^ 2 = 1 := by
-      rcases cover_exp_period hθ w hw h1 with ⟨-, h5⟩ | ⟨-, h5⟩ <;> rw [← hs] at h5 <;>
-        rw [h5] <;> norm_num
-    exact pow_eq_zero_iff two_ne_zero |>.mp (by linarith)
-  have h5 : Complex.exp ((s : ℂ) * Complex.I) = ((Real.cos s : ℝ) : ℂ) := by
-    rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin, hsin]
-    simp
-  rw [← h5, Complex.exp_eq_exp_iff_exists_int] at h2
-  obtain ⟨n, hn⟩ := h2
-  refine ⟨n, ?_⟩
-  have h6 := congrArg Complex.im hn
-  simpa using h6
-
 end Period
 end CartanDetection

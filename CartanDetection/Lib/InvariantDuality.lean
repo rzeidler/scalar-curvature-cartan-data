@@ -121,10 +121,6 @@ theorem IsDescending.smul (c : ℝ) (hβ : IsDescending P β) : IsDescending P (
   ⟨fun a a' h => congrArg (c • ·) (hβ.horizontal a a' h),
     fun k₀ hk a => congrArg (c • ·) (hβ.isotropy k₀ hk a)⟩
 
-theorem IsDescending.neg (hβ : IsDescending P β) : IsDescending P (-β) :=
-  ⟨fun a a' h => congrArg Neg.neg (hβ.horizontal a a' h),
-    fun k₀ hk a => congrArg Neg.neg (hβ.isotropy k₀ hk a)⟩
-
 /-- The wedge of two descending alternating maps is descending. -/
 theorem IsDescending.wedge (hβ : IsDescending P β) (hγ : IsDescending P γ) :
     IsDescending P (β.wedge γ) := by

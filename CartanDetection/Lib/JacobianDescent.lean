@@ -89,14 +89,4 @@ theorem torusVolume_eq :
   rw [torusVolumeT, map_list_prod, List.map_ofFn]
   rfl
 
-set_option maxHeartbeats 4000000 in
-/-- **The product formula**, with both factors pulled back from the factors of
-`G/T_K × T_K`. -/
-theorem prod_conjClass_pull :
-    ((representativeIndices C.orbitComplement).map (conjClass P C)).prod =
-      reCl (pullAlg Prod.fst (fst_smooth P) ((flagJacobian P C).det : RF) *
-        pullAlg Prod.snd (snd_smooth P) (torusVolumeT P C)) := by
-  rw [← det_jacobianMatrix, ← torusVolume_eq]
-  exact prod_conjClass P C
-
 end CartanDetection

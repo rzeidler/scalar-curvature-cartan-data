@@ -188,10 +188,6 @@ theorem add (ha : IsHom n a) (hb : IsHom n b) : IsHom n (a + b) := by
   obtain ⟨ψ, rfl⟩ := hb
   exact ⟨φ + ψ, (hom_add n φ ψ).symm⟩
 
-theorem neg (ha : IsHom n a) : IsHom n (-a) := by
-  obtain ⟨φ, rfl⟩ := ha
-  exact ⟨-φ, (hom_neg n φ).symm⟩
-
 theorem zero : IsHom n (0 : FormAlg I M V) := ⟨0, (hom_zero n).symm⟩
 
 theorem one : IsHom 0 (1 : FormAlg I M V) := ⟨oneForm, rfl⟩

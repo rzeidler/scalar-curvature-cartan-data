@@ -88,10 +88,6 @@ theorem expEval_injective : Function.Injective (expEval (T := T)) := by
   have := linearIndependent_iff.mp hli a.coeff ha
   exact AddMonoidAlgebra.coeff_injective this
 
-theorem expEval_eq_zero_of_forall {a : AddMonoidAlgebra ℂ (Module.Dual ℝ T)}
-    (h : ∀ u, expEval a u = 0) : a = 0 :=
-  expEval_injective (by rw [map_zero]; funext u; exact h u)
-
 /-- The formal directional derivative `e^{iμ} ↦ i μ(b) e^{iμ}`. -/
 def dirDeriv (b : T) :
     AddMonoidAlgebra ℂ (Module.Dual ℝ T) →ₗ[ℂ] AddMonoidAlgebra ℂ (Module.Dual ℝ T) :=

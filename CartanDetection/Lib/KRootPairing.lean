@@ -249,9 +249,6 @@ theorem smul_pr (c : ℂ) (a b : 𝔨) :
       imK_tmul, imK_tmul]
     simp [add_comm]
 
-theorem pr_add (a b a' b' : 𝔨) : (pr a b : KC P) + pr a' b' = pr (a + a') (b + b') :=
-  kc_ext (by simp) (by simp)
-
 theorem pr_sub (a b a' b' : 𝔨) : (pr a b : KC P) - pr a' b' = pr (a - a') (b - b') :=
   kc_ext (by simp) (by simp)
 
@@ -286,16 +283,6 @@ theorem cop_smul (r : ℝ) (x : P.group.E) (hx : x ∈ sigmaEigenspace P 1)
   constructor <;> refine Subtype.ext ?_ <;> simp only [Submodule.coe_smul, adK_coe] <;>
     rw [gb_smul_left]
 
-theorem cop_neg (x : P.group.E) (hx : x ∈ sigmaEigenspace P 1)
-    (hnx : -x ∈ sigmaEigenspace P 1) : cop (-x) hnx = -cop x hx := by
-  refine LinearMap.ext fun m => ?_
-  obtain ⟨a, b, rfl⟩ := pr_surj m
-  rw [LinearMap.neg_apply, cop_pr, cop_pr, ← neg_one_smul ℂ (pr _ _), smul_pr, pr_inj]
-  simp only [Complex.neg_re, Complex.one_re, Complex.neg_im, Complex.one_im, neg_zero, zero_smul,
-    sub_zero, zero_add, neg_one_smul]
-  constructor <;> refine Subtype.ext ?_ <;> simp only [Submodule.coe_neg, adK_coe] <;>
-    rw [gb_skew, gb_neg_right, gb_skew, neg_neg]
-
 /-- A rotation pair `(a, b)` of speed `β` gives the eigenvector `a - i b` of the complexified
 torus action with eigenvalue `i β`. -/
 theorem cop_pr_pair {β : Weight P} {a b : 𝔨}
@@ -314,9 +301,6 @@ theorem cop_pr_pair {β : Weight P} {a b : 𝔨}
 
 section Triple
 variable (R : RootFrame P) (α : Φ)
-
-theorem sharp_mem (μ : Weight P) : (weightSharp P μ : P.group.E) ∈ sigmaEigenspace P 1 :=
-  torusLie_le P (weightSharp P μ).2
 
 /-- `ad (x_α)` on `𝔨_ℂ`. -/
 def opX (α : Φ) : Module.End ℂ (KC P) := cop (R.x α) (R.x_mem α)
@@ -964,15 +948,6 @@ theorem baseK_isPos_iff (i : RootIdx P) :
       Finset.sum_neg' (fun k hk => mul_nonpos_of_nonpos_of_nonneg (by exact_mod_cast hc0 k)
         (hw k hk).le) ⟨j, hj', mul_neg_of_neg_of_pos (by exact_mod_cast hj) (hw j hj')⟩
     exact ⟨fun h => absurd h (not_lt.mpr h1.le), fun h => absurd h (not_lt.mpr h2.le)⟩
-
-/-- The reflection `s_α` of `Lie(T_K)` is the coreflection of the root pairing. -/
-theorem rootReflection_eq_coreflection (α : Φ) :
-    rootReflection α = (rootPairingK P).coreflection ⟨α, ((mem_Phi_iff _).mp α.2).1⟩ := by
-  refine LinearEquiv.ext fun u => ?_
-  rw [rootReflection_apply, RootPairing.coreflection_apply, rootPairingK_coroot, corootK, smul_smul]
-  congr 2
-  change _ = (α : Weight P) u * _
-  ring
 
 end Pairing
 

@@ -96,30 +96,4 @@ theorem lieCharacter_eq_sum_fin {H : CompactLie} (ρ : UnitaryRep H)
     lieCharacter ρ u = ∑ i, Complex.exp (m i) :=
   lieCharacter_eq_sum ρ b m u h
 
-/-- The derivative of the character along a direction that is diagonal in the same
-eigenbasis. -/
-theorem characterDerivative_eq_sum {H : CompactLie} (ρ : UnitaryRep H) {ι : Type*} [Fintype ι]
-    (b : Module.Basis ι ℂ ρ.V) (mu mb : ι → ℂ) (bdir u : H.E)
-    (hu : ∀ i, repD ρ u (b i) = mu i • b i) (hb : ∀ i, repD ρ bdir (b i) = mb i • b i) :
-    characterDerivative ρ bdir u = ∑ i, mb i * Complex.exp (mu i) := by
-  unfold characterDerivative
-  have hf : (fun s : ℝ => lieCharacter ρ (u + s • bdir)) =
-      fun s : ℝ => ∑ i, Complex.exp (mu i + (s : ℂ) * mb i) := by
-    funext s
-    refine lieCharacter_eq_sum ρ b _ _ fun i => ?_
-    rw [map_add, map_smul, add_apply, smul_apply,
-      hu, hb, add_smul, mul_smul]
-    rfl
-  rw [hf]
-  have hd : HasDerivAt (fun s : ℝ => ∑ i, Complex.exp (mu i + (s : ℂ) * mb i))
-      (∑ i, Complex.exp (mu i + ((0 : ℝ) : ℂ) * mb i) * mb i) 0 := by
-    refine HasDerivAt.fun_sum fun i _ => ?_
-    have h1 : HasDerivAt (fun s : ℝ => mu i + (s : ℂ) * mb i) (mb i) 0 := by
-      have := ((Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ))).mul_const (mb i)).const_add (mu i)
-      simpa using this
-    exact h1.cexp
-  rw [hd.deriv]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  simp [mul_comm]
-
 end CartanDetection

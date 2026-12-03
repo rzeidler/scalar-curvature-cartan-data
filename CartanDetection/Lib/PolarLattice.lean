@@ -60,14 +60,4 @@ theorem zero_of_doubled_period {ι M N : Type*} [Finite ι] [AddCommGroup M] [Mo
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField ContMDiffMul.boundarylessManifold
 
-theorem exp_double_of_fixed {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace H] {J : ModelWithCorners ℝ E H}
-    [Group G] [TopologicalSpace G] [T2Space G] [ChartedSpace H G] [LieGroup J ∞ G]
-    (σ : ContMDiffMonoidMorphism J J ∞ G G) (v : LeftInvariantDerivation J G)
-    (hv : lieMap σ v = -v) (hk : σ (lieExp v) = lieExp v) : lieExp ((2 : ℝ) • v) = 1 := by
-  have h : (lieExp v)⁻¹ = lieExp v := (lieExp_neg v).symm.trans
-    ((congrArg lieExp hv.symm).trans ((map_lieExp σ v).symm.trans hk))
-  rw [show (2 : ℝ) = 1+1 by norm_num,lieExp_add_smul,one_smul]
-  exact (congrArg (· * lieExp v) h.symm).trans (inv_mul_cancel ..)
-
 end CartanDetection.Helgason

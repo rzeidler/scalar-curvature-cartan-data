@@ -34,30 +34,4 @@ theorem poles_finite : (X.poles p).Finite := by
   let : DiscreteTopology (X.poles p) := isDiscrete_iff_discreteTopology.mp hd
   exact Set.finite_coe_iff.mp finite_of_compact_of_discrete
 
-theorem liftedFixed_orbit_mem_poles (g : X.liftedFixed p) : X.liftedOrbit p g ∈ X.poles p := by
-  let a := g.val.proj.val
-  have hfix := (X.isometryInvolution_fixed p g.val.proj).mp
-    ((X.proj_liftedInvolution p g.val).symm.trans (congrArg TauCeti.UniversalCover.proj g.prop))
-  have hc := (Subgroup.mem_centralizer_singleton_iff.mp hfix).eq
-  change X.reflection (a p) = X.reflection p
-  ext x
-  obtain ⟨y,rfl⟩ := a.surjective x
-  exact (X.map_reflection a p y).symm.trans (DFunLike.congr_fun hc y)
-
-/-- No compactness of the universal covering group is needed to make the remaining
-component obstruction finite. -/
-theorem liftedStabilizer_finiteIndex : ((X.liftedStabilizer p).subgroupOf (X.liftedFixed p)).FiniteIndex := by
-  classical
-  let K := (X.liftedStabilizer p).subgroupOf (X.liftedFixed p)
-  let F (u : X.liftedFixed p ⧸ K) : X.poles p := ⟨_, X.liftedFixed_orbit_mem_poles p u.out⟩
-  have hF : Function.Injective F := by
-    intro a b h
-    have h' : X.liftedOrbit p a.out.val = X.liftedOrbit p b.out.val := congrArg Subtype.val h
-    have he : (QuotientGroup.mk a.out : X.liftedFixed p ⧸ K) = QuotientGroup.mk b.out :=
-      QuotientGroup.eq.mpr ((X.liftedOrbit_fiber p _ _).mp h')
-    exact a.out_eq.symm.trans (he.trans b.out_eq)
-  let : Finite (X.poles p) := (X.poles_finite p).to_subtype
-  let : Finite (X.liftedFixed p ⧸ K) := Finite.of_injective F hF
-  exact Subgroup.finiteIndex_of_finite_quotient
-
 end CartanDetection.SymmetricSpace

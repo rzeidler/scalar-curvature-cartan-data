@@ -171,16 +171,4 @@ theorem curv_wO (μ : Module.Dual ℝ (torusLie P)) :
     GradedDifferential.curv dAlg (wO P μ) = dAlg (wO P μ) := by
   rw [GradedDifferential.curv, wO_sq, add_zero]
 
-/-- The weight decomposition: `tr(ρ(t)⁻¹dρ(t) F^k) = ∑_μ iμ(ϑ) · (d(iμ(pr_𝔱 θ)))^k`. -/
-theorem weightForm_weights' :
-    ∃ (b : Basis (Fin (finrank ℂ ρ.V)) ℂ ρ.V)
-      (μ : Fin (finrank ℂ ρ.V) → Module.Dual ℝ (torusLie P)),
-      (∀ i (u : torusLie P), repD ρ (u : P.group.E) (b i) = (Complex.I * (μ i u : ℂ)) • b i) ∧
-      ∀ k, weightForm P ρ k =
-        (∑ i, trAlg (wB P (μ i) * dAlg (wO P (μ i)) ^ k)) (2 * k + 1) := by
-  obtain ⟨b, μ, hμ, h⟩ := weightForm_weights P ρ
-  refine ⟨b, μ, hμ, fun k => ?_⟩
-  rw [h k]
-  simp only [curv_wO]
-
 end CartanDetection

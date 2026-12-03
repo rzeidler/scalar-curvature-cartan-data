@@ -43,12 +43,6 @@ theorem mem_convexHull_of_forall_exists_le {V : Type*} [AddCommGroup V] [Module 
   rw [hH, hH] at hle
   linarith
 
-/-- `Finset` version of `mem_convexHull_of_forall_exists_le`. -/
-theorem mem_convexHull_finset_of_forall_exists_le {V : Type*} [AddCommGroup V] [Module ℝ V]
-    [FiniteDimensional ℝ V] (S : Finset (Module.Dual ℝ V)) (μ : Module.Dual ℝ V)
-    (h : ∀ H : V, ∃ l ∈ S, μ H ≤ l H) : μ ∈ convexHull ℝ (S : Set (Module.Dual ℝ V)) :=
-  mem_convexHull_of_forall_exists_le S.finite_toSet μ fun H => by simpa using h H
-
 /-! ### Simultaneous normal form of a torus acting by skew operators -/
 
 section Abstract
@@ -497,10 +491,6 @@ theorem exists_spinFrame : ∃ (r k : ℕ) (θ : Fin r → Weight P)
   · rw [hb]
     exact hfx u j
 
-theorem spinWeights_nonempty : (spinWeights P).Nonempty := by
-  obtain ⟨r, k, θ, b, h⟩ := exists_spinFrame P
-  exact ⟨_, h.signedHalfSum_mem fun _ => true⟩
-
 variable {P}
 
 /-- The total rotation speed of one adapted frame dominates that of any other. -/
@@ -543,15 +533,6 @@ theorem IsSpinFrame.sum_abs_le {r k r' k' : ℕ} {θ : Fin r → Weight P}
     have := hb' (.inl (j, c)) (.inl (j', c'))
     cases c <;> cases c' <;> refine Eq.trans this ?_ <;> simp
 
-/-- The total rotation speed does not depend on the adapted frame. -/
-theorem IsSpinFrame.sum_abs_eq {r k r' k' : ℕ} {θ : Fin r → Weight P}
-    {b : Module.Basis ((Fin r × Bool) ⊕ Fin k) ℝ (sigmaEigenspace P (-1))}
-    {θ' : Fin r' → Weight P}
-    {b' : Module.Basis ((Fin r' × Bool) ⊕ Fin k') ℝ (sigmaEigenspace P (-1))}
-    (h : IsSpinFrame P θ b) (h' : IsSpinFrame P θ' b') (H : torusLie P) :
-    ∑ j, |θ' j H| = ∑ i, |θ i H| :=
-  le_antisymm (h.sum_abs_le h' H) (h'.sum_abs_le h H)
-
 /-- Support function, upper bound: every spin weight (for any adapted frame) is bounded
 in direction `H` by half the total rotation speed of the given frame. -/
 theorem IsSpinFrame.le_support {r k : ℕ} {θ : Fin r → Weight P}
@@ -562,14 +543,6 @@ theorem IsSpinFrame.le_support {r k : ℕ} {θ : Fin r → Weight P}
   obtain ⟨r', k', θ', b', h', ε, rfl⟩ := (mem_spinWeights_iff P l).mp hl
   refine (signedHalfSum_apply_le θ' ε H).trans ?_
   exact mul_le_mul_of_nonneg_left (h.sum_abs_le h' H) (by norm_num)
-
-/-- Support function, attainment: the bound is attained by a signed half-sum of the
-given frame. -/
-theorem IsSpinFrame.exists_support {r k : ℕ} {θ : Fin r → Weight P}
-    {b : Module.Basis ((Fin r × Bool) ⊕ Fin k) ℝ (sigmaEigenspace P (-1))}
-    (h : IsSpinFrame P θ b) (H : torusLie P) :
-    ∃ l ∈ spinWeights P, l H = (1 / 2) * ∑ i, |θ i H| :=
-  ⟨_, h.signedHalfSum_mem _, signedHalfSum_sign_apply θ H⟩
 
 /-- A weight dominated in every direction by half the total rotation speed of an adapted
 frame lies in the convex hull of the signed half-sums of that frame. -/
@@ -589,16 +562,6 @@ theorem IsSpinFrame.mem_convexHull_spinWeights {r k : ℕ} {θ : Fin r → Weigh
     (h.mem_convexHull_signedHalfSums μ hμ)
 
 variable (P)
-
-/-- Separation for the spin weights, without any finiteness hypothesis: a weight dominated
-in every direction by some spin weight lies in their convex hull. -/
-theorem mem_convexHull_spinWeights_of_forall_exists_le (μ : Weight P)
-    (h : ∀ H : torusLie P, ∃ l ∈ spinWeights P, μ H ≤ l H) :
-    μ ∈ convexHull ℝ (spinWeights P) := by
-  obtain ⟨r, k, θ, b, hf⟩ := exists_spinFrame P
-  refine hf.mem_convexHull_spinWeights μ fun H => ?_
-  obtain ⟨l, hl, hle⟩ := h H
-  exact hle.trans (hf.le_support H l hl)
 
 /-- The convex hull of the spin weights is the convex hull of the signed half-sums of
 any single adapted frame. -/

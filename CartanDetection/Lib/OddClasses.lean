@@ -42,15 +42,6 @@ theorem odd_anticomm {a b : deRhamAlgebra I M} (ha : a ∈ oddClasses I M)
   | add x y _ _ hx hy => rw [mul_add, add_mul, hx, hy, neg_add]
   | smul r x _ hx => rw [mul_smul_comm, smul_mul_assoc, hx, smul_neg]
 
-/-- Odd classes square to zero. -/
-theorem odd_sq {a : deRhamAlgebra I M} (ha : a ∈ oddClasses I M) : a * a = 0 := by
-  have h := odd_anticomm ha ha
-  have h2 : (2 : ℝ) • (a * a) = 0 := by
-    rw [two_smul]
-    nth_rewrite 1 [h]
-    exact neg_add_cancel _
-  exact (smul_eq_zero.mp h2).resolve_left two_ne_zero
-
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
 variable [FiniteDimensional ℝ E]
 

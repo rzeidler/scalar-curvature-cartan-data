@@ -207,10 +207,6 @@ theorem connT_eq_mapCoeff :
     connT P W = SmoothForm.mapCoeff (coverL P W ∘L prT P) (mcGroup P) :=
   leftOneForm_comp P.group (coverL P W ∘L prT P) (ContinuousLinearMap.id ℝ P.group.E)
 
-theorem connK_eq_mapCoeff :
-    connK P W = SmoothForm.mapCoeff (coverL P W ∘L prK P) (mcGroup P) :=
-  leftOneForm_comp P.group (coverL P W ∘L prK P) (ContinuousLinearMap.id ℝ P.group.E)
-
 /-! ### The curvature of the canonical connection -/
 
 set_option maxHeartbeats 1000000 in
@@ -255,11 +251,6 @@ theorem curv_connK_pow (k : ℕ) :
     exact (pow_succ _ k).trans ((congrArg₂ (· * ·) ih (curv_connK P W)).trans
       ((hom_mul_hom _ _).trans (congrArg (hom (2 * k + 2))
         (wedgeWith_linv P.group mulR (curvaturePow P W k) (curvature P W)))))
-
-/-- The powers of the curvature of the canonical connection are homogeneous. -/
-theorem isHom_curv_connK_pow (k : ℕ) :
-    IsHom (k * 2) (GradedDifferential.curv dAlg (conn (connK P W)) ^ k) :=
-  (IsHom.curvAlg (connK P W)).pow k
 
 /-- **The Chern–Weil forms of the canonical connection.** The degree `2k` component of the
 `k`-th power of the curvature of the canonical connection has trace form the left-invariant
@@ -338,12 +329,6 @@ theorem d_connT_apply (g : P.group.G) (v : Fin 2 → TangentSpace IG g) :
       -coverL P W (prT P (groupBracket P.group (toIdentity P g (v 0)) (toIdentity P g (v 1)))) :=
   mextDerivₗ_leftOneForm_apply P.group (coverL P W ∘L prT P) g v
 
-/-- The exterior derivative of the canonical connection on a pair of tangent vectors. -/
-theorem d_connK_apply (g : P.group.G) (v : Fin 2 → TangentSpace IG g) :
-    (mextDerivₗ IG 1 (connK P W)).1 g v =
-      -coverL P W (prK P (groupBracket P.group (toIdentity P g (v 0)) (toIdentity P g (v 1)))) :=
-  mextDerivₗ_leftOneForm_apply P.group (coverL P W ∘L prK P) g v
-
 /-- The difference `connK - connT` of the canonical and the torus connection. -/
 def connDiff : SmoothForm IG P.group.G EndW 1 :=
   leftOneForm P.group (coverL P W ∘L (prK P - prT P))
@@ -404,14 +389,5 @@ theorem covDiffForm_apply (g : P.group.G) (v : Fin 2 → TangentSpace IG g) :
         coverL P W ((prK P - prT P) (toIdentity P g (v 1))) *
           coverL P W (prT P (toIdentity P g (v 0)))) = _
   abel
-
-/-- The curvature of the canonical connection through the torus connection:
-`F_K = F_T + (dβ + η_T β + β η_T) + β β`. -/
-theorem curv_connK_eq_connT_add :
-    GradedDifferential.curv dAlg (conn (connK P W)) =
-      GradedDifferential.curv dAlg (conn (connT P W)) + hom 2 (covDiffForm P W) +
-        conn (connDiff P W) * conn (connDiff P W) := by
-  rw [← covDiff_eq_hom, conn_connK_eq, GradedDifferential.curv, GradedDifferential.curv, map_add]
-  noncomm_ring
 
 end CartanDetection

@@ -85,14 +85,6 @@ theorem oddChernForm_rep_apply (k : ℕ) (g : H₀.G)
       (mfderiv (model H₀.E) (model H₀.E) (fun h : H₀.G => g⁻¹ * h) g)
       (fun w => logDerivative_hom_apply ρ.act ρ.smooth g w) (2 * k + 1) v)
 
-/-- The odd Chern form of `ρ` is the left-invariant extension of `oddAlt`. -/
-theorem oddChernForm_rep_eq_leftInvariantForm (k : ℕ) :
-    (oddChernForm (I := model H₀.E) ⟨ρ.act, ρ.smooth⟩
-      ⟨fun g => ρ.act g⁻¹, ρ.smooth.comp (contMDiff_inv _ _)⟩ k).1 =
-      leftInvariantForm H₀ (oddAlt ρ k) := by
-  funext g
-  exact ContinuousAlternatingMap.ext fun v => oddChernForm_rep_apply ρ k g v
-
 /-- `oddAlt` is invariant under the adjoint action. -/
 theorem oddAlt_adG (k : ℕ) (s : H₀.G) (a : Fin (2 * k + 1) → H₀.E) :
     oddAlt ρ k (fun i => adG H₀ s (a i)) = oddAlt ρ k a := by
@@ -240,17 +232,6 @@ theorem map_cartanMap_closedClass_oddChernForm (k : ℕ) :
           SmoothForm IX X.M ℝ (2 * k + 1)) :=
   (map_closedClass _ _ (oddCharacter_closed ρ k)).trans
     (congrArg closedClass (mpullback_cartanMap_oddChernForm P ρ k))
-
-/-- The descended representative is closed. -/
-theorem descended_cartanOddAlt_closed (k : ℕ) :
-    (⟨descended P (cartanOddAlt P ρ k),
-      (descended_smooth P (cartanOddAlt_descending P ρ k)).mem_smoothBundleForms⟩ :
-        SmoothForm IX X.M ℝ (2 * k + 1)) ∈ closedForms IX X.M (2 * k + 1) := by
-  rw [← mpullback_cartanMap_oddChernForm P ρ k]
-  have he := closedForms.coe_mpullback (cartanMap P).val (cartanMap_smooth P) (2 * k + 1)
-    ⟨_, oddCharacter_closed ρ k⟩
-  exact he ▸ (closedForms.mpullback (cartanMap P).val (cartanMap_smooth P) (2 * k + 1)
-    ⟨_, oddCharacter_closed ρ k⟩).2
 
 /-- The pulled-back odd character is the sum of the classes of the descended forms. -/
 theorem cartanPullback_oddCharacter_eq_sum :

@@ -85,10 +85,6 @@ theorem D_inv : D gi = -(gi * D g * gi) := by
 
 include hω
 
-theorem eps_gauge : ε (gauge D g gi ω) = -gauge D g gi ω := by
-  rw [gauge, map_add, map_mul, map_mul, map_mul, hg, hgi, hω, eps_D_of_even h hg]
-  noncomm_ring
-
 /-- The curvature transforms by conjugation. -/
 theorem curv_gauge : curv D (gauge D g gi ω) = gi * curv D ω * g := by
   have e1 (x : R) : g * (gi * x) = x := by rw [← mul_assoc, h₂, one_mul]
@@ -401,13 +397,6 @@ theorem projGauge_inv : projGauge zi e * projGauge z e = 1 := by
     _ = 1 + (z - 1) * e + (zi - 1) * e + (zi - 1) * (z - 1) * (e * e) := by rw [c]; noncomm_ring
     _ = 1 + (zi * z - 1) * e := by rw [hee]; noncomm_ring
     _ = 1 := by rw [hziz, sub_self, zero_mul, add_zero]
-
-theorem eps_projGauge : ε (projGauge z e) = projGauge z e := by
-  rw [projGauge, map_add, map_one, map_mul, map_sub, map_one, hεz, hεe]
-
-theorem eps_projShift : ε (projShift D z zi e) = -projShift D z zi e := by
-  rw [projShift, map_mul, map_mul, hεzi, hεe, eps_D_of_even h hεz]
-  noncomm_ring
 
 /-- The gauge transform of `projConn` is `projConn + projShift`. -/
 theorem gauge_projConn :

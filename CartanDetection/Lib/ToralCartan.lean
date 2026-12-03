@@ -80,14 +80,5 @@ theorem torus_isCartan : (realTorus U T).IsCartanSubalgebra := by
   rw [← lie_skew,map_neg,LinearMap.neg_apply,hcomm,map_zero,neg_zero,neg_eq_zero] at he
   by_contra hn; exact (hpos _ hn).ne' he
 
-/-- The ordinary complex root pairing on the complexification of this maximal
-torus. Real period normalization is separate from this algebraic construction. -/
-def complexRoots [SimplyConnectedSpace U.G] :=
-  letI :  FiniteDimensional ℝ 𝔲 := finiteDimensional_leftInvariantDerivation BoundarylessManifold.isInteriorPoint
-  letI := hT.isTorus.isMulCommutative
-  letI := torus_isCartan U T hT
-  letI : IsKilling ℂ (ℂ ⊗[ℝ] 𝔲) := (isKilling_baseChange_iff ℝ ℂ 𝔲).mpr U.isKilling
-  IsKilling.rootSystem (complexSub (realTorus U T))
-
 end ToralCartan
 end CartanDetection

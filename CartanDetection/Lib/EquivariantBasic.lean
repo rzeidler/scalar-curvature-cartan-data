@@ -45,9 +45,6 @@ theorem conjW_mul (sh : (spinCover P).H.G) (x y : EndW) :
       = W.act sh * x * (W.act sh⁻¹ * W.act sh) * y * W.act sh⁻¹ := by noncomm_ring
     _ = W.act sh * (x * y) * W.act sh⁻¹ := by rw [act_inv_mul_act]; noncomm_ring
 
-theorem conjW_one (sh : (spinCover P).H.G) : conjW P W sh 1 = 1 := by
-  rw [conjW_apply, mul_one, act_mul_act_inv]
-
 theorem trC_conjW (sh : (spinCover P).H.G) (x : EndW) : trC (conjW P W sh x) = trC x := by
   rw [conjW_apply, trC_mul_comm, ← mul_assoc, act_inv_mul_act, one_mul]
 

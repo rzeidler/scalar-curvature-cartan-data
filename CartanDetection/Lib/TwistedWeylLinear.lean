@@ -164,40 +164,4 @@ theorem twistDet_nonneg (t : TK P) : 0 ≤ (1 - twistC P t).det :=
   det_one_sub_nonneg_of_contraction (WeylBlock.metric P) (metric_pos P) _
     (twistC_contraction P t)
 
-/-- The Jacobian of the twisted Weyl map is positive at a square generator. -/
-theorem twistDet_pos : ∃ t : TK P, 0 < (1 - twistC P t).det := by
-  obtain ⟨t, ht⟩ := WeylBlock.exists_pos P
-  refine ⟨t, (twistDet_nonneg P t).lt_of_ne' ?_⟩
-  intro h
-  obtain ⟨v, hv, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot
-    (LinearMap.det_eq_zero_iff_ker_ne_bot.mp h)
-  change v - twistC P t v = 0 at hv
-  have eqv : v = WeylBlock.A P t (prM P v) := sub_eq_zero.mp hv
-  have h1 : WeylBlock.metric P v v = WeylBlock.metric P (prM P v) (prM P v) :=
-    (congrArg (fun w : P.group.E => WeylBlock.metric P w w) eqv).trans (metric_A P t _ _)
-  have h2 := B_decomp P v
-  have hT : prT P v = 0 := by
-    by_contra h0
-    have := metric_pos P _ h0
-    linarith
-  have hM : prM P v = v := by
-    have := prT_add_prM P v
-    rw [hT, zero_add] at this
-    exact this
-  rw [hM] at eqv
-  have hn : v ∈ WeylBlock.normal P := hM ▸ prM_mem P v
-  have hk : (⟨v, hn⟩ : WeylBlock.normal P) ∈
-      LinearMap.ker ((1 - WeylBlock.normalAction P t : WeylBlock.normal P →L[ℝ] _) :
-        WeylBlock.normal P →ₗ[ℝ] WeylBlock.normal P) := by
-    apply LinearMap.mem_ker.mpr
-    apply Subtype.ext
-    change v - WeylBlock.A P t v = 0
-    exact sub_eq_zero.mpr eqv
-  have hb : LinearMap.ker ((1 - WeylBlock.normalAction P t : WeylBlock.normal P →L[ℝ] _) :
-      WeylBlock.normal P →ₗ[ℝ] WeylBlock.normal P) = ⊥ := by
-    by_contra hb
-    exact ht.ne' (LinearMap.det_eq_zero_iff_ker_ne_bot.mpr hb)
-  rw [hb] at hk
-  exact hv0 (congrArg Subtype.val ((Submodule.mem_bot ℝ).mp hk))
-
 end CartanDetection

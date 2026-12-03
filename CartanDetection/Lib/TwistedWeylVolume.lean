@@ -1,6 +1,7 @@
 module
 public import CartanDetection.Lib.TwistedWeylLinear
 public import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
+public import TauCeti.Topology.Algebra.Module.FiniteDimension
 public import CartanDetection.Lib.WeightTransgression
 
 /-! Volume forms for the twisted Weyl map: the bi-invariant volume form of `G`, a

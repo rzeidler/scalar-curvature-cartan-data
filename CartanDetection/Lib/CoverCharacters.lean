@@ -641,30 +641,6 @@ theorem exists_character (μ : U.E →ₗ[ℝ] ℂ) (hbr : ∀ a b, μ (groupBra
     rw [charExt_lieExp μ' hAd hper', ← hδ]
     rfl
 
-/-- The real form: for `λ` vanishing on brackets with periods in `2πℤ`, a continuous character
-`χ` with `χ (exp w) = e^{i λ w}`. -/
-theorem exists_character_real (lam : U.E →ₗ[ℝ] ℝ) (hbr : ∀ a b, lam (groupBracket U a b) = 0)
-    (z : U.G) (hzc : ∀ g, z * g = g * z) (hzz : z * z = 1)
-    (hcomp : ∀ g : U.G, g ∈ connectedComponent (1 : U.G) ∨ z * g ∈ connectedComponent (1 : U.G))
-    (hper : ∀ w, mulInvariantExp (I := model U.E) (G := U.G) w = 1 →
-      ∃ n : ℤ, lam w = 2 * Real.pi * n) :
-    ∃ χ : U.G →* ℂˣ, Continuous χ ∧
-      ∀ w, (χ (mulInvariantExp (I := model U.E) (G := U.G) w) : ℂ) =
-        Complex.exp (Complex.I * lam w) := by
-  let μ : U.E →ₗ[ℝ] ℂ := Complex.I • (Complex.ofRealCLM.toLinearMap.comp lam)
-  have hμ (w : U.E) : μ w = Complex.I * lam w := rfl
-  obtain ⟨χ, hc, hχ⟩ := exists_character μ (fun a b => by
-      change Complex.I * ((lam (groupBracket U a b) : ℝ) : ℂ) = 0
-      rw [hbr]; simp) z hzc hzz hcomp
-    (fun w hw => by
-      obtain ⟨n, hn⟩ := hper w hw
-      change Complex.exp (Complex.I * ((lam w : ℝ) : ℂ)) = 1
-      rw [hn, ← Complex.exp_int_mul_two_pi_mul_I n]
-      congr 1
-      push_cast
-      ring)
-  exact ⟨χ, hc, fun w => hχ w⟩
-
 end Main
 
 /-! ### Irreducible representations of the spin cover -/

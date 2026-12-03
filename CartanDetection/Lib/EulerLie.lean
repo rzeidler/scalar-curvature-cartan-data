@@ -161,11 +161,6 @@ theorem metric_weightSharp (μ : Weight P) (u : P.group.E) (hu : u ∈ torusLie 
 theorem tangent_le_normal (p : P.group.E) (hp : p ∈ sigmaEigenspace P (-1)) :
     p ∈ WeylBlock.normal P := fun u hu => metric_fixed_tangent P u p (torusLie_le P hu) hp
 
-/-- `pr_𝔱 [𝔨, 𝔭] = 0`. -/
-theorem prT_bracket_fixed_tangent (k p : P.group.E) (hk : k ∈ sigmaEigenspace P 1)
-    (hp : p ∈ sigmaEigenspace P (-1)) : prT P (groupBracket P.group k p) = 0 :=
-  prT_normal P _ (tangent_le_normal P _ (bracket_fixed_tangent P k p hk hp))
-
 theorem prT_prK (z : P.group.E) : prT P (prK P z) = prT P z := by
   have h := congrArg (prT P) (prK_add_tangentProjection P z)
   rw [map_add, prT_normal P _ (tangent_le_normal P _ (tangentProjection_mem P z)), add_zero] at h
@@ -291,34 +286,6 @@ theorem prT_bracket_x_y_self (α : Φ) :
     (R.metric_torus_bracket_x u hu α _).trans
       (((congrArg (_ * ·) (R.yy_self α)).trans (mul_one _)).trans
         (metric_weightSharp P α u hu).symm)
-
-theorem prT_bracket_x_y_ne (α β : Φ) (h : α ≠ β) :
-    prT P (groupBracket P.group (R.x α) (R.y β)) = 0 :=
-  prT_eq_of_metric P _ _ (Submodule.zero_mem _) fun u hu =>
-    (R.metric_torus_bracket_x u hu α _).trans
-      (((congrArg (_ * ·) (R.yy_ne α β h)).trans (mul_zero _)).trans ((P.B u).map_zero).symm)
-
-/-- `pr_𝔱 [x_α, y_β] = δ_{αβ} α^♯`. -/
-theorem prT_bracket_x_y [DecidableEq Φ] (α β : Φ) :
-    prT P (groupBracket P.group (R.x α) (R.y β)) =
-      if α = β then (weightSharp P α : P.group.E) else 0 := by
-  by_cases h : α = β
-  · subst h
-    simpa using R.prT_bracket_x_y_self α
-  · simpa [h] using R.prT_bracket_x_y_ne α β h
-
-/-- `pr_𝔱 [x_α, x_β] = 0`. -/
-theorem prT_bracket_x_x (α β : Φ) : prT P (groupBracket P.group (R.x α) (R.x β)) = 0 :=
-  prT_eq_of_metric P _ _ (Submodule.zero_mem _) fun u hu =>
-    (R.metric_torus_bracket_x u hu α _).trans
-      (((congrArg (_ * ·) ((P.symmB _ _).trans (R.xy β α))).trans (mul_zero _)).trans
-        ((P.B u).map_zero).symm)
-
-/-- `pr_𝔱 [y_α, y_β] = 0`. -/
-theorem prT_bracket_y_y (α β : Φ) : prT P (groupBracket P.group (R.y α) (R.y β)) = 0 :=
-  prT_eq_of_metric P _ _ (Submodule.zero_mem _) fun u hu =>
-    (R.metric_torus_bracket_y u hu α _).trans
-      (((congrArg (_ * ·) (R.xy α β)).trans (mul_zero _)).trans ((P.B u).map_zero).symm)
 
 /-- The bracket of a torus element with an element of `𝔨` in terms of the root pairs. -/
 theorem torus_bracket (u : P.group.E) (hu : u ∈ torusLie P) (k : P.group.E)

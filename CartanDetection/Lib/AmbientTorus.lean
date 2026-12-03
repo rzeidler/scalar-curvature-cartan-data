@@ -32,9 +32,6 @@ def torusCentralizer : Submodule ℝ P.group.E where
 theorem mem_torusCentralizer (x : P.group.E) :
     x ∈ torusCentralizer P ↔ ∀ u ∈ torusLie P, groupBracket P.group u x = 0 := Iff.rfl
 
-theorem torusLie_le_torusCentralizer : torusLie P ≤ torusCentralizer P :=
-  fun _ hx u hu => torusLie_abelian P u _ hu hx
-
 theorem subgroupLie_mono (H : CompactLie) {S T : Subgroup H.G} (h : S ≤ T) :
     subgroupLie H S ≤ subgroupLie H T := by
   apply Submodule.span_mono
@@ -104,11 +101,6 @@ theorem ambientTorus_maximal : Maximal (fun S : Subgroup P.group.G =>
   exact ⟨⟨h.isTorus.isCompact, h.isTorus.isConnected, h.isTorus.isMulCommutative⟩,
     fun S hS hle => (h.eq_of_le ⟨hS.1, hS.2.1, hS.2.2⟩ hle).ge⟩
 
-theorem ambientTorus_eq (T : Subgroup P.group.G) (hT : IsMaximalTorus T)
-    (hle : isotropyTorus P ≤ T) : T = ambientTorus P :=
-  maximalTorus_unique_of_isotropyTorus_le P T _ hT (ambientTorus_isMaximalTorus P) hle
-    (isotropyTorus_le_ambientTorus P)
-
 theorem subgroupLie_ambientTorus : subgroupLie P.group (ambientTorus P) = torusCentralizer P :=
   subgroupLie_eq_torusCentralizer P _ (ambientTorus_isMaximalTorus P)
     (isotropyTorus_le_ambientTorus P)
@@ -125,20 +117,6 @@ theorem ambientLie_abelian (x y : P.group.E) (hx : x ∈ subgroupLie P.group (am
     (hy : y ∈ subgroupLie P.group (ambientTorus P)) : groupBracket P.group x y = 0 :=
   torusCentralizer_abelian P x y ((mem_subgroupLie_ambientTorus P x).mp hx)
     ((mem_subgroupLie_ambientTorus P y).mp hy)
-
-theorem map_sigma_ambientTorus : (ambientTorus P).map P.sigma.toMonoidHom = ambientTorus P := by
-  have hcont : Continuous P.sigma := P.sigmaSmooth.continuous
-  have hsymm : P.sigma.symm = P.sigma := by
-    ext g
-    exact P.sigma.symm_apply_eq.mpr (P.invol g).symm
-  refine ambientTorus_eq P _ ((ambientTorus_isMaximalTorus P).map_mulEquiv P.sigma hcont
-    (hsymm ▸ hcont)) fun t ht => ?_
-  exact ⟨t, isotropyTorus_le_ambientTorus P ht, isotropyTorus_fixed P ⟨t, ht⟩⟩
-
-theorem sigma_mem_ambientTorus (g : P.group.G) (hg : g ∈ ambientTorus P) :
-    P.sigma g ∈ ambientTorus P := by
-  rw [← map_sigma_ambientTorus P]
-  exact ⟨g, hg, rfl⟩
 
 /-- The centraliser of `Lie(T_K)` is stable under the differential of the involution. -/
 theorem dsigma_mem_torusCentralizer (x : P.group.E) (hx : x ∈ torusCentralizer P) :

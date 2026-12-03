@@ -50,22 +50,4 @@ theorem twistedWeylMap_smooth :
   exact (contMDiff_fst.mul (d.contMDiff_subtypeVal.comp contMDiff_snd)).mul
     (P.sigmaSmooth.comp contMDiff_fst).inv
 
-/-- At a square root of a topological generator the flag slice embeds set-theoretically. -/
-theorem exists_injective_twistedSlice :
-    ∃ t : TK P, Function.Injective (fun a : Flag P => (twistedWeylMap P).val (a,t)) := by
-  obtain ⟨t, ht⟩ := exists_square_generator P
-  refine ⟨t, ?_⟩
-  intro a b
-  obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective a
-  obtain ⟨h, rfl⟩ := QuotientGroup.mk_surjective b
-  dsimp only
-  rw [(twistedWeylMap P).prop, (twistedWeylMap P).prop]
-  intro he
-  apply QuotientGroup.eq.mpr
-  apply (twistedStabilizer_eq P t ht _).mp
-  rw [map_mul, map_inv, mul_inv_rev, inv_inv]
-  calc
-    _ = g⁻¹ * (h * (t : P.group.G) * (P.sigma h)⁻¹) * P.sigma g := by group
-    _ = _ := by rw [← he]; group
-
 end CartanDetection

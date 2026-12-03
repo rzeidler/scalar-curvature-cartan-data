@@ -126,14 +126,6 @@ theorem isUnitTopClass_smul (o : Manifold.Orientation I M (Fin (finrank ℝ E)))
   refine ⟨o, (classIntegral o (deRhamCohomology.mk I _ φ))⁻¹ • φ, (map_smul _ _ _).symm, ?_⟩
   rw [← classIntegral_mk o, map_smul, map_smul, smul_eq_mul, inv_mul_cancel₀ h]
 
-theorem IsUnitTopClass.classIntegral_ne_zero (o : Manifold.Orientation I M (Fin (finrank ℝ E)))
-    {u : deRhamCohomology I M (finrank ℝ E)} (hu : IsUnitTopClass u) :
-    classIntegral o u ≠ 0 := by
-  obtain ⟨o', φ, rfl, hφ⟩ := hu
-  apply classIntegral_ne_zero_of_ne_zero o o'
-  rw [classIntegral_mk o', hφ]
-  exact one_ne_zero
-
 /-! ### The total version -/
 
 /-- Integration of the top-degree component of a total de Rham class. -/

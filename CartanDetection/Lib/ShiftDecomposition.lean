@@ -197,9 +197,6 @@ theorem flagTr_isHom (l : Fin rk) (k : ℕ) : IsHom (2 * k) (flagTr P ρ l k) :=
   (((IsHom.hom (flagB P ρ l)).mul ((IsHom.curvAlg (canonicalFormFlag P ρ)).pow k)).cast
     (by omega)).trS
 
-theorem shiftY_isHom (k : ℕ) : IsHom (2 * k + 1) (shiftY P ρ k) :=
-  (((IsHom.hom (shiftN P ρ)).mul ((IsHom.curvAlg (connN P ρ)).pow k)).cast (by omega)).trS
-
 /-! ### The coefficients -/
 
 /-- The coefficient `λ^{k+1}/k!` of the trace forms. -/

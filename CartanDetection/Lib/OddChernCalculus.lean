@@ -228,12 +228,6 @@ theorem wedgeWith_mapCoeff_of {k l : ℕ} (μ : G₁ →L[ℝ] G₂ →L[ℝ] G�
   refine Finset.sum_congr rfl fun σ _ => ?_
   rw [Units.smul_def, Units.smul_def, map_zsmul, mapCoeff_apply', mapCoeff_apply', h]
 
-theorem mapCoeff_zero_map {k : ℕ} (φ : SmoothForm I M F₁ k) :
-    SmoothForm.mapCoeff (0 : F₁ →L[ℝ] G₁) φ = 0 :=
-  Subtype.ext (funext fun x => ContinuousAlternatingMap.ext fun v => by
-    rw [mapCoeff_apply']
-    rfl)
-
 /-- The block diagonal form with blocks `φ₁` and `φ₂`. -/
 def blockForm {k : ℕ} (φ₁ φ₂ : SmoothForm I M A k) : SmoothForm I M A₂ k :=
   SmoothForm.mapCoeff inl φ₁ + SmoothForm.mapCoeff inr φ₂

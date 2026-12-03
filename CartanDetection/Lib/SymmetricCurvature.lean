@@ -1,6 +1,6 @@
 module
 public import CartanDetection.Lib.SpinTransport
-public import CartanDetection.Lib.Cohomology
+public import CartanDetection.Lib.CartanMap
 public import TauCeti.Geometry.Manifold.Riemannian.LieGroup.AdjointInvariant
 public import TauCeti.Geometry.Manifold.Riemannian.Submersion.Curvature
 public import CartanDetection.Lib.CasimirTransport

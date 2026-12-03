@@ -69,17 +69,6 @@ theorem eq_zero {ψ : SmoothForm I M F b} (h : Sim (0 : SmoothForm I M F a) ψ) 
   obtain ⟨rfl, rfl⟩ := h
   rfl
 
-theorem add {φ ψ : SmoothForm I M F a} {φ' ψ' : SmoothForm I M F b} (h : Sim φ φ')
-    (h' : Sim ψ ψ') : Sim (φ + ψ) (φ' + ψ') := by
-  obtain ⟨rfl, rfl⟩ := h
-  rw [← h'.eq]
-  exact refl _
-
-theorem smul {φ : SmoothForm I M F a} {ψ : SmoothForm I M F b} (h : Sim φ ψ) (r : ℝ) :
-    Sim (r • φ) (r • ψ) := by
-  obtain ⟨rfl, rfl⟩ := h
-  exact refl _
-
 theorem neg {φ : SmoothForm I M F a} {ψ : SmoothForm I M F b} (h : Sim φ ψ) :
     Sim (-φ) (-ψ) := by
   obtain ⟨rfl, rfl⟩ := h

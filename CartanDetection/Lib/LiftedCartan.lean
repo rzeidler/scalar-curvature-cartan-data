@@ -130,46 +130,10 @@ theorem ker_eq_fixed (v : A) : D v = 0 ↔ S v = v := by
     have hz : (2 : ℝ) • D v = 0 := (two_smul ℝ _).trans ((congrArg (· + D v) eq).trans (neg_add_cancel _))
     exact (smul_eq_zero.mp hz).resolve_left (by norm_num)
 
-theorem DC_eq_two (hs : Surjective D) (v : B) : D (C v) = (2 : ℝ) • v := by
-  obtain ⟨w,rfl⟩ := hs v
-  rw [hCD, map_sub, hDS, sub_neg_eq_add, two_smul]
-
-/-- Linear reconstruction from the differentiated Cartan identities. -/
-def negativeEquiv (hCD : ∀ v, C (D v) = v - S v) (hDS : ∀ v, D (S v) = -D v) (hs : Surjective D) : Module.End.eigenspace S.toLinearMap (-1) ≃ₗ[ℝ] B := by
-  let d := D.toLinearMap.domRestrict (Module.End.eigenspace S.toLinearMap (-1))
-  refine LinearEquiv.ofBijective d ⟨(LinearMap.ker_eq_bot.mp ?_), fun v => ?_⟩
-  · apply LinearMap.ker_eq_bot'.mpr
-    rintro ⟨w,hw⟩ hz
-    have h₁ := (ker_eq_fixed D C S hCD hDS w).mp hz
-    have h₂ : S w = -w := by simpa using Module.End.mem_eigenspace_iff.mp hw
-    have he := h₁.symm.trans h₂
-    have hz' : (2 : ℝ) • w = 0 := (two_smul ℝ _).trans ((congrArg (· + w) he).trans (neg_add_cancel w))
-    exact Subtype.ext ((smul_eq_zero.mp hz').resolve_left (by norm_num))
-  · let w := C ((2 : ℝ)⁻¹ • v)
-    have hd : D w = v := by unfold w; rw [DC_eq_two D C S hCD hDS hs, smul_inv_smul₀ (by norm_num : (2 : ℝ) ≠ 0)]
-    have hc := hCD w
-    rw [hd] at hc
-    have h₂ : (2 : ℝ) • w = C v := by simp [w]
-    have hn : S w = -w := by rw [← h₂, two_smul, sub_eq_add_neg] at hc; exact neg_injective (by simpa using (add_left_cancel hc).symm)
-    exact ⟨⟨w,Module.End.mem_eigenspace_iff.mpr (by simpa using hn)⟩,hd⟩
-
 end Linear
-
-local instance actingModelNorm : NormedAddCommGroup (X.E × X.stabilizerLieModel p) :=
-  (X.actingGroup p).modelNorm
-local instance actingModelSpace : NormedSpace ℝ (X.E × X.stabilizerLieModel p) :=
-  (X.actingGroup p).modelSpace
 
 /-- The vertical directions are precisely the positive eigenspace. -/
 theorem orbitD_eq_zero_iff (v) : X.orbitD p v = 0 ↔ X.sigmaD p v = v :=
   ker_eq_fixed (A := (X.actingGroup p).E) (B := X.E) (X.orbitD p) (X.cartanD p) (X.sigmaD p) (X.cartanD_orbitD p) (X.orbitD_sigmaD p) v
-
-/-- Twice the inverse to the orbit differential on horizontal directions. -/
-theorem orbitD_cartanD (v : X.E) : X.orbitD p (X.cartanD p v) = (2 : ℝ) • v :=
-  DC_eq_two (A := (X.actingGroup p).E) (B := X.E) (X.orbitD p) (X.cartanD p) (X.sigmaD p) (X.cartanD_orbitD p) (X.orbitD_sigmaD p) (X.liftedOrbit_deriv_onto p 1) v
-
-/-- The orbit differential identifies the negative eigenspace with the base tangent space. -/
-def negativeOrbitEquiv : Module.End.eigenspace (X.sigmaD p).toLinearMap (-1) ≃ₗ[ℝ] X.E :=
-  negativeEquiv (A := (X.actingGroup p).E) (B := X.E) (X.orbitD p) (X.cartanD p) (X.sigmaD p) (X.cartanD_orbitD p) (X.orbitD_sigmaD p) (X.liftedOrbit_deriv_onto p 1)
 
 end CartanDetection.SymmetricSpace

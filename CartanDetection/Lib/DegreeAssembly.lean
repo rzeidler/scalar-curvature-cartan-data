@@ -12,7 +12,8 @@ public import CartanDetection.Lib.PullbackMul
 odd characters under the twisted Weyl map is computed on `G/T_K × T_K`, the character identity
 and the comparison with the Chern–Weil character move the computation to `X`, and duality for
 invariant forms shows that the detection class is concentrated in top degree. The only input
-not proved in this file is the Euler constant of `G/T_K → X` (`EulerInput`). -/
+not proved in this file is the Euler constant of `G/T_K → X` (hypothesis `hE` of
+`degreeDetecting_of_euler`, supplied by `exists_euler_const`). -/
 @[expose] public section
 noncomputable section
 open Manifold TauCeti TauCeti.Lie Module DirectSum
@@ -129,15 +130,6 @@ theorem jac_mul_eq (a : ℝ)
       ((congrArg₂ (fun x y => x - y) (pullback_coverCharacter P C.datum.even).symm
         (pullback_coverCharacter P C.datum.odd).symm).trans
         (map_sub (pullback (flagToSpace P) (flagToSpace_smooth P)) _ _).symm)))
-
-/-- The Euler constant of `G/T_K → X`: integrating `ch(Δ_K) · π^*z` over `G/T_K`, for a top
-class `z` of `X`, is a nonzero multiple of the integral of `z`. -/
-def EulerInput : Prop :=
-  ∀ (oF : Manifold.Orientation IF (Flag P) (Fin dF))
-    (oX : Manifold.Orientation IX X.M (Fin (finrank ℝ X.E))),
-    ∃ w : ℝ, w ≠ 0 ∧ ∀ z : deRhamAlgebra IX X.M, (∀ k, k ≠ finrank ℝ X.E → z k = 0) →
-      topInt oF (reCl ((chF P (weylElt P) : Subring.center RF) : RF) *
-        pullback (flagToSpace P) (flagToSpace_smooth P) z) = w * topInt oX z
 
 theorem unitAlt_ne_zero : unitAlt P ≠ 0 := fun h =>
   one_ne_zero ((rfl : (1 : ℝ) = unitAlt P Fin.elim0).trans

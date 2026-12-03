@@ -143,12 +143,6 @@ theorem liftedStabilizer_eq_fixedComponent : X.liftedStabilizer p =
     apply X.centralizerComponent_le_stabilizer p
     exact ⟨f u,Subgroup.map_connectedComponentOfOne_le hc (Subgroup.mem_map_of_mem f hu),rfl⟩
 
-/-- Every deck transformation belongs to the lifted stabilizer. In particular the
-lifted symmetric involution fixes the entire covering kernel pointwise. -/
-theorem fixed_of_endpoint_eq_one {u : X.liftedGroup} (h : u.proj = 1) :
-    X.liftedInvolution p u = u := X.liftedStabilizer_le_fixed p
-      (show u.proj ∈ X.isomStabilizer p by rw [h]; exact (X.isomStabilizer p).one_mem)
-
 /-- Effectivity: no nontrivial central isometry can fix p. Transitivity transports
 that fixed point to every point of X. -/
 theorem center_inf_stabilizer : Subgroup.center X.isomComponent ⊓ X.isomStabilizer p = ⊥ := by
