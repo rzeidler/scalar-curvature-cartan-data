@@ -186,9 +186,34 @@ Lean `v4.36.0`, with revisions locked in `lake-manifest.json`:
 
 ## Build
 
+**Do not start with `lake build` or by opening files in VS Code.** Without the caches, Lake
+compiles Mathlib and TauCeti from source, which takes a long time. Follow these three steps in order.
+
+**1. Register the TauCeti cache (once per machine).** TauCeti publishes its compiled files in
+its own public cache (see [taucetiproject.org](https://taucetiproject.org)). Add these lines
+to `~/.lake/config.toml` (or the file named by `LAKE_CONFIG`):
+
+```toml
+[[cache.service]]
+name = "tauceti"
+kind = "s3"
+artifactEndpoint = "https://cache.taucetiproject.org/artifacts"
+revisionEndpoint = "https://cache.taucetiproject.org/revisions"
+```
+
+This does not make the service Lake's default; nothing else changes.
+
+**2. Download the compiled Mathlib and TauCeti.**
+
 ```sh
 cd lean
-lake exe cache get  # download compiled Mathlib; run before the first build or opening files in VS Code
+lake exe cache get
+lake cache get --service tauceti --repo TauCetiProject/TauCeti --package TauCeti
+```
+
+**3. Build.**
+
+```sh
 lake build
 ```
 
