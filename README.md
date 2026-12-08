@@ -1,12 +1,14 @@
-# Conditional Cartan detection (Lean 4.36.0)
+# Cartan detection (Lean 4.36.0)
 
 The main theorem is `CartanDetection.exists_detecting_cartan_datum` in
 [`CartanDetection/DetectingCartanDatum.lean`](CartanDetection/DetectingCartanDatum.lean).
-It says: if the orientation input holds, every closed simply connected Riemannian symmetric
-space has a symmetric presentation and a Cartan datum for it that detects both degree and
-scalar curvature. The orientation input is a theorem argument, not an axiom. The theorem does
-not prove it. Dirac operators, indices, comparison maps and K-groups do not appear in the
-statement or the proof.
+It says: every closed simply connected Riemannian symmetric space has a symmetric presentation
+and a Cartan datum for it that detects both degree and scalar curvature. The theorem has no
+hypotheses. The orientation identity it needs for the fundamental representations of the
+presentation group is proved in
+[`CartanDetection/OrientationIdentity.lean`](CartanDetection/OrientationIdentity.lean), without
+appeal to Atiyah–Hodgkin. Dirac operators, indices, comparison maps and K-groups do not appear
+in the statement or the proof.
 
 The four central statements follow, each as a Lean declaration and as mathematics.
 
@@ -155,26 +157,39 @@ degree. The **orientation input** is this identity for every compact simply conn
 group and every ordered fundamental list. Over $\mathbb R$ it follows from the same identity
 in rational cohomology, by the de Rham isomorphism.
 
-## Main theorem
-
-In [DetectingCartanDatum.lean](CartanDetection/DetectingCartanDatum.lean): [`exists_detecting_cartan_datum`](CartanDetection/DetectingCartanDatum.lean#L26).
+The main theorem does not assume the orientation input. It needs the identity only for the
+fundamental lists produced by the construction, and these are covered by
+[`fundamentalOrientationIdentity_of_fundamentalData`](CartanDetection/OrientationIdentity.lean#L24):
+the identity holds for the list of a `FundamentalData H T u₀`, for every compact simply connected
+`H`, maximal torus `T` and regular `u₀`. `OrientationInput` itself, which ranges over all
+`IsOrderedFundamental` lists, is not proved in Lean.
 
 ```lean
-theorem exists_detecting_cartan_datum (h : OrientationInput) (X : SymmetricSpace) :
+theorem fundamentalOrientationIdentity_of_fundamentalData (H : CompactLie)
+    [SimplyConnectedSpace H.G] {T : Subgroup H.G} (hT : IsMaximalTorus T) {u₀ : subgroupLie H T}
+    (hreg : ∀ α ∈ adjointRoots H T ⊤, α u₀ ≠ 0) (d : FundamentalData H T u₀) :
+    FundamentalOrientationIdentity (List.ofFn d.rep)
+```
+
+## Main theorem
+
+In [DetectingCartanDatum.lean](CartanDetection/DetectingCartanDatum.lean): [`exists_detecting_cartan_datum`](CartanDetection/DetectingCartanDatum.lean#L31).
+
+```lean
+theorem exists_detecting_cartan_datum (X : SymmetricSpace) :
     ∃ (P : Presentation X) (D : CartanDatum P), DegreeDetecting D ∧ ScalarDetecting D
 ```
 
-**Mathematical statement.** Assume the orientation input holds. Then every closed simply
-connected Riemannian symmetric space $X$ has the following:
+**Mathematical statement.** Every closed simply connected Riemannian symmetric space $X$ has
+the following:
 
 - a symmetric presentation $X = G/K$, with $G$ compact and simply connected, and an invariant
   inner product on $\mathfrak g$ that induces the given metric of $X$;
 - a Cartan datum $(W^0, W^1; V_1, \dots, V_q)$ for this presentation that is both degree
   detecting and scalar curvature detecting.
 
-The proof applies the orientation input only to the presentation group $G$ and the
-fundamental list chosen in the construction. The scalar side does not use the orientation
-input.
+The proof uses the orientation identity only for the presentation group $G$ and the
+fundamental list chosen in the construction. The scalar side does not use it.
 
 ## Dependencies
 
@@ -230,7 +245,7 @@ uses three definition modules:
 
 - [GeometryBase](CartanDetection/GeometryBase.lean): `SymmetricSpace` and `Presentation`.
 - [Datum](CartanDetection/Datum.lean): `CartanDatum` and `ScalarDetecting`.
-- [CharacterClasses](CartanDetection/CharacterClasses.lean): `OrientationInput` and `DegreeDetecting` in real de Rham cohomology.
+- [CharacterClasses](CartanDetection/CharacterClasses.lean): `DegreeDetecting` in real de Rham cohomology (and `FundamentalOrientationIdentity`).
 
 The supporting definitions and proofs are in [`CartanDetection/Lib/`](CartanDetection/Lib/).
 
@@ -251,7 +266,15 @@ The supporting definitions and proofs are in [`CartanDetection/Lib/`](CartanDete
    formula then rewrites the pullback of the odd characters as a Jacobian determinant. The
    character identity turns it into `ch(Δ_K) · (ch(W⁰) - ch(W¹))`. Integrating over the fibre
    of `G/T_K → X` produces a nonzero Euler constant.
-4. **Scalar detection** (`constructed_scalarDetecting`). Highest-weight reduction bounds the
+4. **Orientation identity** (`fundamentalOrientationIdentity_of_fundamentalData`,
+   [OrientationIdentity](CartanDetection/OrientationIdentity.lean)). Run step 3 backwards for the
+   trivial presentation of the point by `H` (`G = K = H`, `X = pt`). There the twisted Weyl map
+   is the Weyl map `H/T × T → H`, and the detection class is the number `dim W⁰ - dim W¹ ≠ 0`.
+   Product formula and Fubini show that the pullback of the product of the odd characters is pure
+   of top degree with nonzero integral. Injectivity of the Weyl-map pullback on the algebra
+   generated by the odd characters transfers this to `H`. A conjugation moves an arbitrary
+   torus and chamber to the ambient ones.
+5. **Scalar detection** (`constructed_scalarDetecting`). Highest-weight reduction bounds the
    metric Casimir by `⟨μ, μ + 2ρ⟩` over the weights `μ` of `F_full`. The weight-hull inclusion
    places these weights in the convex hull of the spin weights of `𝔭`. The spin-weight bound
    `⟨μ, μ + 2ρ⟩ ≤ scal_X / 8` holds on that hull, because the spin Casimir is
@@ -269,6 +292,7 @@ The supporting definitions and proofs are in [`CartanDetection/Lib/`](CartanDete
 | Twisted Weyl map | [TwistedWeylLinear](CartanDetection/Lib/TwistedWeylLinear.lean), [TwistedWeylVolume](CartanDetection/Lib/TwistedWeylVolume.lean), [TwistedWeylDegree](CartanDetection/Lib/TwistedWeylDegree.lean), [TwistedPullback](CartanDetection/Lib/TwistedPullback.lean), [InvolutionOrbits](CartanDetection/Lib/InvolutionOrbits.lean), [OrbitProduct](CartanDetection/Lib/OrbitProduct.lean) | `Ψ` has positive degree. `Ψ^* ch^odd(ρ) = κ^* ch^odd(ρ) + p₁^* π^* c^* ch^odd(ρ)`. The pullback of the product of all fundamental odd characters factors over `τ`-orbits. |
 | Product formula and character identity | [ProductFormula](CartanDetection/Lib/ProductFormula.lean), [JacobianDescent](CartanDetection/Lib/JacobianDescent.lean), [WeightTransgression](CartanDetection/Lib/WeightTransgression.lean), [WeightDecomposition](CartanDetection/Lib/WeightDecomposition.lean), [FlagWeights](CartanDetection/Lib/FlagWeights.lean), [ChernHom](CartanDetection/Lib/ChernHom.lean), [CharacterForms](CartanDetection/Lib/CharacterForms.lean), [FlagIdentity](CartanDetection/Lib/FlagIdentity.lean), [CoverCharacterFlag](CartanDetection/Lib/CoverCharacterFlag.lean) | The product of the conjugation classes equals `det(C_{j,l})` times the torus volume. The entries are written through weights, and the character identity `c · det(C) = ch(Δ_K) · (ch(W⁰) - ch(W¹))` holds on `G/T_K`. |
 | Degree assembly | [EulerConstant](CartanDetection/Lib/EulerConstant.lean), [InvariantClasses](CartanDetection/Lib/InvariantClasses.lean), [TopIntegral](CartanDetection/Lib/TopIntegral.lean), [ProductIntegral](CartanDetection/Lib/ProductIntegral.lean), [DegreeAssembly](CartanDetection/Lib/DegreeAssembly.lean) | `∫_{G/T_K} ch(Δ_K) · π^*z = w · ∫_X z` with `w ≠ 0`. Invariant classes are used to kill the components outside top degree. `degreeDetecting_of_euler` assembles the degree side. |
+| Orientation identity | [OrientationIdentity](CartanDetection/OrientationIdentity.lean), [PointPresentation](CartanDetection/Lib/PointPresentation.lean), [PointJacobian](CartanDetection/Lib/PointJacobian.lean), [PointConstruction](CartanDetection/Lib/PointConstruction.lean), [PointClasses](CartanDetection/Lib/PointClasses.lean), [PointTransport](CartanDetection/Lib/PointTransport.lean), [ProductFubini](CartanDetection/Lib/ProductFubini.lean), [BiInvariant](CartanDetection/Lib/BiInvariant.lean), [OrientationAssembly](CartanDetection/Lib/OrientationAssembly.lean) | The trivial presentation of the point, its Cartan datum with no odd factors, the torus-class Fubini constant, injectivity of the Weyl-map pullback on bi-invariant classes, and transport of fundamental data to the ambient torus. |
 | Scalar side | [Scalar](CartanDetection/Lib/Scalar.lean), [ToralCasimir](CartanDetection/Lib/ToralCasimir.lean), [CasimirTransport](CartanDetection/Lib/CasimirTransport.lean), [SpinCasimir](CartanDetection/Lib/SpinCasimir.lean), [SymmetricCurvature](CartanDetection/Lib/SymmetricCurvature.lean), [SupportBounds](CartanDetection/Lib/SupportBounds.lean), [WeightHull](CartanDetection/Lib/WeightHull.lean), [ScalarConstructed](CartanDetection/Lib/ScalarConstructed.lean) | Highest-weight reduction of the Casimir, the spin Casimir `⅛ ∑ ‖[e_i, e_j]‖²`, `scal = ∑ ‖[e_i, e_j]‖²` via O'Neill, the spin-weight bound, the weight-hull inclusion and `constructed_scalarDetecting`. |
 
 ## Conventions

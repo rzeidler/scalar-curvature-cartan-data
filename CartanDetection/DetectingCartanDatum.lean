@@ -5,10 +5,11 @@ public import CartanDetection.Lib.EulerConstant
 public import CartanDetection.Lib.ScalarConstructed
 public import CartanDetection.Lib.ConstructionDef
 public import CartanDetection.Lib.InvolutionData
+public import CartanDetection.OrientationIdentity
 
-/-! The main theorem: existence of a Cartan datum detecting degree and scalar curvature,
-conditional on the orientation input. Degree detection and the orientation input are stated in real
-de Rham cohomology. -/
+/-! The main theorem: existence of a Cartan datum detecting degree and scalar curvature. Degree
+detection is stated in real de Rham cohomology. The orientation identity it needs is proved in
+`CartanDetection.OrientationIdentity`. -/
 @[expose] public section
 namespace CartanDetection
 variable {X : SymmetricSpace} (P : Presentation X)
@@ -21,13 +22,15 @@ theorem degreeDetecting_of_orientation
   (exists_orientationFlag P).elim fun oF =>
     degreeDetecting_of_euler P (construction P) oF (fun oX => exists_euler_const P oF oX) h
 
-/-- Main theorem (conditional on the orientation input): one compatible presentation and one datum detecting both degree
-and scalar curvature. The orientation input is a theorem argument, not a global axiom. -/
-theorem exists_detecting_cartan_datum (h : OrientationInput) (X : SymmetricSpace) :
+/-- Degree detection for the constructed Cartan datum. -/
+theorem degreeDetecting_construction : DegreeDetecting (construction P).datum :=
+  degreeDetecting_of_orientation P (fundamentalOrientationIdentity_construction P)
+
+/-- Main theorem: one compatible presentation and one datum detecting both degree and scalar
+curvature. -/
+theorem exists_detecting_cartan_datum (X : SymmetricSpace) :
     ∃ (P : Presentation X) (D : CartanDatum P), DegreeDetecting D ∧ ScalarDetecting D := by
   obtain ⟨P⟩ := presentation_exists X
-  exact ⟨P, (construction P).datum,
-    degreeDetecting_of_orientation P (h P.group (construction P).reps (construction P).fundamental),
-    constructed_scalarDetecting P⟩
+  exact ⟨P, (construction P).datum, degreeDetecting_construction P, constructed_scalarDetecting P⟩
 
 end CartanDetection

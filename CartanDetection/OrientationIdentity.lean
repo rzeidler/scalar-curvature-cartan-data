@@ -1,7 +1,7 @@
 module
 public import CartanDetection.Lib.OrientationAssembly
 public import CartanDetection.Lib.PointTransport
-public import CartanDetection.DetectingCartanDatum
+public import CartanDetection.Lib.ConstructionDef
 
 /-! The orientation identity for fundamental data, proved from the degree machinery of the trivial
 presentation of the point (no appeal to Atiyah–Hodgkin). For a compact simply connected Lie
@@ -10,8 +10,8 @@ odd characters of the fundamental representations of a fundamental datum for `(T
 nonzero multiple of a unit top class.
 
 In particular the hypothesis `FundamentalOrientationIdentity (construction P).reps` of
-`degreeDetecting_of_orientation` holds for every presentation `P`. The main theorem
-`exists_detecting_cartan_datum` and the definition `OrientationInput` are left unchanged. -/
+`degreeDetecting_of_orientation` holds for every presentation `P`, which makes the main theorem
+`exists_detecting_cartan_datum` unconditional. -/
 @[expose] public section
 noncomputable section
 open TauCeti TauCeti.Lie
@@ -36,10 +36,5 @@ theorem fundamentalOrientationIdentity_construction {X : SymmetricSpace} (P : Pr
     (ambientTorus_isMaximalTorus P) (chamberPoint_regular_ambient P) (constructionData P).fund
   change FundamentalOrientationIdentity (constructionData P).reps
   rwa [(constructionData P).reps_eq]
-
-/-- Degree detection for the constructed Cartan datum, without the orientation input. -/
-theorem degreeDetecting_construction {X : SymmetricSpace} (P : Presentation X) :
-    DegreeDetecting (construction P).datum :=
-  degreeDetecting_of_orientation P (fundamentalOrientationIdentity_construction P)
 
 end CartanDetection
