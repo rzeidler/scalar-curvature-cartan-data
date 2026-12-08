@@ -1,4 +1,4 @@
-# Cartan detection (Lean 4.36.0)
+# Cartan detection
 
 The main theorem is `CartanDetection.exists_detecting_cartan_datum` in
 [`CartanDetection/DetectingCartanDatum.lean`](CartanDetection/DetectingCartanDatum.lean).
