@@ -1,14 +1,57 @@
 # Cartan detection
 
+This repository contains a formalization in [Lean 4](https://lean-lang.org) of Theorem 3.1 in the paper *Scalar curvature rigidity
+for compact symmetric spaces* by Simone Cecchini, Samuel Lockman, Thomas Tony and Rudolf
+Zeidler.
+
 The main theorem is `CartanDetection.exists_detecting_cartan_datum` in
 [`CartanDetection/DetectingCartanDatum.lean`](CartanDetection/DetectingCartanDatum.lean).
 It says: every closed simply connected Riemannian symmetric space has a symmetric presentation
-and a Cartan datum for it that detects both degree and scalar curvature. The theorem has no
-hypotheses. The orientation identity it needs for the fundamental representations of the
-presentation group is proved in
-[`CartanDetection/OrientationIdentity.lean`](CartanDetection/OrientationIdentity.lean), without
-appeal to Atiyah–Hodgkin. Dirac operators, indices, comparison maps and K-groups do not appear
-in the statement or the proof.
+and a *Cartan datum* for it that is both *degree- and scalar curvature detecting* in the sense of Definition 2.8 of the paper.
+This represents the main representation-theoretic calculation input of the paper.
+
+> **Theorem 3.1.** Let $X$ be a closed simply-connected Riemannian symmetric space. Then there
+> exists a symmetric presentation $X = G/K$ admitting a degree- and scalar-curvature-detecting
+> Cartan datum.
+
+The formalization was obtained semi-automatically via LLM coding tools.
+The main theorem and the definitions shown in this README have been reviewed manually against the intent of the paper. 
+However, the definitions they depend on have not all been reviewed systematically by hand; these include definitions from the experimental [TauCeti](https://github.com/TauCetiProject/TauCeti) library.
+
+**Known differences from the paper**
+
+- *Scope.* Only Theorem 3.1 is formalized. The Cartan criterion of Section 2 (Dirac operators,
+  index theory) and the reduction of the main theorem to the simply connected case in Section 4
+  are not.
+- *Orientation identity.* The paper proves the identity
+  $[G]^* = C \cdot \mathrm{ch}^{\mathrm{odd}}(\rho_1) \smile \cdots \smile \mathrm{ch}^{\mathrm{odd}}(\rho_r)$
+  (Lemma 3.13) with the Atiyah–Hodgkin theorem and the Chern character isomorphism in
+  K-theory. The formalization proves it without K-theory: it runs the degree-detection
+  argument for the trivial presentation $H/H$ of a point (step 4 of the proof outline below).
+  It proves it only for the fundamental lists that the construction produces.
+- *Symmetric presentation.* The paper takes as standard that $X$ has a presentation $X = G/K$
+  with $G$ compact and simply connected and $K = G^\sigma$. The formalization constructs it from
+  the point symmetries of $X$. This includes the connectedness of the fixed group and the
+  calibration of the invariant inner product to the metric of $X$. Section 2 of the paper allows
+  more general presentations, with $G$ compact connected and
+  $(G^\sigma)^0 \subseteq K \subseteq G^\sigma$. `Presentation` covers only the case of
+  Section 3.2, where $G$ is simply connected and $K = G^\sigma$.
+- *Characteristic classes.* The paper defines $\eta_V$ through the clutching construction in
+  $K^{-1}(X)$, and $\mathrm{ch}(W)$ through the Chern–Weil homomorphism of $G \to X$. The
+  formalization works with explicit differential forms in de Rham cohomology. The odd character
+  is a transgression form on $G$, pulled back along the Cartan embedding. The Chern–Weil form
+  is descended from a left-invariant form on $G$. That these forms represent the paper's
+  classes is not formalized. It rests on three standard facts: the transgression form represents
+  the clutching-defined odd Chern character, with the normalization in which $z \mapsto z$ on
+  $S^1$ has integral $1$; the Chern–Weil class does not depend on the connection, so the
+  canonical connection of $G \to X$ may be used; and de Rham cohomology agrees with
+  $H^*(X; \mathbb R)$.
+- *Orientation.* In the paper $X$ is oriented and $[X]^*$ is its orientation class. In the
+  formalization $X$ carries no orientation, and degree detection asks for a top class with
+  integral $1$ for some orientation. The sign is absorbed into the constant $a$.
+- *Cartan datum.* The odd factors $V_j$ form an ordered family instead of a family indexed by a
+  finite set. The reordering sign is absorbed into the constant $a$. The graded module $W$ is
+  given as the pair $(W^0, W^1)$.
 
 The four central statements follow, each as a Lean declaration and as mathematics.
 
@@ -199,7 +242,7 @@ Lean `v4.36.0`, with revisions locked in `lake-manifest.json`:
   differential forms, degree theory, Lie groups, scalar curvature.
 - [Mathlib](https://github.com/leanprover-community/mathlib4) (through TauCeti).
 
-## Build
+## Development
 
 **Do not start with `lake build` or by opening files in VS Code.** Without the caches, Lake
 compiles Mathlib and TauCeti from source, which takes a long time. Follow these three steps in order.
@@ -218,10 +261,9 @@ revisionEndpoint = "https://cache.taucetiproject.org/revisions"
 
 This does not make the service Lake's default; nothing else changes.
 
-**2. Download the compiled Mathlib and TauCeti.**
+**2. Download the compiled Mathlib and TauCeti.** Run these in the repository root.
 
 ```sh
-cd lean
 lake exe cache get
 lake cache get --service tauceti --repo TauCetiProject/TauCeti --package TauCeti
 ```
