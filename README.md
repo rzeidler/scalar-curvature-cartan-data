@@ -14,7 +14,8 @@ This represents the main representation-theoretic calculation input of the paper
 > exists a symmetric presentation $X = G/K$ admitting a degree- and scalar-curvature-detecting
 > Cartan datum.
 
-The formalization was obtained semi-automatically via LLM coding tools.
+The formalization contains no `sorry` and uses no axioms beyond Lean's standard three
+(`propext`, `Classical.choice`, `Quot.sound`). It was obtained semi-automatically via LLM coding tools.
 The main theorem and the definitions shown in this README have been reviewed manually against the intent of the paper. 
 However, the definitions they depend on have not all been reviewed systematically by hand; these include definitions from the experimental [TauCeti](https://github.com/TauCetiProject/TauCeti) library.
 
@@ -352,6 +353,19 @@ The supporting definitions and proofs are in [`CartanDetection/Lib/`](CartanDete
 - In the transfer lemmas only nonvanishing is kept, not the exact signed factor `±2^q` or the
   Weyl-group order, since nonvanishing is all the deduction uses.
 
-## License
+## Acknowledgements
+This formalization builds on [Lean 4](https://lean-lang.org),
+[Mathlib](https://github.com/leanprover-community/mathlib4) and
+[TauCeti](https://github.com/TauCetiProject/TauCeti).
 
+*Funding.*
+Rudolf Zeidler was funded by
+- the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) – Project number
+523079177,
+- the European Union (ERC Starting Grant 101116001 – COMSCAL). Views
+and opinions expressed are however those of the author(s) only and do not necessarily reflect
+those of the European Union or the European Research Council Executive Agency. Neither the
+European Union nor the granting authority can be held responsible for them.
+
+## License
 Copyright 2026 Rudolf Zeidler. Released under the Apache 2.0 license; see [LICENSE](LICENSE).
