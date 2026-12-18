@@ -6,13 +6,15 @@ Zeidler.
 
 The main theorem is `CartanDetection.exists_detecting_cartan_datum` in
 [`CartanDetection/DetectingCartanDatum.lean`](CartanDetection/DetectingCartanDatum.lean).
-It says: every closed simply connected Riemannian symmetric space has a symmetric presentation
-and a *Cartan datum* for it that is both *degree- and scalar curvature detecting* in the sense of Definition 2.8 of the paper.
-This represents the main representation-theoretic calculation input of the paper.
+It formalizes the following statement, which is the main representation-theoretic input of the
+paper:
 
 > **Theorem 3.1.** Let $X$ be a closed simply-connected Riemannian symmetric space. Then there
 > exists a symmetric presentation $X = G/K$ admitting a degree- and scalar-curvature-detecting
 > Cartan datum.
+
+Cartan data are defined in Definition 2.2 of the paper, and the two detecting conditions in
+Definition 2.8.
 
 The formalization contains no `sorry` and uses no axioms beyond Lean's standard three
 (`propext`, `Classical.choice`, `Quot.sound`). It was obtained semi-automatically via LLM coding tools.
