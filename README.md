@@ -1,8 +1,8 @@
 # Cartan detection
 
-This repository contains a formalization in [Lean 4](https://lean-lang.org) of Theorem 3.1 in the paper *Scalar curvature rigidity
-for compact symmetric spaces* by Simone Cecchini, Samuel Lockman, Thomas Tony and Rudolf
-Zeidler.
+This repository contains a formalization in [Lean 4](https://lean-lang.org) of Theorem 3.1 in
+the paper *Scalar curvature rigidity for compact symmetric spaces* by Simone Cecchini, Samuel
+Lockman, Thomas Tony and Rudolf Zeidler.
 
 The main theorem is `CartanDetection.exists_detecting_cartan_datum` in
 [`CartanDetection/DetectingCartanDatum.lean`](CartanDetection/DetectingCartanDatum.lean).
@@ -17,9 +17,11 @@ Cartan data are defined in Definition 2.2 of the paper, and the two detecting co
 Definition 2.8.
 
 The formalization contains no `sorry` and uses no axioms beyond Lean's standard three
-(`propext`, `Classical.choice`, `Quot.sound`). It was obtained semi-automatically via LLM coding tools.
-The main theorem and the definitions shown in this README have been reviewed manually against the intent of the paper. 
-However, the definitions they depend on have not all been reviewed systematically by hand; these include definitions from the experimental [TauCeti](https://github.com/TauCetiProject/TauCeti) library.
+(`propext`, `Classical.choice`, `Quot.sound`). It was obtained semi-automatically via LLM coding
+tools. The main theorem and the definitions shown in this README have been reviewed manually
+against the intent of the paper. However, the definitions they depend on have not all been
+reviewed systematically by hand; these include definitions from the experimental
+[TauCeti](https://github.com/TauCetiProject/TauCeti) library.
 
 **Known differences from the paper**
 
@@ -149,9 +151,9 @@ $H^*(X; \mathbb R) = \bigoplus_k H^k_{\mathrm{dR}}(X)$ (`TauCeti.deRhamAlgebra`)
   $\mathrm{ch}^{\mathrm{odd}}(\rho) \in H^{\mathrm{odd}}(G; \mathbb R)$ is the odd Chern
   character of the gauge transformation $g \mapsto \rho(g)$ of $G \times V$. It is represented by
 
-  $$
+  ```math
   \sum_k (-1)^{k+1} \lambda^{k+1} \frac{k!}{(2k+1)!} \mathrm{tr}\bigl((\rho^{-1} d\rho)^{2k+1}\bigr).
-  $$
+  ```
 
   The class on $X$ is $\eta_V = c^* \mathrm{ch}^{\mathrm{odd}}(\rho)$, pulled back along the
   Cartan embedding $c : X \to G$, $c(gK) = g\,\sigma(g)^{-1}$.
@@ -166,9 +168,9 @@ where $[X]^* \in H^n(X; \mathbb R)$ is a top class with integral $1$ for some or
 $X$. The equality holds in the whole total algebra: every component other than the top degree
 must vanish.
 
-## Orientation input
+## Orientation identity
 
-In [CharacterClasses.lean](CartanDetection/CharacterClasses.lean): [`OrientationInput`](CartanDetection/CharacterClasses.lean#L211),
+In [CharacterClasses.lean](CartanDetection/CharacterClasses.lean): [`OrientationInput`](CartanDetection/CharacterClasses.lean#L213),
 [`FundamentalOrientationIdentity`](CartanDetection/CharacterClasses.lean#L206); [`IsOrderedFundamental`](CartanDetection/Lib/Roots.lean#L75) is in
 [Roots.lean](CartanDetection/Lib/Roots.lean).
 
@@ -279,9 +281,6 @@ lake build
 
 With elan installed, `lean-toolchain` selects **Lean v4.36.0**. `lake-manifest.json` locks
 TauCeti and its matching mathlib revision; there are no machine-local dependency paths.
-`lake build` elaborates the target without `sorry`. `#print axioms
-CartanDetection.exists_detecting_cartan_datum` reports only `propext`,
-`Classical.choice` and `Quot.sound`.
 
 ## Reading the target
 
@@ -356,6 +355,7 @@ The supporting definitions and proofs are in [`CartanDetection/Lib/`](CartanDete
   Weyl-group order, since nonvanishing is all the deduction uses.
 
 ## Acknowledgements
+
 This formalization builds on [Lean 4](https://lean-lang.org),
 [Mathlib](https://github.com/leanprover-community/mathlib4) and
 [TauCeti](https://github.com/TauCetiProject/TauCeti).
@@ -370,4 +370,5 @@ those of the European Union or the European Research Council Executive Agency. N
 European Union nor the granting authority can be held responsible for them.
 
 ## License
+
 Copyright 2026 Rudolf Zeidler. Released under the Apache 2.0 license; see [LICENSE](LICENSE).
