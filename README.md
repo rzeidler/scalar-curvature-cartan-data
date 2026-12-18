@@ -351,3 +351,7 @@ The supporting definitions and proofs are in [`CartanDetection/Lib/`](CartanDete
   auxiliary, not a field of the presentation.
 - In the transfer lemmas only nonvanishing is kept, not the exact signed factor `±2^q` or the
   Weyl-group order, since nonvanishing is all the deduction uses.
+
+## License
+
+Copyright 2026 Rudolf Zeidler. Released under the Apache 2.0 license; see [LICENSE](LICENSE).
