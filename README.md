@@ -142,21 +142,22 @@ def oddProduct (D : CartanDatum P) : deRhamAlgebra (model X.E) X.M :=
 **Mathematical statement.** All classes live in the total real de Rham cohomology
 $H^*(X; \mathbb R) = \bigoplus_k H^k_{\mathrm{dR}}(X)$ (`TauCeti.deRhamAlgebra`).
 
-- *Graded Chern character.* For a $\widehat K$-module $W$, $\mathrm{ch}(W) \in H^{\mathrm{even}}(X; \mathbb R)$
-  is the class of the Chern–Weil form $\mathrm{tr} \exp(\lambda F_W)$, where
-  $\lambda = \frac{i}{2\pi}$. Here $F_W$ is the curvature of the canonical connection on
-  $G \times_{\widehat K} W \to X$, with $F(x, y) = -\rho_*([x, y])$ on $\mathfrak p$. The form
-  is descended from a left-invariant form on $G$.
-- *Odd classes.* For a representation $\rho : G \to U(V)$,
-  $\mathrm{ch}^{\mathrm{odd}}(\rho) \in H^{\mathrm{odd}}(G; \mathbb R)$ is the odd Chern
-  character of the gauge transformation $g \mapsto \rho(g)$ of $G \times V$. It is represented by
+*Graded Chern character.* For a $\widehat K$-module $W$, $\mathrm{ch}(W) \in H^{\mathrm{even}}(X; \mathbb R)$
+is the class of the Chern–Weil form $\mathrm{tr} \exp(\lambda F_W)$, where
+$\lambda = \frac{i}{2\pi}$. Here $F_W$ is the curvature of the canonical connection on
+$G \times_{\widehat K} W \to X$, with $F(x, y) = -\rho_*([x, y])$ on $\mathfrak p$. The form
+is descended from a left-invariant form on $G$.
 
-  ```math
-  \sum_k (-1)^{k+1} \lambda^{k+1} \frac{k!}{(2k+1)!} \mathrm{tr}\bigl((\rho^{-1} d\rho)^{2k+1}\bigr).
-  ```
+*Odd classes.* For a representation $\rho : G \to U(V)$,
+$\mathrm{ch}^{\mathrm{odd}}(\rho) \in H^{\mathrm{odd}}(G; \mathbb R)$ is the odd Chern
+character of the gauge transformation $g \mapsto \rho(g)$ of $G \times V$. It is represented by
 
-  The class on $X$ is $\eta_V = c^* \mathrm{ch}^{\mathrm{odd}}(\rho)$, pulled back along the
-  Cartan embedding $c : X \to G$, $c(gK) = g\,\sigma(g)^{-1}$.
+$$
+\sum_k (-1)^{k+1} \lambda^{k+1} \frac{k!}{(2k+1)!} \mathrm{tr}\bigl((\rho^{-1} d\rho)^{2k+1}\bigr).
+$$
+
+The class on $X$ is $\eta_V = c^* \mathrm{ch}^{\mathrm{odd}}(\rho)$, pulled back along the
+Cartan embedding $c : X \to G$, $c(gK) = g\,\sigma(g)^{-1}$.
 
 $D$ is *degree detecting* if there is a real number $a \neq 0$ with
 
