@@ -3,7 +3,7 @@ public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
-/-! Geometric domain of the conditional Cartan-detection theorem. All manifolds are real,
+/-! Geometric domain of the Cartan-detection theorem. All manifolds are real,
 finite dimensional, and modelled without boundary. A presentation carries a metric on the
 whole Lie algebra, not just the quotient metric. -/
 

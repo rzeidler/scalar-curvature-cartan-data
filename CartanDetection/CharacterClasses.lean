@@ -18,7 +18,7 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.TopForm
 
 Wedges use Lee's determinant normalization, so `θ^m(v) = Σ_σ sgn σ · θ(v_σ1)⋯θ(v_σm)`.
 Classes of forms that are not smooth and closed are zero by convention; the forms defined here
-are smooth and closed, which is part of the remaining proof obligations. -/
+are smooth and closed, as proved in `oddCharacter_closed` and `roughClass_characterForm`. -/
 @[expose] public section
 noncomputable section
 open Manifold TauCeti Module
@@ -207,7 +207,9 @@ def FundamentalOrientationIdentity {H : CompactLie} (rs : List (UnitaryRep H)) :
   ∃ (c : ℝ) (u : deRhamCohomology (model H.E) H.G H.dim), c ≠ 0 ∧ IsUnitTopClass u ∧
     DirectSum.of _ H.dim u = c • (rs.map oddCharacter).prod
 
-/-- The single black box, in de Rham cohomology. -/
+/-- The orientation identity for every ordered fundamental list, in de Rham cohomology. The main
+theorem does not assume this and it is not proved in this generality: only the lists of a
+`FundamentalData` are covered, by `fundamentalOrientationIdentity_of_fundamentalData`. -/
 def OrientationInput : Prop := ∀ (H : CompactLie) [SimplyConnectedSpace H.G]
     (rs : List (UnitaryRep H)), IsOrderedFundamental H rs → FundamentalOrientationIdentity rs
 
