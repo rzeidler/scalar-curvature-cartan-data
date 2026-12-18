@@ -1,4 +1,4 @@
-# Cartan detection
+# Scalar curvature cartan data
 
 This repository contains a formalization in [Lean 4](https://lean-lang.org) of Theorem 3.1 in
 the paper *Scalar curvature rigidity for compact symmetric spaces* by Simone Cecchini, Samuel
